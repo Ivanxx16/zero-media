@@ -118,6 +118,7 @@
 
           <!-- Marco de TV Realista con Pantalla Activa -->
           <div class="hero-tv-bezel">
+            <div id="hero-tv-backdrop" class="tv-backdrop-blur" aria-hidden="true"></div>
             <img id="hero-tv-img" src="/landing/assets/pantalla_centro_loja.jpg" alt="Transmisión en televisor comercial Loja"
               class="hero-screen-image" onclick="openImageLightbox(this.src, document.getElementById('hero-tv-tag').textContent)">
             <div class="screen-glare-effect"></div>
@@ -154,7 +155,7 @@
           </button>
           <button type="button" class="pill-btn" data-img="/landing/assets/pantalla_puerta_ciudad.jpg"
             data-tag="EN VIVO • PUERTA DE LA CIUDAD" data-views="+48,000 vehículos" data-loc="Puerta de la Ciudad (Acceso Norte)"
-            data-freq="Pases sincronizados" data-pos="25% 58%">
+            data-freq="Pases sincronizados" data-pos="center center" data-fit="contain">
             🏰 Puerta de la Ciudad
           </button>
         </div>
@@ -522,7 +523,8 @@
                       data-channel="CANAL 04"
                       data-desc="El monumento más icónico y puerta de ingreso vehicular obligatorio a Loja. Altísimo impacto visual diurno y nocturno ante tráfico rodado ininterrumpido."
                       data-img="/landing/assets/pantalla_puerta_ciudad.jpg"
-                      data-pos="25% 58%"
+                      data-pos="center center"
+                      data-fit="contain"
                       aria-label="Ver pantalla Puerta de la Ciudad">
                 <span class="pin-ring"></span>
                 <span class="pin-core"><span class="pin-dot"></span></span>
@@ -567,6 +569,7 @@
             <div class="tv-mockup-frame">
               <div class="tv-bezel">
                 <div class="tv-camera-dot"></div>
+                <div id="loja-tv-backdrop" class="tv-backdrop-blur" aria-hidden="true"></div>
                 <img id="loja-tv-img" src="/landing/assets/promo_retail.jpg" alt="Pantalla Comercial en Loja" class="tv-screen-img"
                      onclick="openImageLightbox(this.src, document.getElementById('loja-tv-title').textContent + ' — ' + document.getElementById('loja-tv-specs').textContent)">
                 <div class="tv-onair-badge" id="loja-tv-badge">

@@ -70,7 +70,19 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       heroImg.src = pill.getAttribute('data-img');
       const pos = pill.getAttribute('data-pos') || 'center center';
+      const fit = pill.getAttribute('data-fit') || 'cover';
       heroImg.style.objectPosition = pos;
+      heroImg.style.objectFit = fit;
+
+      const heroBackdrop = document.getElementById('hero-tv-backdrop');
+      if (heroBackdrop) {
+        if (fit === 'contain') {
+          heroBackdrop.style.backgroundImage = `url('${pill.getAttribute('data-img')}')`;
+          heroBackdrop.style.display = 'block';
+        } else {
+          heroBackdrop.style.display = 'none';
+        }
+      }
 
       if (heroTag) heroTag.textContent = pill.getAttribute('data-tag');
       if (heroViews) heroViews.textContent = pill.getAttribute('data-views');
@@ -149,7 +161,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tvImg) {
         tvImg.src = activePin.getAttribute('data-img') || '/landing/assets/promo_retail.jpg';
         const pos = activePin.getAttribute('data-pos') || 'center center';
+        const fit = activePin.getAttribute('data-fit') || 'cover';
         tvImg.style.objectPosition = pos;
+        tvImg.style.objectFit = fit;
+
+        const tvBackdrop = document.getElementById('loja-tv-backdrop');
+        if (tvBackdrop) {
+          if (fit === 'contain') {
+            tvBackdrop.style.backgroundImage = `url('${activePin.getAttribute('data-img')}')`;
+            tvBackdrop.style.display = 'block';
+          } else {
+            tvBackdrop.style.display = 'none';
+          }
+        }
+
         tvImg.style.opacity = '1';
         tvImg.style.transform = 'scale(1)';
       }
