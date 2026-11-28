@@ -111,14 +111,14 @@
           <!-- Barra de Estado de la Pantalla en Vivo -->
           <div class="tv-terminal-topbar">
             <div class="tv-channel-tag">
-              <span class="pulse-dot"></span> <span id="hero-tv-tag">EN VIVO • MALL PLAZA CENTRAL</span>
+              <span class="pulse-dot"></span> <span id="hero-tv-tag">EN VIVO • CENTRO COMERCIAL LOJA</span>
             </div>
             <div class="tv-res-badge">4K HDR • 60 FPS</div>
           </div>
 
           <!-- Marco de TV Realista con Pantalla Activa -->
           <div class="hero-tv-bezel">
-            <img id="hero-tv-img" src="/landing/assets/promo_retail.jpg" alt="Transmisión en televisor comercial"
+            <img id="hero-tv-img" src="/landing/assets/pantalla_centro_loja.jpg" alt="Transmisión en televisor comercial Loja"
               class="hero-screen-image" onclick="openImageLightbox(this.src, document.getElementById('hero-tv-tag').textContent)">
             <div class="screen-glare-effect"></div>
           </div>
@@ -127,35 +127,35 @@
           <div class="hero-tv-footer">
             <div class="tv-stat">
               <span class="tv-stat-label">Audiencia Diaria</span>
-              <strong class="tv-stat-val" id="hero-tv-views">+45,000 personas</strong>
+              <strong class="tv-stat-val" id="hero-tv-views">+52,000 personas</strong>
             </div>
             <div class="tv-stat">
               <span class="tv-stat-label">Ubicación</span>
-              <strong class="tv-stat-val" id="hero-tv-loc">Pasillo Central Retail</strong>
+              <strong class="tv-stat-val" id="hero-tv-loc">Av. 18 de Noviembre y 10 de Agosto</strong>
             </div>
             <div class="tv-stat">
               <span class="tv-stat-label">Frecuencia</span>
-              <strong class="tv-stat-val" id="hero-tv-freq">Pases cada 2 min</strong>
+              <strong class="tv-stat-val" id="hero-tv-freq">Pases cada 90 seg</strong>
             </div>
           </div>
         </div>
 
-        <!-- Botones Selectores de Pantalla Interactiva -->
+        <!-- Botones Selectores del Carrusel de Pantallas -->
         <div class="tv-switch-pills">
-          <button class="pill-btn active" data-img="/landing/assets/promo_retail.jpg"
-            data-tag="EN VIVO • MALL PLAZA CENTRAL" data-views="+45,000 personas" data-loc="Pasillo Central Retail"
-            data-freq="Pases cada 2 min">
-            🛍️ Centro Comercial
-          </button>
-          <button class="pill-btn" data-img="/landing/assets/promo_food.jpg"
-            data-tag="EN VIVO • FOOD HALL GOURMET" data-views="+28,000 personas" data-loc="Plazoleta de Comidas"
+          <button type="button" class="pill-btn active" data-img="/landing/assets/pantalla_centro_loja.jpg"
+            data-tag="EN VIVO • CENTRO COMERCIAL LOJA" data-views="+52,000 personas" data-loc="Av. 18 de Noviembre y 10 de Agosto"
             data-freq="Pases cada 90 seg">
-            🍔 Zona Gourmet
+            🏢 Centro Comercial Loja
           </button>
-          <button class="pill-btn" data-img="/landing/assets/promo_tech.jpg"
-            data-tag="EN VIVO • TORRE FINANCIERA" data-views="+22,000 ejecutivos" data-loc="Lobby de Ascensores"
-            data-freq="Pases continuos">
-            💼 Hub Corporativo
+          <button type="button" class="pill-btn" data-img="/landing/assets/pantalla_calle_lourdes.jpg"
+            data-tag="EN VIVO • CALLE LOURDES TRADICIONAL" data-views="+26,000 personas" data-loc="Calle Lourdes y Bolívar"
+            data-freq="Pases cada 60 seg">
+            🏛️ Calle Lourdes
+          </button>
+          <button type="button" class="pill-btn" data-img="/landing/assets/pantalla_puerta_ciudad.jpg"
+            data-tag="EN VIVO • PUERTA DE LA CIUDAD" data-views="+48,000 vehículos" data-loc="Puerta de la Ciudad (Acceso Norte)"
+            data-freq="Pases sincronizados">
+            🏰 Puerta de la Ciudad
           </button>
         </div>
       </div>
@@ -480,33 +480,33 @@
                       data-name="Parque Central - Calle 10 de Agosto"
                       data-zone="Centro Histórico & Financiero"
                       data-loc="Parque Central — Calle 10 de Agosto y Bernardo Valdivieso"
-                      data-views="+42,000 peatones/día"
+                      data-views="+52,000 peatones/día"
                       data-specs="65&quot; 4K UHD Antirreflejo"
                       data-freq="Pases continuos cada 60 seg"
                       data-channel="CANAL 02"
                       data-desc="Frente a la Catedral, Gobernación y principales entidades bancarias. El punto con mayor densidad peatonal y comercial de toda la ciudad de Loja."
-                      data-img="/landing/assets/promo_tech.jpg"
+                      data-img="/landing/assets/pantalla_centro_loja.jpg"
                       aria-label="Ver pantalla Parque Central">
                 <span class="pin-ring"></span>
                 <span class="pin-core"><span class="pin-dot"></span></span>
                 <span class="pin-tooltip">Parque Central</span>
               </button>
 
-              <!-- Punto 3: Plaza San Sebastián -->
+              <!-- Punto 3: Plaza San Sebastián / Calle Lourdes -->
               <button type="button" class="loja-map-pin" style="top: 78.3%; left: 41.2%;" data-id="gourmet"
-                      data-name="Plaza San Sebastián (La Independencia)"
+                      data-name="Calle Lourdes & Plaza San Sebastián"
                       data-zone="Distrito Gourmet & Turístico"
-                      data-loc="Plaza San Sebastián — Glorieta & Torre del Reloj"
+                      data-loc="Calle Lourdes y Bolívar — Distrito Patrimonial"
                       data-views="+28,000 visitas/día"
                       data-specs="65&quot; Full HD Weatherproof"
                       data-freq="Pases cada 90 seg"
                       data-channel="CANAL 03"
-                      data-desc="Corredor cultural, gastronómico y patrimonial de Loja. Impacto prémium en clientes de cafeterías de especialidad, restaurantes y vida nocturna."
-                      data-img="/landing/assets/promo_food.jpg"
-                      aria-label="Ver pantalla Plaza San Sebastián">
+                      data-desc="Corredor cultural, gastronómico y patrimonial de Loja bajo el arco de Lourdes. Impacto prémium en clientes de cafeterías, galerías y turismo."
+                      data-img="/landing/assets/pantalla_calle_lourdes.jpg"
+                      aria-label="Ver pantalla Calle Lourdes">
                 <span class="pin-ring"></span>
                 <span class="pin-core"><span class="pin-dot"></span></span>
-                <span class="pin-tooltip">San Sebastián</span>
+                <span class="pin-tooltip">Calle Lourdes</span>
               </button>
 
               <!-- Punto 4: Puerta de la Ciudad -->
@@ -514,12 +514,12 @@
                       data-name="Puerta de la Ciudad"
                       data-zone="Acceso Principal Norte"
                       data-loc="Puerta de la Ciudad — Av. Gran Colombia y Cuxibamba"
-                      data-views="+35,000 vehículos/día"
+                      data-views="+48,000 vehículos/día"
                       data-specs="75&quot; 4K Outdoor High-Impact"
                       data-freq="Pases de 15s sincronizados"
                       data-channel="CANAL 04"
                       data-desc="El monumento más icónico y puerta de ingreso vehicular obligatorio a Loja. Altísimo impacto visual diurno y nocturno ante tráfico rodado ininterrumpido."
-                      data-img="/landing/assets/promo_retail.jpg"
+                      data-img="/landing/assets/pantalla_puerta_ciudad.jpg"
                       aria-label="Ver pantalla Puerta de la Ciudad">
                 <span class="pin-ring"></span>
                 <span class="pin-core"><span class="pin-dot"></span></span>
