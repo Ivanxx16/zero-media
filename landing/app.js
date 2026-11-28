@@ -101,7 +101,81 @@ document.addEventListener('DOMContentLoaded', () => {
     startAutoCycle();
   }
 
-  // 4. Close Lightbox on Escape Key
+  // 4. Interactive Loja Map Pins & TV Preview Panel
+  const mapPins = document.querySelectorAll('.loja-map-pin');
+  const quickBtns = document.querySelectorAll('.quick-sel-buttons .quick-btn');
+  const tvImg = document.getElementById('loja-tv-img');
+  const tvZone = document.getElementById('loja-tv-zone');
+  const tvViews = document.getElementById('loja-tv-views');
+  const tvTitle = document.getElementById('loja-tv-title');
+  const tvDesc = document.getElementById('loja-tv-desc');
+  const tvSpecs = document.getElementById('loja-tv-specs');
+  const tvFreq = document.getElementById('loja-tv-freq');
+  const tvLoc = document.getElementById('loja-tv-loc');
+  const tvChannel = document.getElementById('loja-tv-channel');
+
+  function selectLojaLocation(targetId) {
+    let activePin = null;
+
+    mapPins.forEach(pin => {
+      if (pin.getAttribute('data-id') === targetId) {
+        pin.classList.add('active');
+        activePin = pin;
+      } else {
+        pin.classList.remove('active');
+      }
+    });
+
+    quickBtns.forEach(btn => {
+      if (btn.getAttribute('data-target') === targetId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    if (!activePin) return;
+
+    // Crossfade preview smoothly
+    if (tvImg) {
+      tvImg.style.opacity = '0.35';
+      tvImg.style.transform = 'scale(0.98)';
+    }
+
+    setTimeout(() => {
+      if (tvImg) {
+        tvImg.src = activePin.getAttribute('data-img') || '/landing/assets/promo_retail.jpg';
+        tvImg.style.opacity = '1';
+        tvImg.style.transform = 'scale(1)';
+      }
+      if (tvZone) tvZone.textContent = '📍 ' + (activePin.getAttribute('data-zone') || 'Loja');
+      if (tvViews) tvViews.textContent = activePin.getAttribute('data-views') || '';
+      if (tvTitle) tvTitle.textContent = activePin.getAttribute('data-name') || '';
+      if (tvDesc) tvDesc.textContent = activePin.getAttribute('data-desc') || '';
+      if (tvSpecs) tvSpecs.textContent = activePin.getAttribute('data-specs') || '';
+      if (tvFreq) tvFreq.textContent = activePin.getAttribute('data-freq') || '';
+      if (tvLoc) tvLoc.textContent = activePin.getAttribute('data-loc') || '';
+      if (tvChannel) tvChannel.textContent = 'EN VIVO • ' + (activePin.getAttribute('data-channel') || 'CANAL 01');
+    }, 120);
+  }
+
+  mapPins.forEach(pin => {
+    pin.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = pin.getAttribute('data-id');
+      selectLojaLocation(id);
+    });
+  });
+
+  quickBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = btn.getAttribute('data-target');
+      selectLojaLocation(targetId);
+    });
+  });
+
+  // 5. Close Lightbox on Escape Key
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeImageLightbox();

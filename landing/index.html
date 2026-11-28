@@ -324,7 +324,7 @@
         </div>
       </div>
 
-      <!-- Galería de Pantallas en la Ciudad -->
+      <!-- Galería de Pantallas en la Ciudad -> Mapa Interactivo de Loja -->
       <div class="city-screens-section" id="pantallas-ciudad">
         <div class="section-header" style="margin-top: 55px;">
           <div class="section-badge">
@@ -332,113 +332,286 @@
           </div>
           <h3 class="section-title">Nuestras Pantallas Comerciales</h3>
           <p class="section-subtitle">
-            Haz clic en cualquier televisor para ampliar la toma y comprobar el impacto visual en vivo.
+            Haz clic en cualquier punto del mapa de Loja para previsualizar la pantalla comercial y comprobar su impacto visual en vivo.
           </p>
         </div>
 
-        <!-- Grilla de Fotos de Televisores en la Ciudad -->
-        <div class="city-screens-grid">
-
-          <!-- Pantalla 1: Mall & Centro Comercial -->
-          <div class="screen-showcase-card">
-            <div class="tv-mockup-frame">
-              <div class="tv-bezel">
-                <div class="tv-camera-dot"></div>
-                <img src="/landing/assets/promo_retail.jpg" alt="Pantalla en Centro Comercial" class="tv-screen-img"
-                  onclick="openImageLightbox(this.src, 'Centro Comercial Plaza Central — Pantalla 75 pulgadas 4K')">
-                <div class="tv-onair-badge">
-                  <span class="pulse-dot"></span> EN VIVO • CANAL 01
-                </div>
+        <!-- Interfaz interactiva: Mapa de Loja + Panel de TV -->
+        <div class="loja-interactive-wrapper">
+          
+          <!-- Columna Izquierda: Mapa Blueprint / Réplica Loja -->
+          <div class="loja-map-card">
+            <div class="map-card-header">
+              <div class="map-header-left">
+                <span class="map-live-indicator"><span class="pulse-dot"></span> Red Loja Activa</span>
+                <span class="map-city-tag">LOJA • ECUADOR</span>
               </div>
-              <div class="tv-stand"></div>
+              <div class="map-coords-badge">
+                <span>3°59'S 79°12'W</span>
+                <span class="map-points-count">5 Puntos Online</span>
+              </div>
             </div>
-            <div class="screen-card-info">
-              <div class="screen-card-header">
-                <span class="screen-location-pin">📍 Centro Comercial</span>
-                <span class="screen-views-tag">+45,000 visitas/día</span>
-              </div>
-              <h4 class="screen-title">Mall Plaza Central</h4>
-              <p class="screen-desc">
-                Pasillo principal frente a tiendas ancla. Máxima visibilidad ante familias y compradores activos.
-              </p>
-              <div class="screen-meta">
-                <span>📐 75" 4K UHD</span>
-                <span>⏱️ Pases cada 2 min</span>
-              </div>
-              <div class="screen-card-action">
-                <a href="/app" class="btn btn-primary btn-block">
-                  <span>Publicitar en esta Pantalla</span> ➔
-                </a>
+
+            <!-- Contenedor del Mapa con SVG de fondo y pines interactivos -->
+            <div class="loja-map-viewport" id="loja-map-viewport">
+              <!-- SVG Blueprint réplica de la geografía de Loja -->
+              <svg class="loja-svg-canvas" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grilla y Filtros Blueprint -->
+                <defs>
+                  <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(37, 99, 235, 0.08)" stroke-width="1"/>
+                  </pattern>
+                  <linearGradient id="riverZamoraGrad" x1="0%" y1="100%" x2="50%" y2="0%">
+                    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                  </linearGradient>
+                  <linearGradient id="riverMalacatosGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#0369a1" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                  </linearGradient>
+                  <radialGradient id="radarScanGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(37, 99, 235, 0.14)"/>
+                    <stop offset="60%" stop-color="rgba(37, 99, 235, 0.03)"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Fondo base y radar -->
+                <rect width="800" height="600" fill="#0A0E1A" rx="12"/>
+                <rect width="800" height="600" fill="url(#mapGrid)" rx="12"/>
+                <circle cx="400" cy="300" r="250" fill="url(#radarScanGrad)"/>
+                <circle cx="400" cy="300" r="190" fill="none" stroke="rgba(59, 130, 246, 0.12)" stroke-dasharray="4 6"/>
+                <circle cx="400" cy="300" r="285" fill="none" stroke="rgba(59, 130, 246, 0.07)" stroke-dasharray="2 8"/>
+
+                <!-- Relieve / Contornos de cerros del valle de Loja -->
+                <path d="M 30,100 Q 120,60 220,120 T 320,200 T 260,380 T 180,520 T 60,560" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
+                <path d="M 760,80 Q 680,120 620,220 T 680,360 T 630,480 T 720,570" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
+
+                <!-- Ríos de Loja: Zamora y Malacatos -->
+                <!-- Río Zamora (flanco oriental hacia el norte) -->
+                <path d="M 525,580 Q 560,480 540,380 T 560,260 Q 550,210 460,160 T 430,40" 
+                      fill="none" stroke="url(#riverZamoraGrad)" stroke-width="4.5" stroke-linecap="round" filter="drop-shadow(0 0 6px rgba(56, 189, 248, 0.5))"/>
+                <!-- Río Malacatos (eje central hacia el norte) -->
+                <path d="M 390,590 Q 400,480 395,370 T 385,250 Q 380,210 420,170 T 430,150" 
+                      fill="none" stroke="url(#riverMalacatosGrad)" stroke-width="3.5" stroke-linecap="round" filter="drop-shadow(0 0 5px rgba(56, 189, 248, 0.4))"/>
+
+                <!-- Red vial y Avenidas principales de Loja -->
+                <!-- Av. Cuxibamba / Gran Colombia (Eje Norte) -->
+                <path d="M 440,30 L 450,110 L 390,190 L 390,260" fill="none" stroke="#253552" stroke-width="4" stroke-linecap="round"/>
+                <!-- Av. Universitaria (Eje longitudinal comercial) -->
+                <path d="M 370,190 L 370,580" fill="none" stroke="#253552" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Av. 18 de Noviembre (Eje comercial paralelo) -->
+                <path d="M 350,195 L 350,570" fill="none" stroke="#2a3f66" stroke-width="3" stroke-linecap="round"/>
+                <!-- Calle 10 de Agosto (Eje transversal central) -->
+                <line x1="240" y1="345" x2="520" y2="345" stroke="#3b537d" stroke-width="3" stroke-linecap="round"/>
+                <!-- Calle Bolívar -->
+                <line x1="250" y1="375" x2="520" y2="375" stroke="#1f2d47" stroke-width="2"/>
+                <!-- Calle Sucre -->
+                <line x1="250" y1="410" x2="510" y2="410" stroke="#1f2d47" stroke-width="2"/>
+                <!-- Calle Colón -->
+                <line x1="240" y1="310" x2="500" y2="310" stroke="#1f2d47" stroke-width="2"/>
+                <!-- Calle Rocafuerte -->
+                <line x1="240" y1="280" x2="490" y2="280" stroke="#1f2d47" stroke-width="2"/>
+                <!-- Calle Mercadillo -->
+                <line x1="260" y1="445" x2="510" y2="445" stroke="#1f2d47" stroke-width="2"/>
+                <!-- Calle Azuay -->
+                <line x1="265" y1="480" x2="500" y2="480" stroke="#1f2d47" stroke-width="2"/>
+                <!-- Av. Orillas del Zamora -->
+                <path d="M 505,200 L 535,280 L 525,400" fill="none" stroke="#233554" stroke-width="2.5"/>
+                <!-- Av. Manuel Agustín Aguirre -->
+                <path d="M 405,200 L 410,570" fill="none" stroke="#213250" stroke-width="2.5"/>
+
+                <!-- Manzanas y zonas urbanas de Loja -->
+                <rect x="290" y="275" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="290" y="310" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="290" y="345" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="290" y="380" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="290" y="415" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="290" y="450" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+
+                <rect x="420" y="275" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="420" y="310" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="420" y="345" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="420" y="380" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+                <rect x="420" y="415" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
+
+                <!-- Parque Central (Área verde céntrica) -->
+                <rect x="360" y="335" width="30" height="25" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.4)"/>
+                <!-- Plaza San Sebastián -->
+                <rect x="335" y="460" width="28" height="24" rx="4" fill="rgba(16, 185, 129, 0.12)" stroke="rgba(16, 185, 129, 0.3)"/>
+
+                <!-- Etiquetas geográficas de Loja -->
+                <text x="445" y="70" fill="rgba(148, 163, 184, 0.6)" font-size="10" font-family="'JetBrains Mono', monospace" letter-spacing="1">SALIDA NORTE / CUENCA</text>
+                <text x="565" y="380" fill="rgba(56, 189, 248, 0.7)" font-size="9" font-family="'JetBrains Mono', monospace" font-style="italic">RÍO ZAMORA</text>
+                <text x="325" y="550" fill="rgba(56, 189, 248, 0.6)" font-size="9" font-family="'JetBrains Mono', monospace" font-style="italic">RÍO MALACATOS</text>
+                <text x="180" y="348" fill="rgba(148, 163, 184, 0.5)" font-size="9" font-family="sans-serif">C. 10 de Agosto</text>
+                <text x="330" y="210" fill="rgba(148, 163, 184, 0.5)" font-size="8.5" font-family="sans-serif" transform="rotate(-90 330 210)">Av. 18 de Noviembre</text>
+                <text x="382" y="520" fill="rgba(148, 163, 184, 0.5)" font-size="8.5" font-family="sans-serif" transform="rotate(-90 382 520)">Av. Universitaria</text>
+
+                <!-- Rosa de los Vientos -->
+                <g transform="translate(730, 80)">
+                  <circle cx="0" cy="0" r="20" fill="rgba(15, 23, 42, 0.7)" stroke="rgba(59, 130, 246, 0.3)"/>
+                  <polygon points="0,-16 4,0 0,16 -4,0" fill="rgba(59, 130, 246, 0.6)"/>
+                  <polygon points="0,-16 4,0 0,-4" fill="#60a5fa"/>
+                  <text x="0" y="-20" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="bold" font-family="'JetBrains Mono', monospace">N</text>
+                </g>
+              </svg>
+
+              <!-- Pines Interactivos en el Mapa (Botones accesibles con pulso de radar) -->
+              <!-- Punto 1: Mall Plaza del Valle -->
+              <button type="button" class="loja-map-pin active" style="top: 41.6%; left: 68.7%;" data-id="mall" 
+                      data-name="Mall Plaza del Valle"
+                      data-zone="Zona Norte / Valle"
+                      data-loc="Mall Plaza del Valle — Pasillo Principal"
+                      data-views="+48,000 visitas/día"
+                      data-specs="75&quot; 4K UHD Ultra-Bright"
+                      data-freq="Pases cada 90 seg"
+                      data-channel="CANAL 01"
+                      data-desc="Ubicado en el pasillo principal y patio de comidas del centro comercial con mayor afluencia de Loja. Máximo alcance familiar, juvenil y compradores de alto consumo."
+                      data-img="/landing/assets/promo_retail.jpg"
+                      aria-label="Ver pantalla Mall Plaza del Valle">
+                <span class="pin-ring"></span>
+                <span class="pin-core"><span class="pin-dot"></span></span>
+                <span class="pin-tooltip">Mall Plaza del Valle</span>
+              </button>
+
+              <!-- Punto 2: Parque Central -->
+              <button type="button" class="loja-map-pin" style="top: 57.5%; left: 47.5%;" data-id="centro"
+                      data-name="Parque Central - Calle 10 de Agosto"
+                      data-zone="Centro Histórico & Financiero"
+                      data-loc="Parque Central — Calle 10 de Agosto y Bernardo Valdivieso"
+                      data-views="+42,000 peatones/día"
+                      data-specs="65&quot; 4K UHD Antirreflejo"
+                      data-freq="Pases continuos cada 60 seg"
+                      data-channel="CANAL 02"
+                      data-desc="Frente a la Catedral, Gobernación y principales entidades bancarias. El punto con mayor densidad peatonal y comercial de toda la ciudad de Loja."
+                      data-img="/landing/assets/promo_tech.jpg"
+                      aria-label="Ver pantalla Parque Central">
+                <span class="pin-ring"></span>
+                <span class="pin-core"><span class="pin-dot"></span></span>
+                <span class="pin-tooltip">Parque Central</span>
+              </button>
+
+              <!-- Punto 3: Plaza San Sebastián -->
+              <button type="button" class="loja-map-pin" style="top: 78.3%; left: 41.2%;" data-id="gourmet"
+                      data-name="Plaza San Sebastián (La Independencia)"
+                      data-zone="Distrito Gourmet & Turístico"
+                      data-loc="Plaza San Sebastián — Glorieta & Torre del Reloj"
+                      data-views="+28,000 visitas/día"
+                      data-specs="65&quot; Full HD Weatherproof"
+                      data-freq="Pases cada 90 seg"
+                      data-channel="CANAL 03"
+                      data-desc="Corredor cultural, gastronómico y patrimonial de Loja. Impacto prémium en clientes de cafeterías de especialidad, restaurantes y vida nocturna."
+                      data-img="/landing/assets/promo_food.jpg"
+                      aria-label="Ver pantalla Plaza San Sebastián">
+                <span class="pin-ring"></span>
+                <span class="pin-core"><span class="pin-dot"></span></span>
+                <span class="pin-tooltip">San Sebastián</span>
+              </button>
+
+              <!-- Punto 4: Puerta de la Ciudad -->
+              <button type="button" class="loja-map-pin" style="top: 30.8%; left: 46.8%;" data-id="puerta"
+                      data-name="Puerta de la Ciudad"
+                      data-zone="Acceso Principal Norte"
+                      data-loc="Puerta de la Ciudad — Av. Gran Colombia y Cuxibamba"
+                      data-views="+35,000 vehículos/día"
+                      data-specs="75&quot; 4K Outdoor High-Impact"
+                      data-freq="Pases de 15s sincronizados"
+                      data-channel="CANAL 04"
+                      data-desc="El monumento más icónico y puerta de ingreso vehicular obligatorio a Loja. Altísimo impacto visual diurno y nocturno ante tráfico rodado ininterrumpido."
+                      data-img="/landing/assets/promo_retail.jpg"
+                      aria-label="Ver pantalla Puerta de la Ciudad">
+                <span class="pin-ring"></span>
+                <span class="pin-core"><span class="pin-dot"></span></span>
+                <span class="pin-tooltip">Puerta de la Ciudad</span>
+              </button>
+
+              <!-- Punto 5: Terminal Terrestre Reina del Cisne -->
+              <button type="button" class="loja-map-pin" style="top: 17.5%; left: 57.5%;" data-id="terminal"
+                      data-name="Terminal Terrestre Reina del Cisne"
+                      data-zone="Hub de Tránsito Provincial"
+                      data-loc="Terminal Terrestre — Andén Principal y Sala de Espera"
+                      data-views="+31,000 viajeros/día"
+                      data-specs="65&quot; 4K HDR Alta Densidad"
+                      data-freq="Transmisión 24/7 sin pausas"
+                      data-channel="CANAL 05"
+                      data-desc="Lobby central de andenes y boleterías. Conexión directa y constante con viajeros provinciales, turistas interurbanos y transporte intercantonal."
+                      data-img="/landing/assets/promo_tech.jpg"
+                      aria-label="Ver pantalla Terminal Terrestre">
+                <span class="pin-ring"></span>
+                <span class="pin-core"><span class="pin-dot"></span></span>
+                <span class="pin-tooltip">Terminal Reina del Cisne</span>
+              </button>
+            </div>
+
+            <!-- Selector rápido inferior de puntos -->
+            <div class="map-quick-selector">
+              <span class="quick-sel-label">Puntos en Loja:</span>
+              <div class="quick-sel-buttons">
+                <button type="button" class="quick-btn active" data-target="mall">Mall del Valle</button>
+                <button type="button" class="quick-btn" data-target="centro">Parque Central</button>
+                <button type="button" class="quick-btn" data-target="gourmet">San Sebastián</button>
+                <button type="button" class="quick-btn" data-target="puerta">Puerta Ciudad</button>
+                <button type="button" class="quick-btn" data-target="terminal">Terminal</button>
               </div>
             </div>
           </div>
 
-          <!-- Pantalla 2: Zona Gastronómica & Food Court -->
-          <div class="screen-showcase-card">
+          <!-- Columna Derecha: Panel de Previsualización del TV en esa Ubicación -->
+          <div class="loja-tv-detail-card" id="loja-tv-detail-card">
+            
+            <!-- Marco TV Mockup en el panel -->
             <div class="tv-mockup-frame">
               <div class="tv-bezel">
                 <div class="tv-camera-dot"></div>
-                <img src="/landing/assets/promo_food.jpg" alt="Pantalla en Zona Gastronómica" class="tv-screen-img"
-                  onclick="openImageLightbox(this.src, 'Food Hall Gourmet — Pantalla 65 pulgadas Full HD')">
-                <div class="tv-onair-badge">
-                  <span class="pulse-dot"></span> EN VIVO • CANAL 02
+                <img id="loja-tv-img" src="/landing/assets/promo_retail.jpg" alt="Pantalla Comercial en Loja" class="tv-screen-img"
+                     onclick="openImageLightbox(this.src, document.getElementById('loja-tv-title').textContent + ' — ' + document.getElementById('loja-tv-specs').textContent)">
+                <div class="tv-onair-badge" id="loja-tv-badge">
+                  <span class="pulse-dot"></span> <span id="loja-tv-channel">EN VIVO • CANAL 01</span>
                 </div>
               </div>
               <div class="tv-stand"></div>
             </div>
-            <div class="screen-card-info">
-              <div class="screen-card-header">
-                <span class="screen-location-pin">📍 Zona Gourmet</span>
-                <span class="screen-views-tag">+28,000 visitas/día</span>
-              </div>
-              <h4 class="screen-title">Food Hall & Plazoleta</h4>
-              <p class="screen-desc">
-                Ubicada en el área de comedores. Exposición prolongada mientras los clientes disfrutan su comida.
-              </p>
-              <div class="screen-meta">
-                <span>📐 65" Full HD</span>
-                <span>⏱️ Pases cada 90 seg</span>
-              </div>
-              <div class="screen-card-action">
-                <a href="/app" class="btn btn-primary btn-block">
-                  <span>Publicitar en esta Pantalla</span> ➔
-                </a>
-              </div>
-            </div>
-          </div>
 
-          <!-- Pantalla 3: Centro Financiero & Hub Corporativo -->
-          <div class="screen-showcase-card">
-            <div class="tv-mockup-frame">
-              <div class="tv-bezel">
-                <div class="tv-camera-dot"></div>
-                <img src="/landing/assets/promo_tech.jpg" alt="Pantalla en Centro Financiero" class="tv-screen-img"
-                  onclick="openImageLightbox(this.src, 'Centro Financiero Torre Media — Pantalla 65 pulgadas')">
-                <div class="tv-onair-badge">
-                  <span class="pulse-dot"></span> EN VIVO • CANAL 03
+            <!-- Información detallada de la pantalla seleccionada -->
+            <div class="loja-tv-info">
+              <div class="screen-card-header">
+                <span class="screen-location-pin" id="loja-tv-zone">📍 Zona Norte / Valle</span>
+                <span class="screen-views-tag" id="loja-tv-views">+48,000 visitas/día</span>
+              </div>
+              
+              <h4 class="screen-title" id="loja-tv-title">Mall Plaza del Valle</h4>
+              
+              <p class="screen-desc" id="loja-tv-desc">
+                Ubicado en el pasillo principal y patio de comidas del centro comercial con mayor afluencia de Loja. Máximo alcance familiar, juvenil y compradores de alto consumo.
+              </p>
+
+              <div class="loja-specs-grid">
+                <div class="loja-spec-item">
+                  <span class="spec-label">📐 Formato:</span>
+                  <span class="spec-val" id="loja-tv-specs">75" 4K UHD Ultra-Bright</span>
+                </div>
+                <div class="loja-spec-item">
+                  <span class="spec-label">⏱️ Rotación:</span>
+                  <span class="spec-val" id="loja-tv-freq">Pases cada 90 seg</span>
+                </div>
+                <div class="loja-spec-item">
+                  <span class="spec-label">📍 Ubicación:</span>
+                  <span class="spec-val" id="loja-tv-loc">Mall Plaza del Valle — Pasillo Principal</span>
+                </div>
+                <div class="loja-spec-item">
+                  <span class="spec-label">📡 Transmisión:</span>
+                  <span class="spec-val text-success">🟢 Conectada &amp; Sincronizada</span>
                 </div>
               </div>
-              <div class="tv-stand"></div>
-            </div>
-            <div class="screen-card-info">
-              <div class="screen-card-header">
-                <span class="screen-location-pin">📍 Hub Financiero</span>
-                <span class="screen-views-tag">+22,000 ejecutivos/día</span>
-              </div>
-              <h4 class="screen-title">Torre Corporativa</h4>
-              <p class="screen-desc">
-                Lobby principal y ascensores. Impacto directo en profesionales, ejecutivos y clientes de alto valor.
-              </p>
-              <div class="screen-meta">
-                <span>📐 65" 4K Slim</span>
-                <span>⏱️ Pases continuos</span>
-              </div>
-              <div class="screen-card-action">
-                <a href="/app" class="btn btn-primary btn-block">
+
+              <div class="loja-card-action">
+                <a href="/app" class="btn btn-primary btn-block btn-lg">
                   <span>Publicitar en esta Pantalla</span> ➔
                 </a>
               </div>
             </div>
+
           </div>
 
         </div>
