@@ -69,6 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setTimeout(() => {
       heroImg.src = pill.getAttribute('data-img');
+      const pos = pill.getAttribute('data-pos') || 'center center';
+      heroImg.style.objectPosition = pos;
+
       if (heroTag) heroTag.textContent = pill.getAttribute('data-tag');
       if (heroViews) heroViews.textContent = pill.getAttribute('data-views');
       if (heroLoc) heroLoc.textContent = pill.getAttribute('data-loc');
@@ -145,6 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       if (tvImg) {
         tvImg.src = activePin.getAttribute('data-img') || '/landing/assets/promo_retail.jpg';
+        const pos = activePin.getAttribute('data-pos') || 'center center';
+        tvImg.style.objectPosition = pos;
         tvImg.style.opacity = '1';
         tvImg.style.transform = 'scale(1)';
       }
