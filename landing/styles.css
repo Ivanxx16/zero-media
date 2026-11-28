@@ -530,38 +530,19 @@ body {
 .hero-tv-bezel {
   position: relative;
   width: 100%;
-  height: 310px;
+  height: 290px;
   background: #000;
   overflow: hidden;
   cursor: pointer;
 }
 
-.tv-backdrop-blur {
-  position: absolute;
-  inset: -15px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(18px) brightness(0.4);
-  transform: scale(1.15);
-  display: none;
-  pointer-events: none;
-  z-index: 1;
-}
-
 .hero-screen-image {
-  position: relative;
-  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center center;
   display: block;
-  transition: transform 0.3s ease, filter 0.3s ease, opacity 0.2s ease, object-position 0.2s ease;
-}
-
-.hero-tv-bezel:hover .hero-screen-image {
-  transform: scale(1.02);
-  filter: brightness(1.06);
+  transition: opacity 0.2s ease;
 }
 
 .screen-glare-effect {
@@ -581,6 +562,8 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: 58px;
+  box-sizing: border-box;
 }
 
 .tv-stat {
@@ -1273,14 +1256,13 @@ body {
 }
 
 .loja-tv-detail-card .tv-screen-img {
-  position: relative;
-  z-index: 2;
   width: 100%;
-  height: 240px;
+  height: 230px;
   object-fit: cover;
+  object-position: center center;
   display: block;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.25s ease, object-position 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .loja-tv-detail-card .tv-screen-img:hover {

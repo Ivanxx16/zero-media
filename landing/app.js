@@ -63,26 +63,13 @@ document.addEventListener('DOMContentLoaded', () => {
     pillBtns.forEach(p => p.classList.remove('active'));
     pill.classList.add('active');
 
-    // Quick smooth crossfade
-    heroImg.style.opacity = '0.3';
-    heroImg.style.transform = 'scale(0.98)';
+    // Smooth opacity crossfade without any geometric movement
+    heroImg.style.opacity = '0.4';
 
     setTimeout(() => {
       heroImg.src = pill.getAttribute('data-img');
-      const pos = pill.getAttribute('data-pos') || 'center center';
-      const fit = pill.getAttribute('data-fit') || 'cover';
-      heroImg.style.objectPosition = pos;
-      heroImg.style.objectFit = fit;
-
-      const heroBackdrop = document.getElementById('hero-tv-backdrop');
-      if (heroBackdrop) {
-        if (fit === 'contain') {
-          heroBackdrop.style.backgroundImage = `url('${pill.getAttribute('data-img')}')`;
-          heroBackdrop.style.display = 'block';
-        } else {
-          heroBackdrop.style.display = 'none';
-        }
-      }
+      heroImg.style.objectFit = 'cover';
+      heroImg.style.objectPosition = 'center center';
 
       if (heroTag) heroTag.textContent = pill.getAttribute('data-tag');
       if (heroViews) heroViews.textContent = pill.getAttribute('data-views');
@@ -90,8 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (heroFreq) heroFreq.textContent = pill.getAttribute('data-freq');
 
       heroImg.style.opacity = '1';
-      heroImg.style.transform = 'scale(1)';
-    }, 150);
+    }, 120);
   }
 
   pillBtns.forEach((pill, idx) => {
@@ -153,30 +139,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Crossfade preview smoothly
     if (tvImg) {
-      tvImg.style.opacity = '0.35';
-      tvImg.style.transform = 'scale(0.98)';
+      tvImg.style.opacity = '0.4';
     }
 
     setTimeout(() => {
       if (tvImg) {
         tvImg.src = activePin.getAttribute('data-img') || '/landing/assets/promo_retail.jpg';
-        const pos = activePin.getAttribute('data-pos') || 'center center';
-        const fit = activePin.getAttribute('data-fit') || 'cover';
-        tvImg.style.objectPosition = pos;
-        tvImg.style.objectFit = fit;
-
-        const tvBackdrop = document.getElementById('loja-tv-backdrop');
-        if (tvBackdrop) {
-          if (fit === 'contain') {
-            tvBackdrop.style.backgroundImage = `url('${activePin.getAttribute('data-img')}')`;
-            tvBackdrop.style.display = 'block';
-          } else {
-            tvBackdrop.style.display = 'none';
-          }
-        }
-
+        tvImg.style.objectFit = 'cover';
+        tvImg.style.objectPosition = 'center center';
         tvImg.style.opacity = '1';
-        tvImg.style.transform = 'scale(1)';
       }
       if (tvZone) tvZone.textContent = '📍 ' + (activePin.getAttribute('data-zone') || 'Loja');
       if (tvViews) tvViews.textContent = activePin.getAttribute('data-views') || '';
