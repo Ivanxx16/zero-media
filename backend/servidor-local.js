@@ -37,15 +37,25 @@ loadEnv();
 function getDetectedLocalIp() {
   try {
     const interfaces = os.networkInterfaces();
+    const priorityNames = ['wi-fi', 'wifi', 'ethernet', 'wlan', 'en0', 'eth0'];
+    let fallback = null;
     for (const name of Object.keys(interfaces)) {
+      const lower = name.toLowerCase();
+      const isVirtual = lower.includes('vmware') || lower.includes('virtual') || lower.includes('vethernet') || lower.includes('pseudo');
       for (const iface of interfaces[name]) {
         if (iface.family === 'IPv4' && !iface.internal) {
-          return iface.address;
+          if (!isVirtual && priorityNames.some(p => lower.includes(p))) {
+            return iface.address;
+          }
+          if (!isVirtual && !fallback) {
+            fallback = iface.address;
+          }
         }
       }
     }
+    if (fallback) return fallback;
   } catch (e) {}
-  return '192.168.110.129';
+  return '192.168.101.22';
 }
 
 const PORT = parseInt(process.env.PORT || '3000', 10);

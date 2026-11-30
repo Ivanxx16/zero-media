@@ -22,12 +22,12 @@ android {
         }
 
         // Default Environment: Point to local network IP for instant testing in BlueStacks, TV and Emulators
-        buildConfigField("String", "DEFAULT_BASE_URL", "\"http://192.168.110.129:3000/\"")
-        buildConfigField("String", "DEFAULT_SOCKET_URL", "\"http://192.168.110.129:3000/\"")
-        buildConfigField("String", "DEV_BASE_URL", "\"http://192.168.110.129:3000/\"")
-        buildConfigField("String", "DEV_SOCKET_URL", "\"http://192.168.110.129:3000/\"")
-        buildConfigField("String", "LAN_BASE_URL", "\"http://192.168.110.129:3000/\"")
-        buildConfigField("String", "LAN_SOCKET_URL", "\"http://192.168.110.129:3000/\"")
+        buildConfigField("String", "DEFAULT_BASE_URL", "\"http://192.168.101.22:3000/\"")
+        buildConfigField("String", "DEFAULT_SOCKET_URL", "\"http://192.168.101.22:3000/\"")
+        buildConfigField("String", "DEV_BASE_URL", "\"http://192.168.101.22:3000/\"")
+        buildConfigField("String", "DEV_SOCKET_URL", "\"http://192.168.101.22:3000/\"")
+        buildConfigField("String", "LAN_BASE_URL", "\"http://192.168.101.22:3000/\"")
+        buildConfigField("String", "LAN_SOCKET_URL", "\"http://192.168.101.22:3000/\"")
     }
 
     signingConfigs {
