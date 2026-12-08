@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -19,7 +20,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,6 +70,9 @@ import com.digitalsignage.tv.core.designsystem.theme.TextMuted
 import com.digitalsignage.tv.core.designsystem.theme.TextPrimary
 import com.digitalsignage.tv.core.designsystem.theme.TextSecondary
 import com.digitalsignage.tv.core.storage.AppEnvironment
+import com.digitalsignage.tv.core.network.socket.SocketConnectionState
+import com.digitalsignage.tv.core.designsystem.theme.StatusErrorRed
+import com.digitalsignage.tv.feature.pairing.ui.PlainStatus
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -294,13 +301,8 @@ fun InfrastructureDashboardScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.radialGradient(
-                    colors = listOf(SurfaceCard, DeepNavyBackground),
-                    radius = 1600f
-                )
-            )
-            .padding(32.dp)
+            .background(DxPaper)
+            .padding(horizontal = 40.dp, vertical = 28.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -316,43 +318,51 @@ fun InfrastructureDashboardScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = "0MEDIA",
-                            color = ElectricCyan,
-                            fontSize = 28.sp,
+                            color = DxInk,
+                            fontSize = 26.sp,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 2.sp
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
                             text = "Digital Signage OS",
-                            color = TextPrimary,
-                            fontSize = 22.sp,
+                            color = DxOrange,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
                     Text(
                         text = "Infraestructura Android TV & Conectividad Backend",
-                        color = TextSecondary,
-                        fontSize = 14.sp
+                        color = DxMuted,
+                        fontSize = 13.sp
                     )
                 }
 
-                // Status Badges Row
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                // Status Row (texto plano, sin burbujas)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(22.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     val connType = container.networkMonitor.getActiveConnectionType()
-                    StatusBadge(
+                    PlainStatus(
                         label = if (isOnline) "Red: $connType" else "Red: Desconectado",
-                        isActive = isOnline
+                        color = if (isOnline) StatusOnlineGreen else StatusErrorRed
                     )
-                    SocketStatusBadge(state = socketState)
-                    StatusBadge(
+                    val (wsLabel, wsColor) = when (socketState) {
+                        SocketConnectionState.CONNECTED, SocketConnectionState.AUTHENTICATED -> "WS: Conectado" to StatusOnlineGreen
+                        SocketConnectionState.CONNECTING -> "WS: Conectando..." to StatusWarningAmber
+                        SocketConnectionState.DISCONNECTED -> "WS: Desconectado" to StatusErrorRed
+                        SocketConnectionState.ERROR -> "WS: Error" to StatusErrorRed
+                    }
+                    PlainStatus(label = wsLabel, color = wsColor)
+                    PlainStatus(
                         label = "Env: ${appSettings.environment.name}",
-                        isActive = true,
-                        activeColor = SkyGlow
+                        color = DxOrange
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
             // Main Info Content: 2 Columns
             Row(
@@ -365,19 +375,14 @@ fun InfrastructureDashboardScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(SurfaceCard.copy(alpha = 0.9f))
-                        .border(1.dp, SurfaceBorder, RoundedCornerShape(16.dp))
-                        .padding(20.dp)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(DxSurface)
+                        .border(1.dp, DxLine, RoundedCornerShape(18.dp))
+                        .padding(22.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(
-                            text = "ESTADO DEL DISPOSITIVO",
-                            color = ElectricCyan,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp
-                        )
+                    Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
+                        DxSectionTitle("ESTADO DEL DISPOSITIVO")
 
                         InfoRow(label = "Hardware Fingerprint", value = deviceIdentity.hardwareFingerprint.take(24) + "...")
                         InfoRow(label = "Modelo", value = container.hardwareIdProvider.getDeviceInfo().model)
@@ -391,17 +396,19 @@ fun InfrastructureDashboardScreen(
                         InfoRow(label = "URL Backend REST", value = baseUrl)
 
                         connectionTestResult?.let { result ->
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(SurfaceCardElevated)
-                                    .padding(10.dp)
-                            ) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                val isBad = result.contains("Error") || result.contains("Fallo")
+                                Box(
+                                    modifier = Modifier
+                                        .size(9.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isBad) DxOrange else StatusOnlineGreen)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = result,
-                                    color = if (result.contains("Error") || result.contains("Fallo")) StatusWarningAmber else StatusOnlineGreen,
+                                    color = DxInk,
                                     fontSize = 13.sp,
                                     fontFamily = FontFamily.Monospace
                                 )
@@ -414,10 +421,11 @@ fun InfrastructureDashboardScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(SurfaceCard.copy(alpha = 0.9f))
-                        .border(1.dp, SurfaceBorder, RoundedCornerShape(16.dp))
-                        .padding(20.dp)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(DxSurface)
+                        .border(1.dp, DxLine, RoundedCornerShape(18.dp))
+                        .padding(horizontal = 18.dp, vertical = 16.dp)
                 ) {
                     if (logsVisible) {
                         Column {
@@ -426,17 +434,16 @@ fun InfrastructureDashboardScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "LOGS EN MEMORIA",
-                                    color = ElectricCyan,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                DxSectionTitle("LOGS EN MEMORIA")
                                 Card(
                                     onClick = { logsVisible = false },
-                                    colors = CardDefaults.colors(containerColor = SurfaceCardElevated)
+                                    colors = CardDefaults.colors(
+                                        containerColor = DxInk,
+                                        focusedContainerColor = DxOrange
+                                    ),
+                                    shape = CardDefaults.shape(shape = RoundedCornerShape(99.dp))
                                 ) {
-                                    Text("Cerrar", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = TextPrimary)
+                                    Text("Cerrar", modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = DxPaper, fontWeight = FontWeight.Bold)
                                 }
                             }
                             Spacer(modifier = Modifier.height(10.dp))
@@ -444,7 +451,7 @@ fun InfrastructureDashboardScreen(
                                 items(recentLogs) { log ->
                                     Text(
                                         text = log.formatted(),
-                                        color = if (log.level.name == "ERROR") StatusWarningAmber else TextMuted,
+                                        color = if (log.level.name == "ERROR") DxOrange else DxText2,
                                         fontSize = 11.sp,
                                         fontFamily = FontFamily.Monospace,
                                         modifier = Modifier.padding(vertical = 2.dp)
@@ -454,15 +461,13 @@ fun InfrastructureDashboardScreen(
                         }
                     } else {
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text(
-                                text = "ACCIONES DE INFRAESTRUCTURA (CONTROL REMOTO)",
-                                color = ElectricCyan,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.sp
-                            )
+                            DxSectionTitle("ACCIONES DE INFRAESTRUCTURA (CONTROL REMOTO)")
+                            Spacer(modifier = Modifier.height(2.dp))
 
                             // Action 1: Probar Conexión Backend
                             TvActionCard(
@@ -539,7 +544,7 @@ fun InfrastructureDashboardScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // Footer
             Row(
@@ -549,18 +554,40 @@ fun InfrastructureDashboardScreen(
             ) {
                 Text(
                     text = "D-Pad Navigation Activa | Android TV SDK 34 | Media3 Ready | Room DB WAL Mode",
-                    color = TextMuted,
+                    color = DxMuted,
                     fontSize = 12.sp
                 )
                 Text(
                     text = "0Media Signage v1.0.0",
-                    color = TextCode,
+                    color = DxText2,
                     fontSize = 12.sp,
                     fontFamily = FontFamily.Monospace
                 )
             }
         }
     }
+}
+
+// Colores del manual de marca de la landing (menú técnico)
+private val DxPaper = Color(0xFFF4F3EF)
+private val DxInk = Color(0xFF0A0B0E)
+private val DxSurface = Color(0xFFFFFFFF)
+private val DxSurfaceHi = Color(0xFFF1EFEA)
+private val DxLine = Color(0xFFDCD9D1)
+private val DxOrange = Color(0xFFFF8A1F)
+private val DxOrangeSoft = Color(0xFFFFF1E3)
+private val DxText2 = Color(0xFF56544F)
+private val DxMuted = Color(0xFF8B8F99)
+
+@Composable
+private fun DxSectionTitle(text: String) {
+    Text(
+        text = text,
+        color = DxOrange,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.sp
+    )
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -573,22 +600,27 @@ fun TvActionCard(
     Card(
         onClick = onClick,
         colors = CardDefaults.colors(
-            containerColor = SurfaceCardElevated,
-            focusedContainerColor = BrightBlue.copy(alpha = 0.25f)
+            containerColor = DxSurfaceHi,
+            focusedContainerColor = DxOrangeSoft
         ),
         border = CardDefaults.border(
+            border = Border(
+                border = androidx.compose.foundation.BorderStroke(1.dp, DxLine),
+                shape = RoundedCornerShape(12.dp)
+            ),
             focusedBorder = Border(
-                border = androidx.compose.foundation.BorderStroke(2.dp, ElectricCyan),
+                border = androidx.compose.foundation.BorderStroke(2.dp, DxOrange),
                 shape = RoundedCornerShape(12.dp)
             )
         ),
+        scale = CardDefaults.scale(focusedScale = 1.01f),
         shape = CardDefaults.shape(shape = RoundedCornerShape(12.dp)),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(text = title, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(text = description, color = TextSecondary, fontSize = 12.sp)
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)) {
+            Text(text = title, color = DxInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(text = description, color = DxText2, fontSize = 11.sp, maxLines = 1)
         }
     }
 }
@@ -600,10 +632,10 @@ fun InfoRow(label: String, value: String) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = label, color = TextSecondary, fontSize = 13.sp)
+        Text(text = label, color = DxText2, fontSize = 13.sp)
         Text(
             text = value,
-            color = TextCode,
+            color = DxInk,
             fontSize = 13.sp,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Medium
