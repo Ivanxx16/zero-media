@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,6 +69,19 @@ import com.digitalsignage.tv.core.network.socket.SocketConnectionState
 import com.digitalsignage.tv.feature.pairing.viewmodel.PairingUiState
 import com.digitalsignage.tv.feature.pairing.viewmodel.PairingViewModel
 
+// ---------- Paleta visual Zero Media (solo para esta pantalla) ----------
+// Mismo manual de marca de la landing: papel #F4F3EF, tinta #0A0B0E, naranja #FF8A1F
+private val ZmPaper = Color(0xFFF4F3EF)
+private val ZmInk = Color(0xFF0A0B0E)
+private val ZmSurface = Color(0xFFFFFFFF)
+private val ZmSurfaceHi = Color(0xFFEAE8E2)
+private val ZmLine = Color(0xFFDCD9D1)
+private val ZmOrange = Color(0xFFFF8A1F)
+private val ZmAmber = Color(0xFFFFB067)
+private val ZmCream = Color(0xFF0A0B0E)   // texto principal (tinta)
+private val ZmText2 = Color(0xFF56544F)
+private val ZmMuted = Color(0xFF8B8F99)
+
 @Composable
 fun PairingScreen(
     viewModel: PairingViewModel,
@@ -85,9 +99,8 @@ fun PairingScreen(
         modifier = modifier
             .fillMaxSize()
             .background(
-                Brush.radialGradient(
-                    colors = listOf(SurfaceCard, DeepNavyBackground),
-                    radius = 1800f
+                Brush.verticalGradient(
+                    colors = listOf(ZmPaper, ZmPaper)
                 )
             )
     ) {
@@ -98,8 +111,10 @@ fun PairingScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    horizontal = if (isCompact) 20.dp else 48.dp,
-                    vertical = if (isCompact) 10.dp else 28.dp
+                    start = if (isCompact) 24.dp else 64.dp,
+                    end = if (isCompact) 24.dp else 64.dp,
+                    top = if (isCompact) 12.dp else 36.dp,
+                    bottom = if (isCompact) 6.dp else 14.dp
                 )
                 .then(
                     if (isCompact) Modifier.verticalScroll(scrollState) else Modifier
@@ -196,15 +211,15 @@ fun PairingHeader(
             Box(
                 modifier = Modifier
                     .size(if (isCompact) 32.dp else 42.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(CircleShape)
                     .background(
-                        Brush.linearGradient(listOf(ElectricCyan, BrightBlue))
+                        Brush.linearGradient(listOf(ZmAmber, ZmOrange))
                     ),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = "0M",
-                    color = DeepNavyBackground,
+                    color = ZmInk,
                     fontWeight = FontWeight.Black,
                     fontSize = if (isCompact) 15.sp else 20.sp
                 )
@@ -213,38 +228,65 @@ fun PairingHeader(
             Column {
                 Text(
                     text = "0MEDIA DIGITAL SIGNAGE",
-                    color = ElectricCyan,
-                    fontSize = if (isCompact) 15.sp else 22.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = if (isCompact) 1.sp else 2.sp
+                    color = ZmCream,
+                    fontSize = if (isCompact) 15.sp else 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = if (isCompact) 0.5.sp else 1.sp
                 )
                 if (!isCompact) {
                     Text(
                         text = "VINCULACIÓN OFICIAL DE DISPOSITIVO",
-                        color = TextSecondary,
-                        fontSize = 13.sp,
-                        letterSpacing = 1.sp
+                        color = ZmMuted,
+                        fontSize = 12.sp,
+                        letterSpacing = 2.sp
                     )
                 }
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatusBadge(
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(22.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PlainStatus(
                 label = if (isOnline) "Red: $connectionType" else "Sin Internet",
-                isActive = isOnline,
-                activeColor = StatusOnlineGreen,
-                inactiveColor = StatusErrorRed
+                color = if (isOnline) StatusOnlineGreen else StatusErrorRed
             )
-            SocketStatusBadge(state = socketState)
+            val (wsLabel, wsColor) = when (socketState) {
+                SocketConnectionState.CONNECTED, SocketConnectionState.AUTHENTICATED -> "WS: Conectado" to StatusOnlineGreen
+                SocketConnectionState.CONNECTING -> "WS: Conectando..." to StatusWarningAmber
+                SocketConnectionState.DISCONNECTED -> "WS: Desconectado" to StatusErrorRed
+                SocketConnectionState.ERROR -> "WS: Error" to StatusErrorRed
+            }
+            PlainStatus(label = wsLabel, color = wsColor)
             if (!isCompact) {
-                StatusBadge(
+                PlainStatus(
                     label = "Servidor: $environmentName",
-                    isActive = true,
-                    activeColor = SkyGlow
+                    color = ZmOrange
                 )
             }
         }
+    }
+}
+
+/** Estado sin fondo: solo punto de color y texto */
+@Composable
+fun PlainStatus(label: String, color: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier
+                .size(9.dp)
+                .background(color, CircleShape)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = label,
+            color = ZmText2,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false
+        )
     }
 }
 
@@ -258,26 +300,29 @@ fun AwaitingAuthorizationContent(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(if (isCompact) 20.dp else 48.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (isCompact) 24.dp else 64.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Left Column: 6-char Manual Code Card, Instructions and Actions
         Column(
-            modifier = Modifier.weight(if (isCompact) 1.25f else 1.1f),
-            verticalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 16.dp)
+            modifier = Modifier
+                .weight(if (isCompact) 1.25f else 1.1f)
+                .then(if (isCompact) Modifier else Modifier.verticalScroll(rememberScrollState())),
+            verticalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 14.dp)
         ) {
             // Header Title
             Column(verticalArrangement = Arrangement.spacedBy(if (isCompact) 2.dp else 6.dp)) {
                 Text(
                     text = if (isCompact) "Vincular Pantalla con su Cuenta" else "Vincule esta pantalla con su cuenta",
-                    color = TextPrimary,
-                    fontSize = if (isCompact) 17.sp else 28.sp,
-                    fontWeight = FontWeight.Bold
+                    color = ZmCream,
+                    fontSize = if (isCompact) 18.sp else 28.sp,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = if (isCompact) 22.sp else 32.sp
                 )
                 if (!isCompact) {
                     Text(
                         text = "Siga estos pasos desde su teléfono celular o computadora:",
-                        color = TextSecondary,
+                        color = ZmText2,
                         fontSize = 15.sp
                     )
                 }
@@ -287,33 +332,25 @@ fun AwaitingAuthorizationContent(
             Column(verticalArrangement = Arrangement.spacedBy(if (isCompact) 4.dp else 8.dp)) {
                 Text(
                     text = "CÓDIGO MANUAL DE VINCULACIÓN",
-                    color = TextMuted,
-                    fontSize = if (isCompact) 10.sp else 12.sp,
+                    color = ZmMuted,
+                    fontSize = if (isCompact) 10.sp else 13.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp
+                    letterSpacing = 2.sp
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(if (isCompact) 2.dp else 4.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(SurfaceCardElevated)
-                            .border(1.5.dp, ElectricCyan.copy(alpha = 0.85f), RoundedCornerShape(12.dp))
-                            .padding(
-                                horizontal = if (isCompact) 16.dp else 28.dp,
-                                vertical = if (isCompact) 6.dp else 12.dp
-                            )
-                    ) {
+                    Box {
                         Text(
                             text = state.formattedCode,
-                            color = ElectricCyan,
-                            fontSize = if (isCompact) 26.sp else 36.sp,
+                            color = ZmInk,
+                            fontSize = if (isCompact) 30.sp else 52.sp,
                             fontWeight = FontWeight.Black,
                             fontFamily = FontFamily.Monospace,
-                            letterSpacing = if (isCompact) 3.sp else 4.sp
+                            letterSpacing = if (isCompact) 2.sp else 4.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
@@ -327,14 +364,11 @@ fun AwaitingAuthorizationContent(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(SurfaceCard.copy(alpha = 0.85f))
-                        .border(1.dp, SurfaceBorder.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .padding(vertical = 4.dp)
                 ) {
                     Text(
                         text = "💡 En el panel web: Pantallas > Vincular e ingrese este código o escanee el QR.",
-                        color = TextSecondary,
+                        color = ZmText2,
                         fontSize = 11.sp
                     )
                 }
@@ -342,12 +376,9 @@ fun AwaitingAuthorizationContent(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(SurfaceCard.copy(alpha = 0.85f))
-                        .border(1.dp, SurfaceBorder.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
-                        .padding(16.dp)
+                        .padding(top = 4.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         StepItem(number = "1", text = "Ingrese al panel web de administración con su cuenta.")
                         StepItem(number = "2", text = "Navegue a la sección Pantallas > Vincular Dispositivo.")
                         StepItem(number = "3", text = "Escanee el código QR o ingrese el código de seis caracteres.")
@@ -356,24 +387,32 @@ fun AwaitingAuthorizationContent(
             }
 
             // Remote / Touch Action Buttons
-            Row(horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(if (isCompact) 6.dp else 8.dp)) {
                 TvButton(
                     text = if (isCompact) "▶️ Ver Anuncios" else "▶️ Iniciar y Ver Anuncios",
                     onClick = onStartDemo,
-                    isCompact = isCompact
+                    isCompact = isCompact,
+                    modifier = Modifier.fillMaxWidth()
                 )
-                TvButton(
-                    text = "Renovar Código",
-                    onClick = onRenew,
-                    isSecondary = true,
-                    isCompact = isCompact
-                )
-                TvButton(
-                    text = if (isCompact) "Servidor" else "Cambiar Servidor",
-                    onClick = onCycleEnv,
-                    isSecondary = true,
-                    isCompact = isCompact
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 12.dp)
+                ) {
+                    TvButton(
+                        text = "Renovar Código",
+                        onClick = onRenew,
+                        isSecondary = true,
+                        isCompact = isCompact,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TvButton(
+                        text = if (isCompact) "Servidor" else "Cambiar Servidor",
+                        onClick = onCycleEnv,
+                        isSecondary = true,
+                        isCompact = isCompact,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
 
@@ -383,18 +422,18 @@ fun AwaitingAuthorizationContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(if (isCompact) 6.dp else 14.dp)
         ) {
-            val qrBoxSize = if (isCompact) 155.dp else 280.dp
+            val qrBoxSize = if (isCompact) 160.dp else 280.dp
             Box(
                 modifier = Modifier
                     .size(qrBoxSize)
-                    .clip(RoundedCornerShape(if (isCompact) 14.dp else 20.dp))
+                    .clip(RoundedCornerShape(if (isCompact) 16.dp else 26.dp))
                     .background(Color.White)
                     .border(
-                        if (isCompact) 3.dp else 4.dp,
-                        ElectricCyan,
-                        RoundedCornerShape(if (isCompact) 14.dp else 20.dp)
+                        1.dp,
+                        ZmLine,
+                        RoundedCornerShape(if (isCompact) 16.dp else 26.dp)
                     )
-                    .padding(if (isCompact) 8.dp else 16.dp),
+                    .padding(if (isCompact) 10.dp else 20.dp),
                 contentAlignment = Alignment.Center
             ) {
                 if (state.qrBitmap != null) {
@@ -404,14 +443,14 @@ fun AwaitingAuthorizationContent(
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {
-                    CircularProgressIndicator(color = BrightBlue)
+                    CircularProgressIndicator(color = ZmOrange)
                 }
             }
 
             Text(
                 text = if (isCompact) "Escanee con la cámara" else "Escanee con la cámara de su teléfono",
-                color = TextSecondary,
-                fontSize = if (isCompact) 11.sp else 14.sp,
+                color = ZmText2,
+                fontSize = if (isCompact) 12.sp else 16.sp,
                 textAlign = TextAlign.Center
             )
         }
@@ -425,16 +464,14 @@ fun CountdownBadge(remainingSeconds: Long, isCompact: Boolean = false) {
     val timeFormatted = String.format("%02d:%02d", minutes, seconds)
     val isNearExpiry = remainingSeconds < 60
 
-    val color = if (isNearExpiry) StatusWarningAmber else SkyGlow
+    val color = if (isNearExpiry) StatusWarningAmber else ZmOrange
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(SurfaceCardElevated.copy(alpha = 0.7f))
             .padding(
-                horizontal = if (isCompact) 10.dp else 14.dp,
-                vertical = if (isCompact) 6.dp else 8.dp
+                start = 4.dp,
+                top = if (isCompact) 2.dp else 4.dp
             )
     ) {
         Box(
@@ -445,15 +482,19 @@ fun CountdownBadge(remainingSeconds: Long, isCompact: Boolean = false) {
         Spacer(modifier = Modifier.width(if (isCompact) 6.dp else 10.dp))
         Text(
             text = if (isCompact) "Expira: " else "Tiempo restante: ",
-            color = TextSecondary,
-            fontSize = if (isCompact) 11.sp else 13.sp
+            color = ZmText2,
+            fontSize = if (isCompact) 12.sp else 16.sp,
+            maxLines = 1,
+            softWrap = false
         )
         Text(
             text = timeFormatted,
             color = color,
             fontWeight = FontWeight.Bold,
-            fontSize = if (isCompact) 12.sp else 14.sp,
-            fontFamily = FontFamily.Monospace
+            fontSize = if (isCompact) 13.sp else 18.sp,
+            fontFamily = FontFamily.Monospace,
+            maxLines = 1,
+            softWrap = false
         )
     }
 }
@@ -463,24 +504,22 @@ fun StepItem(number: String, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(24.dp)
-                .clip(CircleShape)
-                .background(ElectricCyan.copy(alpha = 0.15f))
-                .border(1.dp, ElectricCyan, CircleShape),
+                .width(30.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = number,
-                color = ElectricCyan,
-                fontSize = 12.sp,
+                color = ZmOrange,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(16.dp))
         Text(
             text = text,
-            color = TextPrimary,
-            fontSize = 14.sp
+            color = ZmCream,
+            fontSize = 15.sp,
+            lineHeight = 19.sp
         )
     }
 }
@@ -491,35 +530,50 @@ fun TvButton(
     text: String,
     onClick: () -> Unit,
     isSecondary: Boolean = false,
-    isCompact: Boolean = false
+    isCompact: Boolean = false,
+    modifier: Modifier = Modifier
 ) {
-    val containerColor = if (isSecondary) SurfaceCardElevated else BrightBlue.copy(alpha = 0.35f)
-    val focusedBorderColor = if (isSecondary) SkyGlow else ElectricCyan
+    val containerColor = if (isSecondary) ZmInk else ZmOrange
+    val textColor = if (isSecondary) ZmPaper else ZmInk
 
     Card(
         onClick = onClick,
+        modifier = modifier,
         colors = CardDefaults.colors(
             containerColor = containerColor,
-            focusedContainerColor = BrightBlue.copy(alpha = 0.8f)
+            focusedContainerColor = if (isSecondary) Color(0xFF2A2D35) else ZmAmber
         ),
         border = CardDefaults.border(
+            border = Border(
+                border = androidx.compose.foundation.BorderStroke(1.dp, if (isSecondary) ZmInk else ZmOrange),
+                shape = RoundedCornerShape(99.dp)
+            ),
             focusedBorder = Border(
-                border = androidx.compose.foundation.BorderStroke(2.dp, focusedBorderColor),
-                shape = RoundedCornerShape(8.dp)
+                border = androidx.compose.foundation.BorderStroke(3.dp, ZmOrange),
+                shape = RoundedCornerShape(99.dp)
             )
         ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(8.dp))
+        shape = CardDefaults.shape(shape = RoundedCornerShape(99.dp))
     ) {
-        Text(
-            text = text,
-            color = TextPrimary,
-            fontSize = if (isCompact) 11.sp else 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(
-                horizontal = if (isCompact) 10.dp else 20.dp,
-                vertical = if (isCompact) 6.dp else 10.dp
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = if (isCompact) 12.dp else 22.dp,
+                    vertical = if (isCompact) 7.dp else 10.dp
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = text,
+                color = if (isSecondary) textColor else ZmInk,
+                fontSize = if (isCompact) 12.sp else 15.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+                textAlign = TextAlign.Center
             )
-        )
+        }
     }
 }
 
@@ -528,8 +582,8 @@ fun LoadingCard(message: String, isCompact: Boolean = false) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(SurfaceCard)
-            .border(1.dp, SurfaceBorder, RoundedCornerShape(16.dp))
+            .background(ZmSurface)
+            .border(1.dp, ZmLine, RoundedCornerShape(16.dp))
             .padding(if (isCompact) 20.dp else 40.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -538,13 +592,13 @@ fun LoadingCard(message: String, isCompact: Boolean = false) {
             verticalArrangement = Arrangement.spacedBy(if (isCompact) 10.dp else 18.dp)
         ) {
             CircularProgressIndicator(
-                color = ElectricCyan,
+                color = ZmOrange,
                 strokeWidth = 3.dp,
                 modifier = Modifier.size(if (isCompact) 36.dp else 48.dp)
             )
             Text(
                 text = message,
-                color = TextPrimary,
+                color = ZmCream,
                 fontSize = if (isCompact) 13.sp else 16.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -559,34 +613,59 @@ fun ExpiredSessionCard(
     onCycleEnv: () -> Unit,
     isCompact: Boolean = false
 ) {
-    Box(
+    Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(SurfaceCard)
-            .border(1.5.dp, StatusWarningAmber, RoundedCornerShape(16.dp))
-            .padding(if (isCompact) 20.dp else 40.dp)
+            .widthIn(max = if (isCompact) 420.dp else 560.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(ZmSurface)
+            .border(1.dp, ZmLine, RoundedCornerShape(20.dp))
+            .padding(
+                horizontal = if (isCompact) 18.dp else 30.dp,
+                vertical = if (isCompact) 16.dp else 24.dp
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(if (isCompact) 6.dp else 10.dp)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(if (isCompact) 10.dp else 16.dp)
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .background(StatusWarningAmber, CircleShape)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "CÓDIGO EXPIRADO",
-                color = StatusWarningAmber,
-                fontSize = if (isCompact) 18.sp else 24.sp,
-                fontWeight = FontWeight.Bold
+                color = ZmInk,
+                fontSize = if (isCompact) 14.sp else 17.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.5.sp
             )
-            Text(
-                text = "La sesión temporal del código anterior ($lastCode) ha expirado por motivos de seguridad.",
-                color = TextSecondary,
-                fontSize = if (isCompact) 12.sp else 15.sp,
-                textAlign = TextAlign.Center
+        }
+        Text(
+            text = "La sesión temporal del código anterior ($lastCode) ha expirado por motivos de seguridad.",
+            color = ZmText2,
+            fontSize = if (isCompact) 12.sp else 14.sp,
+            lineHeight = if (isCompact) 16.sp else 19.sp,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(if (isCompact) 2.dp else 6.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 10.dp)
+        ) {
+            TvButton(
+                text = "Generar Nuevo Código",
+                onClick = onRenew,
+                isCompact = isCompact,
+                modifier = Modifier.weight(1f)
             )
-            Spacer(modifier = Modifier.height(if (isCompact) 4.dp else 8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(if (isCompact) 8.dp else 16.dp)) {
-                TvButton(text = "Generar Nuevo Código", onClick = onRenew, isCompact = isCompact)
-                TvButton(text = "Cambiar Servidor", onClick = onCycleEnv, isSecondary = true, isCompact = isCompact)
-            }
+            TvButton(
+                text = "Cambiar Servidor",
+                onClick = onCycleEnv,
+                isSecondary = true,
+                isCompact = isCompact,
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
@@ -601,7 +680,7 @@ fun PairingErrorCard(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(SurfaceCard)
+            .background(ZmSurface)
             .border(1.5.dp, StatusErrorRed, RoundedCornerShape(16.dp))
             .padding(if (isCompact) 20.dp else 40.dp)
     ) {
@@ -617,7 +696,7 @@ fun PairingErrorCard(
             )
             Text(
                 text = errorMessage,
-                color = TextSecondary,
+                color = ZmText2,
                 fontSize = if (isCompact) 12.sp else 15.sp,
                 textAlign = TextAlign.Center
             )
@@ -635,7 +714,7 @@ fun PairingSuccessCard(deviceId: String, isCompact: Boolean = false) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(SurfaceCard)
+            .background(ZmSurface)
             .border(2.dp, StatusOnlineGreen, RoundedCornerShape(16.dp))
             .padding(if (isCompact) 20.dp else 40.dp)
     ) {
@@ -651,13 +730,13 @@ fun PairingSuccessCard(deviceId: String, isCompact: Boolean = false) {
             )
             Text(
                 text = "Identificador asignado: $deviceId",
-                color = TextCode,
+                color = ZmOrange,
                 fontSize = if (isCompact) 12.sp else 15.sp,
                 fontFamily = FontFamily.Monospace
             )
             Text(
                 text = "Cargando contenido y preparando la lista de reproducción...",
-                color = TextSecondary,
+                color = ZmText2,
                 fontSize = if (isCompact) 11.sp else 14.sp
             )
         }
@@ -673,12 +752,12 @@ fun PairingFooter(isCompact: Boolean = false) {
     ) {
         Text(
             text = if (isCompact) "Use pantalla táctil o control remoto" else "Navegue usando las flechas y el botón central (OK) de su control remoto",
-            color = TextMuted,
+            color = ZmMuted,
             fontSize = if (isCompact) 10.sp else 12.sp
         )
         Text(
             text = "0Media TV • Zero-Touch Pairing",
-            color = TextMuted,
+            color = ZmMuted,
             fontSize = if (isCompact) 10.sp else 12.sp,
             fontFamily = FontFamily.Monospace
         )
