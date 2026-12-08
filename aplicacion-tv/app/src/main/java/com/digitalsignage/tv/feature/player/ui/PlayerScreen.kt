@@ -224,6 +224,15 @@ fun ActiveMediaRenderer(
     }
 }
 
+// Colores del manual de marca de la landing (solo para la pantalla de espera)
+private val SbPaper = Color(0xFFF4F3EF)
+private val SbInk = Color(0xFF0A0B0E)
+private val SbOrange = Color(0xFFFF8A1F)
+private val SbAmber = Color(0xFFFFB067)
+private val SbLine = Color(0xFFDCD9D1)
+private val SbText2 = Color(0xFF56544F)
+private val SbMuted = Color(0xFF8B8F99)
+
 @Composable
 fun PlayerStandbyScreen(
     message: String,
@@ -233,72 +242,83 @@ fun PlayerStandbyScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.radialGradient(
-                    colors = listOf(SurfaceCard, DeepNavyBackground),
-                    radius = 1600f
-                )
-            )
+            .background(SbPaper)
             .clickable { onSyncNow() }
             .padding(48.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(64.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        Brush.linearGradient(listOf(ElectricCyan, BrightBlue))
-                    ),
+                    .size(72.dp)
+                    .clip(CircleShape)
+                    .background(Brush.linearGradient(listOf(SbAmber, SbOrange))),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = "0M",
-                    color = DeepNavyBackground,
+                    color = SbInk,
                     fontWeight = FontWeight.Black,
-                    fontSize = 32.sp
+                    fontSize = 30.sp
                 )
             }
 
             Text(
                 text = "0MEDIA DIGITAL SIGNAGE",
-                color = ElectricCyan,
-                fontSize = 28.sp,
+                color = SbInk,
+                fontSize = 30.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 2.sp
             )
 
-            Text(
-                text = "Pantalla Activa • Modo Standby",
-                color = TextPrimary,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.SemiBold
+            Box(
+                modifier = Modifier
+                    .width(56.dp)
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(SbOrange)
             )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(10.dp)
+                        .clip(CircleShape)
+                        .background(SbOrange)
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = "Pantalla Activa • Modo Standby",
+                    color = SbInk,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
 
             Text(
                 text = message,
-                color = TextSecondary,
-                fontSize = 15.sp,
+                color = SbText2,
+                fontSize = 16.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.width(500.dp)
+                modifier = Modifier.width(520.dp)
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Button(
                 onClick = onSyncNow,
-                colors = ButtonDefaults.buttonColors(containerColor = BrightBlue),
-                shape = RoundedCornerShape(10.dp)
+                colors = ButtonDefaults.buttonColors(containerColor = SbOrange),
+                shape = RoundedCornerShape(99.dp)
             ) {
                 Text(
-                    text = "🔄 Sincronizar Anuncios Ahora",
-                    color = Color.White,
+                    text = "Sincronizar Anuncios Ahora",
+                    color = SbInk,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp
+                    fontSize = 15.sp,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
                 )
             }
 
@@ -306,7 +326,7 @@ fun PlayerStandbyScreen(
 
             Text(
                 text = "Presione [BACK] para menú técnico o haga clic para sincronizar",
-                color = TextMuted,
+                color = SbMuted,
                 fontSize = 12.sp
             )
         }
