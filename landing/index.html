@@ -1,770 +1,443 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>0Media — Red Inteligente de Publicidad Digital DOOH en Pantallas Comerciales</title>
-  <meta name="description"
-    content="Publicita en distintos lugares de la ciudad, todo desde una sola aplicación. Red de pantallas comerciales inteligentes DOOH.">
-  <link rel="icon" type="image/png" href="/landing/assets/logo.png">
-
-  <!-- Google Fonts Oficiales del Sistema Zero Media -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="/landing/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0Media — Red Inteligente de Publicidad Digital DOOH en Pantallas Comerciales</title>
+<meta name="description" content="Publicita en distintos lugares de la ciudad, todo desde una sola aplicación. Red de pantallas comerciales inteligentes DOOH.">
+<link rel="icon" type="image/png" href="/landing/assets/logo.png">
+<meta name="description" content="Pantallas LED, publicidad exterior y branding en Loja. Arma tu campaña y cotiza en minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/landing/styles.css">
 </head>
-
 <body>
 
-  <!-- ================= FONDO GLOBAL DIGITAL SIGNAGE (DARK STUDIO + PIXEL GRID) ================= -->
-  <div class="signage-backdrop" aria-hidden="true">
-    <div class="signage-glow-accent"></div>
-    <div class="signage-pixel-grid"></div>
-    <div class="signage-grid-lines"></div>
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#inicio" class="logo" aria-label="Zero Media, inicio"><i></i>Zero Media</a>
+  <nav class="links" id="links" aria-label="Principal">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#campana" data-go="cfg">Formatos</a>
+    <a href="#pantallas">Pantallas</a>
+    <a href="#cotizar">Contacto</a>
+  </nav>
+  <div class="end">
+    <button type="button" class="cartbtn" id="cartBtn" aria-label="Abrir mi carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="n-badge" id="navN">0</span></button><a href="#ingresar" class="btn btn-a" aria-label="Ingresar a tu cuenta">Ingresar</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span></button>
   </div>
+</div></header>
 
-  <!-- ================= HEADER ULTRA-LIMPIO Y MINIMALISTA ================= -->
-  <header class="landing-header">
-    <div class="header-container">
-      <a href="/" class="brand-link">
-        <img src="/landing/assets/logo.png" alt="0Media Logo" class="brand-logo">
-        <div class="brand-text">
-          <span class="brand-title">0Media</span>
-          <span class="brand-subtitle">Digital Signage Ops</span>
-        </div>
-      </a>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="top"><span class="logo"><i></i>Zero Media</span><button class="close" id="close">Cerrar</button></div>
+  <nav><a href="#nosotros">Nosotros</a><a href="#campana" data-go="cfg">Formatos</a><a href="#pantallas">Pantallas</a><a href="#cotizar">Contacto</a></nav>
+</div>
 
-      <!-- Botones de Acción Rápidos -->
-      <div class="header-actions">
-        <a href="/app" class="btn btn-secondary btn-sm" title="Acceso Administrador">
-          <span>👑 Admin</span>
-        </a>
-        <a href="/app" class="btn btn-primary btn-sm btn-launch-app" title="Entrar a la Plataforma">
-          <span>Ingresar al Sistema</span>
-          <span class="btn-arrow">➔</span>
-        </a>
+<!-- ================= HERO → PANTALLA GIGANTE ================= -->
+<section id="inicio" aria-label="Inicio">
+  <div class="hstage" id="hstage">
+    <div class="frame" id="frame">
+      <!-- Av. Universitaria: la pantalla muestra los anuncios de la app -->
+      <div class="bgi on"><div class="z"><div class="cover">
+        <img src="/landing/assets/zm_av_universitaria.jpg" alt="Avenida de Loja con pantalla LED de Zero Media">
+        <div class="led"><img data-img="FOOD" alt="" class="on"><img data-img="RETAIL" alt=""><img data-img="TECH" alt=""></div>
+      </div></div></div>
+      <div class="veil" id="veil"></div>
+      <div class="scanl"></div>
+    </div>
+
+    <div class="word w1" id="w1" aria-hidden="true"><span class="clip"><span>Tu marca</span></span></div>
+    <div class="word w2" id="w2" aria-hidden="true"><span class="clip"><span>En grande</span></span></div>
+    <!-- copia clara de las palabras, recortada con la misma forma del recuadro -->
+    <div class="wl" id="wl" aria-hidden="true">
+      <div class="word w1 lt" id="w1l"><span class="clip"><span>Tu marca</span></span></div>
+      <div class="word w2 lt am" id="w2l"><span class="clip"><span>En grande</span></span></div>
+    </div>
+    <h1 class="sr">Tu marca en grande: pantallas LED y publicidad exterior en Loja</h1>
+
+    <div class="cue" id="cue"><i></i>Scroll</div>
+
+    <div class="hcta" id="hcta">
+      <span class="lbl">Red de pantallas LED · Loja</span>
+      <p>Tu anuncio en los puntos más transitados de la ciudad, al aire todos los días.</p>
+      <div class="row"><a href="#nosotros" class="btn btn-g">Conocer más</a><a href="#pantallas" class="btn btn-a">Elegir pantallas</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOSOTROS ================= -->
+<div class="light">
+<section class="about" id="nosotros">
+  <div class="wrap agrid">
+    <div>
+      <span class="lbl rv">Nosotros</span>
+      <h2 class="rv d1" style="margin-top:16px">Publicidad que Loja<br><em>ve todos los días.</em></h2>
+      <p class="big rv d2">Una red de pantallas LED en los puntos con más movimiento de la ciudad. Tu marca sale al aire y tú la controlas desde tu panel.</p>
+      <div class="since rv d2"><img src="/landing/assets/logo_1998.jpg" alt="Agencia 1998"><span>Con la trayectoria de Agencia 1998, haciendo publicidad en Loja desde 1998.</span></div>
+      <div class="astats">
+        <div class="rv"><b data-n="6">0</b><span>pantallas LED en la ciudad</span></div>
+        <div class="rv d1"><b data-n="200" data-pre="+" data-suf="K">0</b><span>personas al día*</span></div>
+        <div class="rv d2"><b data-n="24" data-suf="/7">0</b><span>tu anuncio al aire</span></div>
+        <div class="rv d3"><b data-n="28" data-pre="+">0</b><span>años de trayectoria</span></div>
       </div>
     </div>
-  </header>
-
-  <!-- ================= HERO SECTION CON TERMINAL DOOH EN VIVO ================= -->
-  <section class="hero-section">
-    <div class="hero-aura-glow" aria-hidden="true"></div>
-    <div class="hero-container">
-
-      <!-- Columna Izquierda: Mensaje y Propuesta de Valor -->
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="pulse-dot-red"></span>
-          <span>Red Inteligente de Publicidad DOOH</span>
-        </div>
-
-        <h1 class="hero-title">
-          Publicita en toda la ciudad.<br>
-          <span class="gradient-text">Desde una sola aplicación.</span>
-        </h1>
-
-        <p class="hero-description">
-          Llega a miles de clientes reales en centros comerciales, restaurantes y oficinas.
-          <strong>Elige tu televisor, sube tu anuncio y sal al aire en minutos.</strong>
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="/app" class="btn btn-hero-primary">
-            <span>🚀 Comenzar Campaña</span>
-          </a>
-          <a href="#pantallas-ciudad" class="btn btn-hero-secondary">
-            <span>📺 Ver Pantallas en Vivo</span>
-          </a>
-        </div>
-
-        <!-- Badges de Confianza Rápidos -->
-        <div class="hero-trust-bar">
-          <div class="trust-item">
-            <span class="trust-icon">✓</span>
-            <span>100% Web (Sin apps)</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">✓</span>
-            <span>Resolución 4K UHD</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">✓</span>
-            <span>Pases en Tiempo Real</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">✓</span>
-            <span>Desde 1998</span>
-          </div>
-        </div>
+    <div class="net rv d1" id="net">
+      <div class="nview">
+        <div class="nly on"><img class="nbg" src="/landing/assets/zm_av_universitaria.jpg" alt=""><div class="cover"><img src="/landing/assets/zm_av_universitaria.jpg" alt="Av. Universitaria"><div class="led"><img data-img="FOOD" alt="" class="on"><img data-img="RETAIL" alt=""><img data-img="TECH" alt=""></div></div></div>
+        <div class="nly"><img class="nbg" data-img="CENTROHD" alt=""><img class="nfg" data-img="CENTROHD" alt="Parque Central"></div>
+        <div class="nly"><img class="nbg" data-img="LOURDESHD" alt=""><img class="nfg" data-img="LOURDESHD" alt="Calle Lourdes"></div>
+        <div class="nly fit"><img class="nbg" data-img="PUERTAV" alt=""><img class="nfg" data-img="PUERTAV" alt="Puerta de la Ciudad"></div>
+        <div class="nly"><img class="nbg" data-img="RETAILHD" alt=""><img class="nfg" data-img="RETAILHD" alt="Mall del Valle"></div>
+        <div class="nly"><img class="nbg" data-img="TECHHD" alt=""><img class="nfg" data-img="TECHHD" alt="Terminal Terrestre"></div>
       </div>
-
-      <!-- Columna Derecha: Showcase Interactivo del Televisor en la Ciudad -->
-      <div class="hero-tv-showcase">
-        <div class="tv-ambient-glow" aria-hidden="true"></div>
-        <div class="hero-tv-terminal">
-          <!-- Barra de Estado de la Pantalla en Vivo -->
-          <div class="tv-terminal-topbar">
-            <div class="tv-channel-tag">
-              <span class="pulse-dot"></span> <span id="hero-tv-tag">EN VIVO • PARQUE CENTRAL</span>
-            </div>
-            <div class="tv-res-badge">4K HDR • 60 FPS</div>
-          </div>
-
-          <!-- Marco de TV Realista con Pantalla Activa -->
-          <div class="hero-tv-bezel">
-            <img id="hero-tv-img" src="/landing/assets/pantalla_centro_loja.jpg" alt="Transmisión en televisor comercial Loja"
-              class="hero-screen-image" onclick="openImageLightbox(this.src, document.getElementById('hero-tv-tag').textContent)">
-            <div class="screen-glare-effect"></div>
-          </div>
-
-          <!-- Ficha de Datos en Vivo del Televisor -->
-          <div class="hero-tv-footer">
-            <div class="tv-stat">
-              <span class="tv-stat-label">Audiencia Diaria</span>
-              <strong class="tv-stat-val" id="hero-tv-views">+52,000 personas</strong>
-            </div>
-            <div class="tv-stat">
-              <span class="tv-stat-label">Ubicación</span>
-              <strong class="tv-stat-val" id="hero-tv-loc">Parque Central (Loja)</strong>
-            </div>
-            <div class="tv-stat">
-              <span class="tv-stat-label">Frecuencia</span>
-              <strong class="tv-stat-val" id="hero-tv-freq">Pases cada 90 seg</strong>
-            </div>
-          </div>
+      <div class="ninfo">
+          <div><h3><span id="nname">Av. Universitaria</span></h3><div class="nfacts" id="nfacts"></div></div>
+          <button class="nbtn" id="nbtn">Elegir pantalla <span aria-hidden="true">→</span></button>
         </div>
-
-        <!-- Botones Selectores del Carrusel de Pantallas -->
-        <div class="tv-switch-pills">
-          <button type="button" class="pill-btn active" data-img="/landing/assets/pantalla_centro_loja.jpg"
-            data-tag="EN VIVO • PARQUE CENTRAL" data-views="+52,000 personas" data-loc="Parque Central (Loja)"
-            data-freq="Pases cada 90 seg">
-            🏛️ Parque Central
-          </button>
-          <button type="button" class="pill-btn" data-img="/landing/assets/pantalla_calle_lourdes.jpg"
-            data-tag="EN VIVO • CALLE LOURDES" data-views="+26,000 personas" data-loc="Calle Lourdes (Loja)"
-            data-freq="Pases cada 60 seg">
-            🏛️ Calle Lourdes
-          </button>
-          <button type="button" class="pill-btn" data-img="/landing/assets/pantalla_puerta_ciudad.jpg"
-            data-tag="EN VIVO • PUERTA DE LA CIUDAD" data-views="+48,000 vehículos" data-loc="Puerta de la Ciudad"
-            data-freq="Pases sincronizados">
-            🏰 Puerta de la Ciudad
-          </button>
-        </div>
-      </div>
-
+      <div class="ntabs" id="ntabs"></div>
     </div>
-  </section>
+  </div>
+</section>
+<div class="band" aria-hidden="true"><div class="tr" id="band"></div></div>
 
-  <!-- ================= SECCIÓN 1: ¿QUIÉNES SOMOS? ================= -->
-  <section class="content-section" id="quienes-somos">
-    <div class="section-container">
-
-      <div class="section-header">
-        <div class="section-badge">
-          <span>Nuestra Identidad</span>
-        </div>
-        <h2 class="section-title">¿Quiénes Somos?</h2>
-        <p class="section-subtitle">
-          La red que conecta tu marca con miles de personas en los puntos más transitados de la ciudad.
-        </p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-card main-about">
-          <div class="about-icon">🏢</div>
-          <h3>Tu marca donde la gente mira</h3>
-          <p>
-            En <strong>Zero Media</strong> convertimos televisores comerciales en <strong>vitrinas publicitarias de alta
-              visibilidad</strong>.
-          </p>
-          <p>
-            Eliminamos intermediarios: tú decides <strong>dónde pautar, cuánto invertir y qué días emitir</strong>,
-            todo desde tu navegador con control absoluto.
-          </p>
-          <div class="about-card-cta">
-            <a href="/app" class="btn btn-secondary btn-sm">
-              <span>Conocer la Plataforma ➔</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="about-pillars">
-          <div class="pillar-item">
-            <div class="pillar-icon">⚡</div>
-            <div>
-              <h4>Control en Tiempo Real</h4>
-              <p>Cambia o actualiza tus anuncios al instante sin esperar trámites ni días hábiles.</p>
-            </div>
-          </div>
-
-          <div class="pillar-item">
-            <div class="pillar-icon">🎯</div>
-            <div>
-              <h4>Ubicaciones Estratégicas</h4>
-              <p>Elige pantallas en pasillos de malls, plazoletas de comidas o torres de oficinas.</p>
-            </div>
-          </div>
-
-          <div class="pillar-item">
-            <div class="pillar-icon">🛡️</div>
-            <div>
-              <h4>Métricas Certificadas</h4>
-              <p>Auditoría Proof-of-Play: sabes con exactitud cuántas veces se emitió tu campaña.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section class="howsec" id="como">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lbl rv">Cómo funciona</span><h2 class="rv d1" style="margin-top:16px">Al aire en<br><em>cuatro pasos.</em></h2></div>
+      <p class="rv d2">Sin trámites ni esperas: eliges, subes, aprobamos y tu marca sale al aire.</p>
     </div>
-  </section>
-
-  <!-- ================= SECCIÓN 2: ¿QUÉ HACEMOS? ================= -->
-  <section class="content-section section-darker" id="que-hacemos">
-    <div class="section-container">
-
-      <div class="section-header">
-        <div class="section-badge badge-emerald">
-          <span>Proceso Simple en 4 Pasos</span>
-        </div>
-        <h2 class="section-title">¿Cómo Funciona?</h2>
-        <p class="section-subtitle">
-          Un sistema automático y ágil para proyectar tus anuncios sin instalaciones complejas.
-        </p>
+    <div class="guide rv">
+      <div class="gsteps" id="gsteps">
+        <button class="gstep on" data-k="0" style="--x:0"><small>01</small><b>Elige tus pantallas</b><span>Marca en el mapa dónde quieres que te vean.</span><i></i></button>
+        <button class="gstep" data-k="1"><small>02</small><b>Sube tu anuncio</b><span>Imagen o video, desde tu celular o computadora.</span><i></i></button>
+        <button class="gstep" data-k="2"><small>03</small><b>Lo aprobamos</b><span>Revisamos que se vea perfecto en pantalla.</span><i></i></button>
+        <button class="gstep" data-k="3"><small>04</small><b>Sale al aire</b><span>Tu marca rota en las pantallas, en vivo.</span><i></i></button>
       </div>
-
-      <div class="features-grid">
-        <!-- Paso 1 -->
-        <div class="feature-card">
-          <div class="feature-number">01</div>
-          <div class="feature-icon">📺</div>
-          <h3 class="feature-title">Conectamos Pantallas</h3>
-          <p class="feature-desc">
-            Instalamos Smart TVs y Android TVs en locales de alto flujo. Transmiten de forma continua y autónoma en 4K.
-          </p>
-          <ul class="feature-tags">
-            <li><span>✓</span> Conexión 24/7 en vivo</li>
-            <li><span>✓</span> Calidad Full HD / 4K</li>
-          </ul>
-        </div>
-
-        <!-- Paso 2 -->
-        <div class="feature-card">
-          <div class="feature-number">02</div>
-          <div class="feature-icon">🌐</div>
-          <h3 class="feature-title">Cargas tu Anuncio</h3>
-          <p class="feature-desc">
-            Ingresas al portal 100% web, eliges la pantalla en la ciudad y subes tu imagen, video o GIF en segundos.
-          </p>
-          <ul class="feature-tags">
-            <li><span>✓</span> Sin descargas ni APKs</li>
-            <li><span>✓</span> Pago por pantalla</li>
-          </ul>
-        </div>
-
-        <!-- Paso 3 -->
-        <div class="feature-card">
-          <div class="feature-number">03</div>
-          <div class="feature-icon">⚡</div>
-          <h3 class="feature-title">Aprobación Ágil</h3>
-          <p class="feature-desc">
-            Validamos el formato técnico y la resolución en pocos minutos para que tu marca luzca profesional.
-          </p>
-          <ul class="feature-tags">
-            <li><span>✓</span> Filtro en minutos</li>
-            <li><span>✓</span> Calidad garantizada</li>
-          </ul>
-        </div>
-
-        <!-- Paso 4 -->
-        <div class="feature-card">
-          <div class="feature-number">04</div>
-          <div class="feature-icon">📊</div>
-          <h3 class="feature-title">Métricas en Vivo</h3>
-          <p class="feature-desc">
-            Visualiza en tiempo real cuántas veces y a qué horas se transmitió tu anuncio en cada televisor.
-          </p>
-          <ul class="feature-tags">
-            <li><span>✓</span> Conteo Proof-of-Play</li>
-            <li><span>✓</span> Retorno transparente</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= SECCIÓN 3: PUBLICITA CON NOSOTROS & PANTALLAS EN LA CIUDAD ================= -->
-  <section class="content-section" id="publicita">
-    <div class="section-container">
-
-      <!-- Banner Central con los Slogans Requeridos -->
-      <div class="advertiser-hero-banner">
-        <div class="banner-glow" aria-hidden="true"></div>
-        <span class="banner-badge">Cartelería Digital Comercial</span>
-        <h2 class="banner-heading">"Publicita en distintos lugares de la ciudad"</h2>
-        <p class="banner-subheading">"Todo desde una sola aplicación"</p>
-        <p class="banner-text">
-          Pon tu negocio a la vista de miles de compradores activos. Elige tu circuito de pantallas y comienza hoy.
-        </p>
-        <div class="banner-actions">
-          <a href="/app" class="btn btn-primary btn-lg">
-            <span>✨ Publicitar Ahora</span>
-          </a>
-          <a href="#pantallas-ciudad" class="btn btn-secondary btn-lg">
-            <span>Explorar Ubicaciones</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Galería de Pantallas en la Ciudad -> Mapa Interactivo de Loja -->
-      <div class="city-screens-section" id="pantallas-ciudad">
-        <div class="section-header" style="margin-top: 55px;">
-          <div class="section-badge">
-            <span>Circuitos en la Ciudad</span>
+      <div class="gview" id="gview">
+        <div class="vs on" data-k="0">
+          <div class="vmap"><svg id="mapsvg" viewBox="-6 105 800 470" aria-hidden="true"><rect x="-400" y="-200" width="1600" height="1000" fill="#EFEDE6"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="mp-park" d="M294,396 294,401 297,400 298,400 294,396ZM274,370 276,370 277,369 274,361 274,369 274,370ZM312,413 313,416 316,416 312,413ZM266,440 266,451 278,450 277,439 276,439 266,440ZM264,413 264,420 270,419 269,413 264,413ZM390,557 393,552 397,558 396,559 390,557ZM272,524 285,523 285,531 281,531 280,529 279,529 278,531 273,531 272,524ZM290,504 290,508 286,509 285,505 290,504ZM284,487 286,487 286,493 284,493 284,487ZM222,114 221,114 220,117 222,118 223,118 225,115 223,114 222,114ZM330,428 330,436 334,436 330,428 330,428 330,428ZM288,572 288,587 289,591 292,594 294,595 302,595 305,582 305,571 288,572ZM371,532 372,532 375,532 374,529 373,522 372,519 370,519 370,520 371,521 372,531 371,532ZM278,469 268,470 268,476 274,476 274,473 278,473 278,469ZM275,193 273,203 277,204 280,194 275,193ZM218,122 219,120 217,119 214,120 218,122ZM219,123 220,121 221,125 219,123ZM296,274 298,270 296,268 295,271 296,274ZM298,277 298,274 299,270 309,266 310,267 319,263 322,263 324,265 324,266 320,264 317,264 301,273 311,288 314,291 314,309 320,310 321,311 329,312 328,320 324,318 323,319 320,318 315,320 314,321 313,321 307,321 304,317 297,313 299,301 305,295 305,292 304,289 298,277ZM295,181 294,180 295,177 295,181ZM264,258 266,261 268,262 263,264 264,258ZM260,275 261,273 262,273 264,274 262,266 260,275ZM340,554 338,557 342,556 341,554 340,554ZM245,200 250,200 251,208 245,209 245,200ZM129,108 129,111 125,111 129,108ZM293,469 294,473 299,473 298,468 293,469ZM277,229 282,228 279,234 277,229ZM283,351 286,350 287,354 283,355 283,351ZM265,342 275,341 275,344 280,344 281,354 280,355 278,354 265,342ZM264,155 264,158 266,158 267,156 264,155ZM348,506 348,502 352,502 348,506ZM361,501 364,501 365,504 361,501ZM225,334 227,333 229,333 229,335 225,334ZM229,338 230,336 231,335 232,338 229,338ZM165,473 161,478 164,478 166,483 165,473ZM213,119 213,121 221,127 222,127 222,128 211,120 211,119 213,119ZM198,132 197,131 195,131 195,135 197,136 200,136 200,134 198,132ZM214,422 216,423 228,422 229,422 228,409 227,408 214,410 214,411 214,422ZM238,328 240,329 239,326 235,327 238,328ZM219,196 220,197 216,199 219,196ZM222,197 224,195 223,193 221,193 221,195 222,197ZM223,191 225,192 225,188 223,191ZM224,198 225,200 227,204 226,195 224,198ZM321,395 325,395 325,398 324,398 321,395ZM217,201 219,199 222,198 224,201 224,204 221,202 217,201ZM172,132 175,134 185,125 172,132ZM181,121 198,116 202,117 189,120 174,126 181,121ZM229,113 234,112 228,111 226,113 229,113ZM225,111 226,110 224,107 225,111ZM373,535 377,537 376,534 373,535ZM321,396 324,399 325,398 324,395 321,396ZM132,433 132,431 133,431 133,433 132,433ZM353,193 353,200 361,200 361,192 353,193ZM152,479 152,481 154,484 156,484 158,481 152,479ZM175,527 174,526 173,526 172,526 173,528 175,527ZM113,289 121,290 120,303 113,303 113,289Z"/>
+<path class="mp-riv" d="M241,315 249,298 262,256 261,239 254,208 254,171 248,152 249,143 263,115 265,108 256,88M624,992 615,989 613,983 606,978 594,951 584,937 585,928 582,920 580,903 574,899 577,889 573,883 576,867 568,858 571,846 562,832 560,824 560,811 557,805 555,796 548,790 537,778 537,773 543,765 541,760 533,751 532,744 538,686 535,681 528,678 524,674 518,645 511,632 511,626 499,609 474,597 463,573 458,569 453,568 430,571 404,559 380,536 377,522 363,490 349,462 338,446 334,428 331,424 307,404 287,385 276,359 245,329 242,324 241,315M224,524 217,475 206,368 206,363 227,326 241,315M233,603 224,524"/>
+<path class="mp-riv" d="M230,580 C226,540 222,500 218,450 S208,380 207,356 S222,330 240,317"/><path class="mp-riv" d="M472,586 C455,570 420,560 398,553 S360,505 338,435 S295,385 268,358 S246,325 240,317 C248,300 262,262 266,245 S252,200 250,170 S258,125 264,100"/><g class="mp-case"><path class="r4" d="M154,394 134,381M245,228 244,252M236,126 247,123 254,125M102,499 126,501 153,514M289,354 294,368M296,327 320,323 325,325 329,321M432,313 439,318 444,330 445,337 443,342 404,333 402,330M102,337 124,342M166,564 168,598M159,543 157,551 158,581M319,503 270,505M369,499 393,497M349,536 343,464M147,491 145,511M173,477 168,444 170,429M116,423 108,462 108,470M186,404 185,385 187,379M273,371 208,378M337,408 347,422M278,357 301,349M317,365 294,368M258,344 265,438M244,252 260,252M204,270 235,270M136,336 197,346M105,485 127,488M217,53 232,90 233,105M207,525 203,493M220,578 217,545M286,522 279,451M371,568 360,570 349,568 324,569M293,394 304,538M371,568 373,586M250,337 251,359M234,300 211,300M211,313 226,313M214,252 214,210M226,235 199,234M267,288 262,266M282,273 265,277M369,510 372,534M368,535 370,544 376,550 388,557 397,560 398,559M317,593 318,582 342,568M396,395 387,391 383,392 377,407 385,416 386,423 382,426M430,437 418,425 414,416 410,397 404,392 396,395M368,417 362,408 350,396 338,395M186,374 170,371 156,380M205,409 203,379M190,345 186,341 187,313 191,307 196,306M186,318 135,313M144,388 139,429M154,406 151,414 140,420M233,105 251,85M228,110 232,112 238,110 255,93M199,544 202,563M189,375 195,360 197,346M339,345 331,346 329,344 325,330 330,323M303,326 307,337 311,338 312,349 322,369M354,364 342,360 334,361 329,360 320,350 318,338 311,338M347,354 323,353M195,206 188,218 178,317M148,220 153,259 156,266 159,268M197,286 196,281 193,278 189,277 182,278M157,559 147,580M157,366 139,360M100,401 114,405M154,405 160,335 158,306 160,282M105,485 84,498M133,231 148,208M271,175 272,154M261,153 264,169 263,173M179,304 159,299M242,166 245,174 244,187M300,135 255,136M281,254 279,234M298,84 294,98 295,108M288,107 290,135M371,568 377,566 382,566 383,567 383,578 381,585M270,212 266,227M299,400 211,409M152,95 155,124M167,122 162,72M179,120 171,62M130,160 119,145M80,120 82,114 72,115 69,74 66,73 64,49M111,165 126,154M121,148 105,160M124,267 115,353M128,229 124,240 115,254 114,264 108,282 106,290 107,310 99,347M33,275 38,298 42,302 51,304M76,255 76,262 66,265M33,275 28,286 29,295 37,303 41,301M93,289 71,284M91,263 83,265 75,272 70,291M67,156 62,173M93,297 70,291M79,301 94,305M71,211 83,176 94,164M111,178 79,216M29,199 31,201 30,215 33,236 32,238M93,236 107,219 112,201M70,256 52,260M44,262 47,282M74,275 91,280M67,202 76,171 88,156M99,168 78,194M58,139 66,139 75,146 81,143 87,145 98,156 113,164M140,172 155,160 166,144M9,507 2,475M24,483 -19,494M25,469 23,501M86,602 110,580 113,581 121,576 134,560M137,574 138,591 130,601 130,604M91,570 99,558 111,557M95,548 102,553 108,555 132,550M92,535 88,561M143,564 145,565 147,582M136,549 128,552 127,556 119,569 109,576M112,562 122,561 130,565M123,552 127,488M132,550 139,490M133,538 161,535 164,537 161,542M355,90 359,99 353,112M360,255 362,247 374,238 382,210M353,210 352,178M337,209 339,202 333,178 336,129M372,208 373,175M367,170 373,175 390,175M333,177 352,178M319,161 342,163M303,95 309,105 316,105M299,118 338,120M331,105 328,120M374,95 395,104 404,123 409,124 413,121 413,85 409,78 414,58 413,56 410,56 398,74 396,75 393,71 395,52M399,113 377,108M171,158 165,168 159,187M154,394 167,390 167,388 163,384 164,382M186,344 186,356 184,363M347,464 299,467M386,349 379,362 375,362 373,360 370,338 376,297M390,327 396,314 399,297M397,329 404,314 407,296M387,327 391,297M379,329 382,301M388,319 344,312M336,324 337,307M356,330 360,305M341,327 345,304M364,330 367,303M348,329 352,303M367,306 352,305M405,310 389,308M157,413 171,407 183,412M268,487 355,481M77,536 73,567 64,596M92,535 82,511M159,268 162,266 177,240 179,215 185,203M129,479 150,481M125,462 144,461M143,450 146,469M152,471 137,470M137,450 140,470M277,229 276,222 278,205M129,210 136,207 157,207 167,211M172,273 185,252M279,234 283,224 288,201M277,289 270,262M302,253 303,260 296,267M295,241 285,239 284,235 279,236M313,426 321,426 321,434M404,402 406,418 412,431M396,395 399,421 410,444 407,453 403,457M396,395 413,409M362,121 366,109 370,104 372,95M342,106 358,113M303,95 314,98 320,102 341,107M408,150 458,152 461,149 464,137 477,136 485,127 491,115 491,110 494,108 498,106 510,107 515,115 515,116 498,114M343,155 342,171M382,175 380,200M374,169 407,171M365,255 375,266M324,178 324,147M373,175 377,133M377,255 381,238M352,131 402,134M353,192 372,191M431,126 430,150M363,147 336,145M374,125 337,123M353,210 348,211 330,208 321,213 304,208M423,150 418,208 414,208 410,205 402,207 372,204M335,154 375,157M401,141 376,140 335,135M167,316 171,283M135,166 126,173 105,173M112,201 85,232M112,201 60,157M142,151 103,142M179,120 131,128 98,156M204,113 199,79M40,462 38,454 39,451 49,441 50,437 55,367 54,356 44,345 51,304M171,283 172,273 165,241M223,132 222,134 198,137 183,139 179,138M169,211 165,241 150,265 147,314M202,335 202,342 210,342M194,425 209,424M231,423 277,420M174,134 169,145 167,153M112,201 123,188 150,180 154,175 158,165M79,230 96,209M105,173 123,188M105,173 83,199M80,239 82,260 97,268M96,209 83,199M179,404 175,400 163,401 158,399 154,405M179,454 176,445 174,415 172,413 161,417 146,428 135,429M179,454 183,459 213,457M182,476 179,454M387,391 392,424 402,444 403,457M77,577 87,577 100,569 112,565M124,342 122,372 121,375M377,100 375,116M148,220 157,207M133,219 148,220M353,201 380,200M408,150 405,185 352,187M124,267 134,243 148,220M115,369 115,353M122,290 106,287M124,342 125,332 119,323M49,294 45,294 42,292 39,277 37,273M99,323 95,333 103,364M80,239 67,247M133,231 118,260 113,289 112,315 106,365M98,418 131,428M406,374 396,365 388,352 382,345 378,336 379,329M432,308 427,297 422,296M402,330 406,326 411,314 415,286 425,278M432,308 447,308 449,307M418,357 422,358 425,357 427,351 423,349M327,502 324,466M97,268 93,282 94,305 92,315 87,325 86,334 89,344 93,349 99,362 106,365M116,217 122,207 132,199M53,281 56,289 56,297 58,302 51,304M236,185 236,126M-18,503 -8,504 23,495M159,184 167,185 169,184 179,166M179,564 202,563M131,410 138,402 143,403M134,367 115,363M169,211 188,218M179,193 176,191 168,195 147,196 132,199M277,420 318,416M193,580 190,544M305,560 323,559M336,558 353,556M287,552 364,548 383,558M353,556 336,558M353,556 375,556 383,558M485,527 478,545 476,556 468,561 461,568M471,559 447,555 444,565M397,567 401,578 397,602 395,589 391,581 388,577 386,567 383,563 378,563 374,564 371,568M407,563 404,569 400,569 383,558M219,508 195,509M241,563 287,561M166,424 167,421 164,420 171,418 172,423 166,424M101,429 90,435 91,447 84,480 76,492 73,508 65,530 35,596M32,499 37,465M200,552 176,553M73,508 77,535M88,459 90,460 93,470 93,478M176,191 175,189 181,178M58,139 46,143 31,154 -14,163M98,141 96,123M146,557 120,605M-23,69 -6,82 -4,86 -3,95 2,102M24,121 34,123 37,127 38,129 36,140 40,147M64,564 63,574 56,602 32,668M79,301 83,268 85,264M301,349 306,367M282,370 306,368M458,219 470,225 485,221 506,223 520,227 552,232 575,232 586,226 592,238 598,244 606,245 607,237 618,223 623,207 632,194 641,186 644,174 655,164 670,151 679,149 694,138 701,129 705,118 726,104 733,98 739,97 744,93 756,100M71,211 67,202 61,170 50,158M147,328 159,329 185,328M147,328 148,347 145,362M403,457 402,463 396,467 393,474M399,533 393,525 394,510M399,533 405,532 415,525 426,531M443,425 441,413 444,404 456,405 451,414 452,420 462,416M407,557 409,540 412,533 418,531 426,531M341,107 344,103 343,100 324,87 323,84 331,75 346,68 391,88 392,85 378,61 380,58M387,127 409,129M380,110 378,120 387,127 393,141M352,178 350,142 352,131M338,198 322,194M322,194 326,209M408,218 407,215 372,208M281,161 296,151M347,455 379,452M379,450 385,439 389,445M382,461 391,450 394,453 392,460M387,528 384,511M196,306 199,308 196,319 196,339M197,346 204,347 202,358 204,369M197,346 196,339 204,318 209,314M150,449 137,450 133,453 133,470M101,509 93,511 86,522M1,564 -8,583M38,129 37,97 40,91 41,81M8,175 1,185 -32,195M19,221 43,222M50,189 42,217 43,222 46,231 55,236M48,233 63,221 70,219 73,224M56,205 67,220M46,143 49,154 46,159M47,148 53,147 54,153 49,154M143,182 144,178 162,160M106,141 104,124M113,144 113,126M210,390 261,386 275,386 284,384M-8,164 -4,180 15,206 21,226 20,237 22,239 32,238M60,553 71,524M29,199 11,201 -11,206M305,118 307,135 306,141 309,145 310,157 314,159M61,570 57,571 47,584 47,588 50,595M403,121 409,129 434,125 446,95M185,252 200,252M207,409 184,410M-8,241 23,246 29,254 33,255 35,251 55,236 74,231M386,329 389,339 394,345 401,359 411,367M338,340 353,337 370,338 402,334 425,340M386,329 360,330 345,328 336,324 333,325M410,336 413,344 423,349M402,334 406,350 418,357M233,455 248,454M297,450 337,447M248,454 266,452M306,570 304,591 303,594 300,595M307,385 326,401M288,572 324,569M407,296 391,297M393,497 391,485 384,472M150,481 152,467 150,449M155,492 153,514M273,357 209,364M129,111 124,111 111,98M120,107 140,85M130,87 115,102M107,529 107,513M107,529 125,530 151,528M106,540 124,541M2,475 2,444 12,415 16,409M-26,399 -17,398 -7,403 2,403 7,399 9,389 11,388 14,389 17,395 16,409M3,464 20,461M39,459 26,458 3,449M244,252 245,270M3,118 -7,112 -15,100 -23,95M114,405 119,413 116,423M35,284 53,281 56,278 62,277 66,272 66,265M106,365 120,372 121,375M41,481 43,460M109,576 112,565 111,557 113,554 114,540 114,513 115,500M-5,561 15,571M379,223 385,225 381,238M189,179 204,153 204,150 199,151 198,149 201,146 207,146M54,108 53,93 41,81M319,185 334,187M431,577 451,572 457,572M422,583 431,579 431,577 427,575 427,573M217,456 233,455M181,544 179,528M198,115 179,120M382,426 368,417M12,300 20,298 27,305 31,305 34,301M16,321 12,313 12,300M287,561 305,560M329,433 278,437M278,437 273,371M277,177 293,181M267,191 271,175M263,136 261,153M272,154 272,136M295,369 299,377 307,385M304,538 306,570M288,572 286,540M217,543 215,526M211,563 209,544M184,410 191,475M201,474 194,425M179,526 177,510M175,496 173,477M184,494 182,476M191,475 194,494M194,494 195,509M186,509 184,494M188,525 186,509M195,509 197,525M209,544 207,526M190,544 188,527M198,527 199,544M203,493 201,474M232,440 215,442M214,424 231,423M214,270 214,252M226,317 231,318 234,315 235,252M235,252 235,215M270,505 272,523M236,490 268,487M267,470 268,487M324,284 325,269M52,260 55,279M457,464 460,460 461,445 453,435 460,430M461,444 446,443 444,436M351,164 367,163M453,271 449,279 447,274 441,274M414,149 418,128M407,171 422,172M47,282 51,304M87,523 77,577M70,300 72,309 78,314M70,102 54,103M296,215 294,216 292,211 294,206 307,212M372,208 356,208 353,210M336,129 352,131M225,128 226,119 233,115M108,470 129,479M139,490 155,492M132,550 161,542 174,544M148,156 135,166M83,199 79,216M96,209 117,183M-11,230 1,230 21,233M194,425 193,410M202,563 205,586M214,582 211,563M139,345 174,352 174,317M296,184 306,197M153,514 155,492M151,528 172,527M181,295 209,300M256,270 235,270M166,543 166,564M265,438 232,440M266,452 267,470M267,470 249,471M268,487 270,505M272,523 273,541M270,505 237,507M286,540 286,522M362,255 383,255 387,247 394,245 400,239 402,239 405,243 409,243 417,233 433,224 452,219 458,219M279,451 297,450M363,499 319,503M135,434 131,433 134,430 114,437M299,467 281,468"/><path class="r3" d="M250,287 256,288M256,288 287,289M304,538 286,540M382,461 352,463M321,372 322,369 329,367 334,367 345,371 359,371 361,370 341,349 336,330 329,321 335,262 339,259 350,256 355,257M230,329 225,362 231,423M326,394 324,376M227,321 230,326M341,447 352,445 370,439M211,285 250,287M139,279 143,255 142,247M303,397 299,400M226,252 226,313M286,522 338,519M328,418 328,424M222,197 225,206M328,424 339,537M160,282 139,279M363,441 365,438 365,434M209,544 199,544M377,532 380,531M372,534 376,533M312,410 312,406M474,580 470,574 461,568M228,543 227,543M328,415 328,418M426,531 424,527 427,504 424,495 427,493 430,495 439,509 448,510 454,507 455,505 455,498 446,484 445,480 447,474 457,464 458,461 455,454 430,437M213,343 209,352M223,324 213,343M273,541 276,593M273,541 256,542M372,534 339,537M319,503 312,410M254,523 244,387 240,360 232,335M256,542 239,542M426,531 433,547 438,550 452,543 461,551 463,551 480,537M257,594 256,542M230,326 230,329M226,317 227,321M176,544 174,544M209,286 181,284M226,313 223,324M181,284 160,282M328,415 326,401M254,523 272,523M272,523 286,522M326,401 326,394M324,569 323,559M339,537 322,538M322,538 304,538M286,540 273,541M239,542 228,543M223,543 217,543M217,543 209,544M190,544 181,544M181,544 176,544M199,544 190,544M177,564 177,596M241,563 244,599M238,524 239,542M226,525 237,524M256,542 254,524M238,524 254,523M237,507 238,524M236,490 237,507M232,440 236,490M231,423 232,440M232,335 231,329M209,286 211,285M226,212 226,252M225,206 226,212M380,531 381,531M376,533 377,532M224,543 223,543M227,543 224,543M352,463 347,464M337,447 341,447M312,406 312,405M239,542 241,563M339,537 341,549M323,559 322,538M322,538 319,503M237,524 238,524M254,524 254,523M231,328 233,328"/><path class="r2" d="M401,497 398,524 401,527 405,526 415,475 417,472 429,470 432,466 430,437 427,426 429,403 431,400 443,394 452,395 457,394 469,383 476,383 490,386 494,383 495,377M124,378 122,402 127,416M275,192 281,193M267,191 258,189M54,645 77,577 87,566 93,555 108,470M401,497 401,489 405,482 397,474 387,474 384,472 380,454 374,442 370,439M287,289 294,327 301,349M221,524 207,525M207,526 215,526M294,320 293,306 281,260M255,93 261,108M89,415 98,418M89,415 86,417 83,427 70,453 65,457M244,187 236,185M255,189 251,188M257,189 257,209 260,220M279,107 282,136M131,433 130,435M260,220 265,229M266,227 260,214M321,372 310,355 305,350 301,349M344,403 324,376M267,107 255,78M33,622 49,600 50,583 61,570 74,544 85,495 99,466M40,462 25,469 -12,478 -33,474 -44,473 -97,486 -109,493 -117,494M98,418 99,398 104,391 118,374 123,374 124,378M99,466 105,437 104,431 98,424 98,418M130,435 133,434M281,193 289,195M289,195 294,196 298,199M289,195 281,193M370,439 344,403M127,416 127,418M128,417 127,416M257,187 258,185M179,526 175,526M175,528 179,528M277,177 275,192M257,189 257,187M258,189 257,189M275,192 267,191M281,161 277,177M282,155 281,161M282,148 282,155M282,136 282,148M279,105 279,107M265,229 279,257M280,257 266,227M281,260 280,257M279,257 287,289M304,350 296,327M296,327 294,320M324,376 321,372M179,528 188,527M188,525 179,526M197,525 188,525M188,527 198,527M207,525 197,525M198,527 207,526M215,526 221,525M236,185 227,183M251,188 244,187M279,105 276,75M225,525 226,525M221,525 222,525M114,457 130,435M65,457 50,458 40,462M217,525 217,524M108,470 114,457M222,525 225,525M257,189 255,189"/><path class="r1" d="M227,183 228,154 227,145M213,343 211,337 211,324M133,398 137,359M217,346 213,343M258,172 251,150 255,136M177,564 179,568 203,593 211,618M219,508 221,524M239,318 239,323 243,331 273,357M188,123 206,119 220,118M251,188 251,204 258,237 258,252M279,105 267,107M221,119 223,132M239,316 239,318M261,110 248,135 245,147 244,152 251,172 251,188M298,112 300,124M130,160 122,164 116,166 86,156 78,155 -3,165 -15,162 -60,139 -74,135 -87,135 -138,144 -143,142 -147,137 -150,129 -151,107 -154,102 -161,99 -165,100 -175,105 -206,132 -229,152 -256,182M170,154 168,153 167,154M202,252 202,226 209,209M220,193 222,197M135,432 134,430M213,457 215,474M215,474 217,491M245,316 259,278 265,250M134,430 130,419M130,419 130,418M173,528 175,528M169,133 166,140 167,154M205,117 172,127 153,139 142,151M169,153 169,147 178,132M128,419 131,430M133,434 143,438 156,435 161,436 163,440 165,458M209,352 204,364M170,157 183,170 185,181 184,186 169,207M173,525 170,519 169,502 170,486 165,439 161,434 156,433M407,563 427,573 449,570 457,572 458,571M381,531 378,520 360,479 350,459 341,447 336,425M211,615 203,590 179,564M458,571 460,569M211,285 202,257M461,568 451,564 428,567 407,558M312,405 287,383 278,357M355,257 367,271 373,274 378,275 383,274 416,253 426,252 487,295 491,299 489,308 481,312 477,311 460,296 454,293 438,289 433,292 432,295 435,301 455,309 461,314 467,320 473,333 486,350 490,352 496,351 504,341 515,316 520,314 527,314 532,321 539,338 554,360 591,386M299,112 296,107 279,105M133,325 132,316 133,278 137,260 169,211 186,181 185,173 182,167 171,156M300,124 301,142 295,168 298,195 304,208M135,359 129,417M142,151 144,150M225,113 220,114M172,127 169,133M211,313 211,300M211,324 211,313M209,324 210,342M209,314 209,324M278,357 264,342 248,330 244,320M233,115 261,110M173,525 172,527M172,527 173,528M167,487 167,502 169,521 172,527M261,108 225,115M261,110 262,109M267,108 279,107M363,499 371,515 379,539 393,551 398,559 406,563M406,563 407,563M168,155 169,156M169,156 170,157M170,155 170,154M171,156 170,155M242,308 239,316M226,172 225,185 222,192M344,245 355,257M258,185 258,172M258,187 258,185M258,189 258,187M279,107 288,107M259,209 258,189M336,425 328,418M273,357 284,384 305,406M305,406 312,411M312,411 328,424M226,563 227,578M223,543 226,563M221,525 223,543M221,524 221,525M217,491 219,508M209,424 213,457M207,409 209,424M204,378 207,409M204,364 204,378M210,342 209,352M209,300 209,314M199,234 200,257 209,286 209,300M202,257 202,252M258,252 258,262 242,308M209,209 218,199 222,197M220,193 204,213 199,234M225,193 227,183M261,108 261,110M165,458 167,487M460,569 461,568M174,544 174,555 177,564M304,208 313,220 344,245M144,150 174,129M178,132 188,123M223,132 226,165M225,115 225,113M328,418 312,405M407,558 401,554 394,544 384,536 381,531M224,118 225,117M222,197 226,194M175,528 175,526M176,544 175,528M173,528 174,544M226,194 222,192M220,118 221,119M142,151 130,160M220,114 205,117M220,114 220,118M225,117 225,115M244,320 245,316M221,119 224,118M174,129 188,123M179,564 176,553 176,544M167,154 168,156M168,155 170,154M130,418 129,417M219,98 220,114M222,101 224,91 220,81M225,113 222,101M129,417 128,417M168,156 168,155M225,117 233,115M225,128 224,118M128,417 127,418M128,419 130,419M134,430 131,430M133,434 135,432M175,526 173,525M222,192 220,193M131,430 131,433 133,434M127,418 128,419M139,345 133,325M137,345 135,359M211,300 211,285M264,241 259,209M265,250 264,241M255,136 266,114 267,107M156,433 142,435 135,431M227,145 225,128M130,418 133,398M137,359 139,345M226,165 226,172M300,124 299,112M288,107 295,108 298,112M267,107 262,108M262,108 261,108M262,109 267,108M328,424 333,431 337,447 347,464M347,464 363,499M169,207 135,259 132,275 130,312M130,312 131,325 137,345M239,324 244,320M219,473 217,456M221,491 219,473M230,563 228,543M226,525 223,508M224,334 239,324M232,577 230,563M228,543 226,525M223,508 221,491M217,456 215,442M214,424 208,368 216,348M216,348 217,346M217,346 224,334M215,442 214,424"/></g>
+<g class="mp-fill"><path class="r4" d="M154,394 134,381M245,228 244,252M236,126 247,123 254,125M102,499 126,501 153,514M289,354 294,368M296,327 320,323 325,325 329,321M432,313 439,318 444,330 445,337 443,342 404,333 402,330M102,337 124,342M166,564 168,598M159,543 157,551 158,581M319,503 270,505M369,499 393,497M349,536 343,464M147,491 145,511M173,477 168,444 170,429M116,423 108,462 108,470M186,404 185,385 187,379M273,371 208,378M337,408 347,422M278,357 301,349M317,365 294,368M258,344 265,438M244,252 260,252M204,270 235,270M136,336 197,346M105,485 127,488M217,53 232,90 233,105M207,525 203,493M220,578 217,545M286,522 279,451M371,568 360,570 349,568 324,569M293,394 304,538M371,568 373,586M250,337 251,359M234,300 211,300M211,313 226,313M214,252 214,210M226,235 199,234M267,288 262,266M282,273 265,277M369,510 372,534M368,535 370,544 376,550 388,557 397,560 398,559M317,593 318,582 342,568M396,395 387,391 383,392 377,407 385,416 386,423 382,426M430,437 418,425 414,416 410,397 404,392 396,395M368,417 362,408 350,396 338,395M186,374 170,371 156,380M205,409 203,379M190,345 186,341 187,313 191,307 196,306M186,318 135,313M144,388 139,429M154,406 151,414 140,420M233,105 251,85M228,110 232,112 238,110 255,93M199,544 202,563M189,375 195,360 197,346M339,345 331,346 329,344 325,330 330,323M303,326 307,337 311,338 312,349 322,369M354,364 342,360 334,361 329,360 320,350 318,338 311,338M347,354 323,353M195,206 188,218 178,317M148,220 153,259 156,266 159,268M197,286 196,281 193,278 189,277 182,278M157,559 147,580M157,366 139,360M100,401 114,405M154,405 160,335 158,306 160,282M105,485 84,498M133,231 148,208M271,175 272,154M261,153 264,169 263,173M179,304 159,299M242,166 245,174 244,187M300,135 255,136M281,254 279,234M298,84 294,98 295,108M288,107 290,135M371,568 377,566 382,566 383,567 383,578 381,585M270,212 266,227M299,400 211,409M152,95 155,124M167,122 162,72M179,120 171,62M130,160 119,145M80,120 82,114 72,115 69,74 66,73 64,49M111,165 126,154M121,148 105,160M124,267 115,353M128,229 124,240 115,254 114,264 108,282 106,290 107,310 99,347M33,275 38,298 42,302 51,304M76,255 76,262 66,265M33,275 28,286 29,295 37,303 41,301M93,289 71,284M91,263 83,265 75,272 70,291M67,156 62,173M93,297 70,291M79,301 94,305M71,211 83,176 94,164M111,178 79,216M29,199 31,201 30,215 33,236 32,238M93,236 107,219 112,201M70,256 52,260M44,262 47,282M74,275 91,280M67,202 76,171 88,156M99,168 78,194M58,139 66,139 75,146 81,143 87,145 98,156 113,164M140,172 155,160 166,144M9,507 2,475M24,483 -19,494M25,469 23,501M86,602 110,580 113,581 121,576 134,560M137,574 138,591 130,601 130,604M91,570 99,558 111,557M95,548 102,553 108,555 132,550M92,535 88,561M143,564 145,565 147,582M136,549 128,552 127,556 119,569 109,576M112,562 122,561 130,565M123,552 127,488M132,550 139,490M133,538 161,535 164,537 161,542M355,90 359,99 353,112M360,255 362,247 374,238 382,210M353,210 352,178M337,209 339,202 333,178 336,129M372,208 373,175M367,170 373,175 390,175M333,177 352,178M319,161 342,163M303,95 309,105 316,105M299,118 338,120M331,105 328,120M374,95 395,104 404,123 409,124 413,121 413,85 409,78 414,58 413,56 410,56 398,74 396,75 393,71 395,52M399,113 377,108M171,158 165,168 159,187M154,394 167,390 167,388 163,384 164,382M186,344 186,356 184,363M347,464 299,467M386,349 379,362 375,362 373,360 370,338 376,297M390,327 396,314 399,297M397,329 404,314 407,296M387,327 391,297M379,329 382,301M388,319 344,312M336,324 337,307M356,330 360,305M341,327 345,304M364,330 367,303M348,329 352,303M367,306 352,305M405,310 389,308M157,413 171,407 183,412M268,487 355,481M77,536 73,567 64,596M92,535 82,511M159,268 162,266 177,240 179,215 185,203M129,479 150,481M125,462 144,461M143,450 146,469M152,471 137,470M137,450 140,470M277,229 276,222 278,205M129,210 136,207 157,207 167,211M172,273 185,252M279,234 283,224 288,201M277,289 270,262M302,253 303,260 296,267M295,241 285,239 284,235 279,236M313,426 321,426 321,434M404,402 406,418 412,431M396,395 399,421 410,444 407,453 403,457M396,395 413,409M362,121 366,109 370,104 372,95M342,106 358,113M303,95 314,98 320,102 341,107M408,150 458,152 461,149 464,137 477,136 485,127 491,115 491,110 494,108 498,106 510,107 515,115 515,116 498,114M343,155 342,171M382,175 380,200M374,169 407,171M365,255 375,266M324,178 324,147M373,175 377,133M377,255 381,238M352,131 402,134M353,192 372,191M431,126 430,150M363,147 336,145M374,125 337,123M353,210 348,211 330,208 321,213 304,208M423,150 418,208 414,208 410,205 402,207 372,204M335,154 375,157M401,141 376,140 335,135M167,316 171,283M135,166 126,173 105,173M112,201 85,232M112,201 60,157M142,151 103,142M179,120 131,128 98,156M204,113 199,79M40,462 38,454 39,451 49,441 50,437 55,367 54,356 44,345 51,304M171,283 172,273 165,241M223,132 222,134 198,137 183,139 179,138M169,211 165,241 150,265 147,314M202,335 202,342 210,342M194,425 209,424M231,423 277,420M174,134 169,145 167,153M112,201 123,188 150,180 154,175 158,165M79,230 96,209M105,173 123,188M105,173 83,199M80,239 82,260 97,268M96,209 83,199M179,404 175,400 163,401 158,399 154,405M179,454 176,445 174,415 172,413 161,417 146,428 135,429M179,454 183,459 213,457M182,476 179,454M387,391 392,424 402,444 403,457M77,577 87,577 100,569 112,565M124,342 122,372 121,375M377,100 375,116M148,220 157,207M133,219 148,220M353,201 380,200M408,150 405,185 352,187M124,267 134,243 148,220M115,369 115,353M122,290 106,287M124,342 125,332 119,323M49,294 45,294 42,292 39,277 37,273M99,323 95,333 103,364M80,239 67,247M133,231 118,260 113,289 112,315 106,365M98,418 131,428M406,374 396,365 388,352 382,345 378,336 379,329M432,308 427,297 422,296M402,330 406,326 411,314 415,286 425,278M432,308 447,308 449,307M418,357 422,358 425,357 427,351 423,349M327,502 324,466M97,268 93,282 94,305 92,315 87,325 86,334 89,344 93,349 99,362 106,365M116,217 122,207 132,199M53,281 56,289 56,297 58,302 51,304M236,185 236,126M-18,503 -8,504 23,495M159,184 167,185 169,184 179,166M179,564 202,563M131,410 138,402 143,403M134,367 115,363M169,211 188,218M179,193 176,191 168,195 147,196 132,199M277,420 318,416M193,580 190,544M305,560 323,559M336,558 353,556M287,552 364,548 383,558M353,556 336,558M353,556 375,556 383,558M485,527 478,545 476,556 468,561 461,568M471,559 447,555 444,565M397,567 401,578 397,602 395,589 391,581 388,577 386,567 383,563 378,563 374,564 371,568M407,563 404,569 400,569 383,558M219,508 195,509M241,563 287,561M166,424 167,421 164,420 171,418 172,423 166,424M101,429 90,435 91,447 84,480 76,492 73,508 65,530 35,596M32,499 37,465M200,552 176,553M73,508 77,535M88,459 90,460 93,470 93,478M176,191 175,189 181,178M58,139 46,143 31,154 -14,163M98,141 96,123M146,557 120,605M-23,69 -6,82 -4,86 -3,95 2,102M24,121 34,123 37,127 38,129 36,140 40,147M64,564 63,574 56,602 32,668M79,301 83,268 85,264M301,349 306,367M282,370 306,368M458,219 470,225 485,221 506,223 520,227 552,232 575,232 586,226 592,238 598,244 606,245 607,237 618,223 623,207 632,194 641,186 644,174 655,164 670,151 679,149 694,138 701,129 705,118 726,104 733,98 739,97 744,93 756,100M71,211 67,202 61,170 50,158M147,328 159,329 185,328M147,328 148,347 145,362M403,457 402,463 396,467 393,474M399,533 393,525 394,510M399,533 405,532 415,525 426,531M443,425 441,413 444,404 456,405 451,414 452,420 462,416M407,557 409,540 412,533 418,531 426,531M341,107 344,103 343,100 324,87 323,84 331,75 346,68 391,88 392,85 378,61 380,58M387,127 409,129M380,110 378,120 387,127 393,141M352,178 350,142 352,131M338,198 322,194M322,194 326,209M408,218 407,215 372,208M281,161 296,151M347,455 379,452M379,450 385,439 389,445M382,461 391,450 394,453 392,460M387,528 384,511M196,306 199,308 196,319 196,339M197,346 204,347 202,358 204,369M197,346 196,339 204,318 209,314M150,449 137,450 133,453 133,470M101,509 93,511 86,522M1,564 -8,583M38,129 37,97 40,91 41,81M8,175 1,185 -32,195M19,221 43,222M50,189 42,217 43,222 46,231 55,236M48,233 63,221 70,219 73,224M56,205 67,220M46,143 49,154 46,159M47,148 53,147 54,153 49,154M143,182 144,178 162,160M106,141 104,124M113,144 113,126M210,390 261,386 275,386 284,384M-8,164 -4,180 15,206 21,226 20,237 22,239 32,238M60,553 71,524M29,199 11,201 -11,206M305,118 307,135 306,141 309,145 310,157 314,159M61,570 57,571 47,584 47,588 50,595M403,121 409,129 434,125 446,95M185,252 200,252M207,409 184,410M-8,241 23,246 29,254 33,255 35,251 55,236 74,231M386,329 389,339 394,345 401,359 411,367M338,340 353,337 370,338 402,334 425,340M386,329 360,330 345,328 336,324 333,325M410,336 413,344 423,349M402,334 406,350 418,357M233,455 248,454M297,450 337,447M248,454 266,452M306,570 304,591 303,594 300,595M307,385 326,401M288,572 324,569M407,296 391,297M393,497 391,485 384,472M150,481 152,467 150,449M155,492 153,514M273,357 209,364M129,111 124,111 111,98M120,107 140,85M130,87 115,102M107,529 107,513M107,529 125,530 151,528M106,540 124,541M2,475 2,444 12,415 16,409M-26,399 -17,398 -7,403 2,403 7,399 9,389 11,388 14,389 17,395 16,409M3,464 20,461M39,459 26,458 3,449M244,252 245,270M3,118 -7,112 -15,100 -23,95M114,405 119,413 116,423M35,284 53,281 56,278 62,277 66,272 66,265M106,365 120,372 121,375M41,481 43,460M109,576 112,565 111,557 113,554 114,540 114,513 115,500M-5,561 15,571M379,223 385,225 381,238M189,179 204,153 204,150 199,151 198,149 201,146 207,146M54,108 53,93 41,81M319,185 334,187M431,577 451,572 457,572M422,583 431,579 431,577 427,575 427,573M217,456 233,455M181,544 179,528M198,115 179,120M382,426 368,417M12,300 20,298 27,305 31,305 34,301M16,321 12,313 12,300M287,561 305,560M329,433 278,437M278,437 273,371M277,177 293,181M267,191 271,175M263,136 261,153M272,154 272,136M295,369 299,377 307,385M304,538 306,570M288,572 286,540M217,543 215,526M211,563 209,544M184,410 191,475M201,474 194,425M179,526 177,510M175,496 173,477M184,494 182,476M191,475 194,494M194,494 195,509M186,509 184,494M188,525 186,509M195,509 197,525M209,544 207,526M190,544 188,527M198,527 199,544M203,493 201,474M232,440 215,442M214,424 231,423M214,270 214,252M226,317 231,318 234,315 235,252M235,252 235,215M270,505 272,523M236,490 268,487M267,470 268,487M324,284 325,269M52,260 55,279M457,464 460,460 461,445 453,435 460,430M461,444 446,443 444,436M351,164 367,163M453,271 449,279 447,274 441,274M414,149 418,128M407,171 422,172M47,282 51,304M87,523 77,577M70,300 72,309 78,314M70,102 54,103M296,215 294,216 292,211 294,206 307,212M372,208 356,208 353,210M336,129 352,131M225,128 226,119 233,115M108,470 129,479M139,490 155,492M132,550 161,542 174,544M148,156 135,166M83,199 79,216M96,209 117,183M-11,230 1,230 21,233M194,425 193,410M202,563 205,586M214,582 211,563M139,345 174,352 174,317M296,184 306,197M153,514 155,492M151,528 172,527M181,295 209,300M256,270 235,270M166,543 166,564M265,438 232,440M266,452 267,470M267,470 249,471M268,487 270,505M272,523 273,541M270,505 237,507M286,540 286,522M362,255 383,255 387,247 394,245 400,239 402,239 405,243 409,243 417,233 433,224 452,219 458,219M279,451 297,450M363,499 319,503M135,434 131,433 134,430 114,437M299,467 281,468"/><path class="r3" d="M250,287 256,288M256,288 287,289M304,538 286,540M382,461 352,463M321,372 322,369 329,367 334,367 345,371 359,371 361,370 341,349 336,330 329,321 335,262 339,259 350,256 355,257M230,329 225,362 231,423M326,394 324,376M227,321 230,326M341,447 352,445 370,439M211,285 250,287M139,279 143,255 142,247M303,397 299,400M226,252 226,313M286,522 338,519M328,418 328,424M222,197 225,206M328,424 339,537M160,282 139,279M363,441 365,438 365,434M209,544 199,544M377,532 380,531M372,534 376,533M312,410 312,406M474,580 470,574 461,568M228,543 227,543M328,415 328,418M426,531 424,527 427,504 424,495 427,493 430,495 439,509 448,510 454,507 455,505 455,498 446,484 445,480 447,474 457,464 458,461 455,454 430,437M213,343 209,352M223,324 213,343M273,541 276,593M273,541 256,542M372,534 339,537M319,503 312,410M254,523 244,387 240,360 232,335M256,542 239,542M426,531 433,547 438,550 452,543 461,551 463,551 480,537M257,594 256,542M230,326 230,329M226,317 227,321M176,544 174,544M209,286 181,284M226,313 223,324M181,284 160,282M328,415 326,401M254,523 272,523M272,523 286,522M326,401 326,394M324,569 323,559M339,537 322,538M322,538 304,538M286,540 273,541M239,542 228,543M223,543 217,543M217,543 209,544M190,544 181,544M181,544 176,544M199,544 190,544M177,564 177,596M241,563 244,599M238,524 239,542M226,525 237,524M256,542 254,524M238,524 254,523M237,507 238,524M236,490 237,507M232,440 236,490M231,423 232,440M232,335 231,329M209,286 211,285M226,212 226,252M225,206 226,212M380,531 381,531M376,533 377,532M224,543 223,543M227,543 224,543M352,463 347,464M337,447 341,447M312,406 312,405M239,542 241,563M339,537 341,549M323,559 322,538M322,538 319,503M237,524 238,524M254,524 254,523M231,328 233,328"/><path class="r2" d="M401,497 398,524 401,527 405,526 415,475 417,472 429,470 432,466 430,437 427,426 429,403 431,400 443,394 452,395 457,394 469,383 476,383 490,386 494,383 495,377M124,378 122,402 127,416M275,192 281,193M267,191 258,189M54,645 77,577 87,566 93,555 108,470M401,497 401,489 405,482 397,474 387,474 384,472 380,454 374,442 370,439M287,289 294,327 301,349M221,524 207,525M207,526 215,526M294,320 293,306 281,260M255,93 261,108M89,415 98,418M89,415 86,417 83,427 70,453 65,457M244,187 236,185M255,189 251,188M257,189 257,209 260,220M279,107 282,136M131,433 130,435M260,220 265,229M266,227 260,214M321,372 310,355 305,350 301,349M344,403 324,376M267,107 255,78M33,622 49,600 50,583 61,570 74,544 85,495 99,466M40,462 25,469 -12,478 -33,474 -44,473 -97,486 -109,493 -117,494M98,418 99,398 104,391 118,374 123,374 124,378M99,466 105,437 104,431 98,424 98,418M130,435 133,434M281,193 289,195M289,195 294,196 298,199M289,195 281,193M370,439 344,403M127,416 127,418M128,417 127,416M257,187 258,185M179,526 175,526M175,528 179,528M277,177 275,192M257,189 257,187M258,189 257,189M275,192 267,191M281,161 277,177M282,155 281,161M282,148 282,155M282,136 282,148M279,105 279,107M265,229 279,257M280,257 266,227M281,260 280,257M279,257 287,289M304,350 296,327M296,327 294,320M324,376 321,372M179,528 188,527M188,525 179,526M197,525 188,525M188,527 198,527M207,525 197,525M198,527 207,526M215,526 221,525M236,185 227,183M251,188 244,187M279,105 276,75M225,525 226,525M221,525 222,525M114,457 130,435M65,457 50,458 40,462M217,525 217,524M108,470 114,457M222,525 225,525M257,189 255,189"/><path class="r1" d="M227,183 228,154 227,145M213,343 211,337 211,324M133,398 137,359M217,346 213,343M258,172 251,150 255,136M177,564 179,568 203,593 211,618M219,508 221,524M239,318 239,323 243,331 273,357M188,123 206,119 220,118M251,188 251,204 258,237 258,252M279,105 267,107M221,119 223,132M239,316 239,318M261,110 248,135 245,147 244,152 251,172 251,188M298,112 300,124M130,160 122,164 116,166 86,156 78,155 -3,165 -15,162 -60,139 -74,135 -87,135 -138,144 -143,142 -147,137 -150,129 -151,107 -154,102 -161,99 -165,100 -175,105 -206,132 -229,152 -256,182M170,154 168,153 167,154M202,252 202,226 209,209M220,193 222,197M135,432 134,430M213,457 215,474M215,474 217,491M245,316 259,278 265,250M134,430 130,419M130,419 130,418M173,528 175,528M169,133 166,140 167,154M205,117 172,127 153,139 142,151M169,153 169,147 178,132M128,419 131,430M133,434 143,438 156,435 161,436 163,440 165,458M209,352 204,364M170,157 183,170 185,181 184,186 169,207M173,525 170,519 169,502 170,486 165,439 161,434 156,433M407,563 427,573 449,570 457,572 458,571M381,531 378,520 360,479 350,459 341,447 336,425M211,615 203,590 179,564M458,571 460,569M211,285 202,257M461,568 451,564 428,567 407,558M312,405 287,383 278,357M355,257 367,271 373,274 378,275 383,274 416,253 426,252 487,295 491,299 489,308 481,312 477,311 460,296 454,293 438,289 433,292 432,295 435,301 455,309 461,314 467,320 473,333 486,350 490,352 496,351 504,341 515,316 520,314 527,314 532,321 539,338 554,360 591,386M299,112 296,107 279,105M133,325 132,316 133,278 137,260 169,211 186,181 185,173 182,167 171,156M300,124 301,142 295,168 298,195 304,208M135,359 129,417M142,151 144,150M225,113 220,114M172,127 169,133M211,313 211,300M211,324 211,313M209,324 210,342M209,314 209,324M278,357 264,342 248,330 244,320M233,115 261,110M173,525 172,527M172,527 173,528M167,487 167,502 169,521 172,527M261,108 225,115M261,110 262,109M267,108 279,107M363,499 371,515 379,539 393,551 398,559 406,563M406,563 407,563M168,155 169,156M169,156 170,157M170,155 170,154M171,156 170,155M242,308 239,316M226,172 225,185 222,192M344,245 355,257M258,185 258,172M258,187 258,185M258,189 258,187M279,107 288,107M259,209 258,189M336,425 328,418M273,357 284,384 305,406M305,406 312,411M312,411 328,424M226,563 227,578M223,543 226,563M221,525 223,543M221,524 221,525M217,491 219,508M209,424 213,457M207,409 209,424M204,378 207,409M204,364 204,378M210,342 209,352M209,300 209,314M199,234 200,257 209,286 209,300M202,257 202,252M258,252 258,262 242,308M209,209 218,199 222,197M220,193 204,213 199,234M225,193 227,183M261,108 261,110M165,458 167,487M460,569 461,568M174,544 174,555 177,564M304,208 313,220 344,245M144,150 174,129M178,132 188,123M223,132 226,165M225,115 225,113M328,418 312,405M407,558 401,554 394,544 384,536 381,531M224,118 225,117M222,197 226,194M175,528 175,526M176,544 175,528M173,528 174,544M226,194 222,192M220,118 221,119M142,151 130,160M220,114 205,117M220,114 220,118M225,117 225,115M244,320 245,316M221,119 224,118M174,129 188,123M179,564 176,553 176,544M167,154 168,156M168,155 170,154M130,418 129,417M219,98 220,114M222,101 224,91 220,81M225,113 222,101M129,417 128,417M168,156 168,155M225,117 233,115M225,128 224,118M128,417 127,418M128,419 130,419M134,430 131,430M133,434 135,432M175,526 173,525M222,192 220,193M131,430 131,433 133,434M127,418 128,419M139,345 133,325M137,345 135,359M211,300 211,285M264,241 259,209M265,250 264,241M255,136 266,114 267,107M156,433 142,435 135,431M227,145 225,128M130,418 133,398M137,359 139,345M226,165 226,172M300,124 299,112M288,107 295,108 298,112M267,107 262,108M262,108 261,108M262,109 267,108M328,424 333,431 337,447 347,464M347,464 363,499M169,207 135,259 132,275 130,312M130,312 131,325 137,345M239,324 244,320M219,473 217,456M221,491 219,473M230,563 228,543M226,525 223,508M224,334 239,324M232,577 230,563M228,543 226,525M223,508 221,491M217,456 215,442M214,424 208,368 216,348M216,348 217,346M217,346 224,334M215,442 214,424"/></g>
+</g><g class="mp-lbl">
+<text transform="translate(212 452) rotate(-86)">Av. Universitaria</text>
+<text transform="translate(350 470) rotate(62)">Río Zamora</text>
+<text transform="translate(201 405) rotate(-80)">Río Malacatos</text>
+<text transform="translate(150 150) rotate(-12)">Av. 8 de Diciembre</text>
+<text transform="translate(330 220) rotate(56)">Av. Orillas del Zamora</text>
+<text class="big" x="300" y="410">LOJA</text>
+</g></svg>
+            <span class="osm">© OpenStreetMap</span>
+            <span class="pin" data-p="term" data-x="217" data-y="137"><i></i><b>Terminal Terrestre</b></span>
+            <span class="pin l" data-p="puerta" data-x="240" data-y="317"><i></i><b>Puerta de la Ciudad</b></span>
+            <span class="pin" data-p="mall" data-x="264" data-y="181"><i></i><b>Mall del Valle</b></span>
+            <span class="pin" data-p="centro" data-x="272" data-y="445"><i></i><b>Parque Central</b></span>
+            <span class="pin l" data-p="univ" data-x="218" data-y="478"><i></i><b>Av. Universitaria</b></span>
+            <span class="pin" data-p="lourdes" data-x="283" data-y="540"><i></i><b>Calle Lourdes</b></span>
           </div>
-          <h3 class="section-title">Nuestras Pantallas Comerciales</h3>
-          <p class="section-subtitle">
-            Haz clic en cualquier punto del mapa de Loja para previsualizar la pantalla comercial y comprobar su impacto visual en vivo.
-          </p>
+          <span class="vtag"><span class="sn">1</span></span>
+          <div class="camp" id="camp"><div class="cmain"><h4>Tu campaña <em id="ccount">0</em></h4><p class="empty" id="cempty">Toca una pantalla en el mapa.</p><ul id="clist"></ul>
+            <div class="reach"><small>Alcance estimado</small><b><i id="creach" style="font-style:normal">0</i>K <span>personas / día</span></b></div></div>
+            <div class="ctv" id="ctv">
+              <div class="tvset"><div class="tvbz"><div class="tvsc"><img id="tvimg" alt=""><div class="cover tvcov"><img src="/landing/assets/zm_av_universitaria.jpg" alt="Av. Universitaria"><div class="led"><img data-img="FOOD" alt="" class="on"><img data-img="RETAIL" alt=""><img data-img="TECH" alt=""></div></div>
+                <div class="tvcta"><small>Espacio disponible</small><b>¿Tu marca <br>aquí?</b><span>Publícate con nosotros</span></div></div></div>
+                <div class="tvpole"></div><div class="tvbase"></div></div>
+                <div class="tvinfo"><h5 id="tvname"></h5><p id="tvzone"></p><div class="tvfacts" id="tvfacts"></div><a href="#" class="tvbtn" id="tvbtn">Publicar aquí <span aria-hidden="true">→</span></a></div>
+            </div></div>
+          <svg class="cur" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 6.9z" fill="#fff" stroke="#0A0B0E" stroke-width="1.4" stroke-linejoin="round"/></svg>
         </div>
-
-        <!-- Interfaz interactiva: Mapa de Loja + Panel de TV -->
-        <div class="loja-interactive-wrapper">
+        <div class="vs" data-k="1">
+          <span class="vtag"><span class="sn">2</span></span>
+          <div class="split">
+            <div class="canvas" id="cv"><span class="mk a"></span><span class="mk b"></span><span class="mk c"></span><span class="mk d"></span>
+              <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Arrastra tu imagen o video</div>
+              <img class="ad" data-img="FOOD" alt=""></div>
+            <div class="side"><h5>promo-2x1.jpg</h5><p class="sub">The Craft &amp; Cork</p>
+              <div class="prog"><span class="t"><i id="upbar"></i></span><span id="uppct">0%</span></div>
+              <ul class="rows" id="uprows">
+                <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Formato</span><b>16:9</b></li>
+                <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Resolución</span><b>1920 × 1080</b></li>
+                <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Duración del spot</span><b>10 s</b></li>
+              </ul></div>
+          </div>
+          <div class="fchip" id="fchip"><img data-img="FOOD" alt=""><span>promo-2x1.jpg<small>2.4 MB</small></span></div>
+          <svg class="cur" id="cur2" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 6.9z" fill="#fff" stroke="#0A0B0E" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="vs" data-k="2">
+          <span class="vtag"><span class="sn">3</span></span>
+          <div class="split">
+            <div class="rev" id="rev"><img data-img="FOOD" alt=""><span class="scan"></span>
+              </div>
+            <div class="side"><h5>Revisión del anuncio</h5><p class="sub">Promo 2×1 · Calle Lourdes</p>
+              <ul class="rows" id="rvrows">
+                <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Calidad de imagen</span></li>
+                <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Lectura a distancia</span></li>
+                <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Contenido permitido</span></li>
+              </ul>
+              <div class="sched" id="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><small>Programado para salir al aire</small><b>Hoy · 18:00</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="vs" data-k="3">
+          <div class="v4"><div class="cover"><img src="/landing/assets/zm_av_universitaria.jpg" alt="Tu anuncio en la Av. Universitaria"><div class="led"><img data-img="FOOD" alt="" class="on"><img data-img="RETAIL" alt=""><img data-img="TECH" alt=""></div>
+            <div class="callout" id="callout"><b>Tu anuncio</b></div></div></div>
+          <span class="vtag"><span class="sn">4</span></span>
           
-          <!-- Columna Izquierda: Mapa Blueprint / Réplica Loja -->
-          <div class="loja-map-card">
-            <div class="map-card-header">
-              <div class="map-header-left">
-                <span class="map-live-indicator"><span class="pulse-dot"></span> Red Loja Activa</span>
-                <span class="map-city-tag">LOJA • ECUADOR</span>
-              </div>
-              <div class="map-coords-badge">
-                <span>3°59'S 79°12'W</span>
-                <span class="map-points-count">5 Puntos Online</span>
-              </div>
-            </div>
-
-            <!-- Contenedor del Mapa con SVG de fondo y pines interactivos -->
-            <div class="loja-map-viewport" id="loja-map-viewport">
-              <!-- SVG Blueprint réplica de la geografía de Loja -->
-              <svg class="loja-svg-canvas" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-                <!-- Grilla y Filtros Blueprint -->
-                <defs>
-                  <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(37, 99, 235, 0.08)" stroke-width="1"/>
-                  </pattern>
-                  <linearGradient id="riverZamoraGrad" x1="0%" y1="100%" x2="50%" y2="0%">
-                    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.3"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
-                  </linearGradient>
-                  <linearGradient id="riverMalacatosGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stop-color="#0369a1" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
-                  </linearGradient>
-                  <radialGradient id="radarScanGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="rgba(37, 99, 235, 0.14)"/>
-                    <stop offset="60%" stop-color="rgba(37, 99, 235, 0.03)"/>
-                    <stop offset="100%" stop-color="transparent"/>
-                  </radialGradient>
-                </defs>
-
-                <!-- Fondo base y radar -->
-                <rect width="800" height="600" fill="#0A0E1A" rx="12"/>
-                <rect width="800" height="600" fill="url(#mapGrid)" rx="12"/>
-                <circle cx="400" cy="300" r="250" fill="url(#radarScanGrad)"/>
-                <circle cx="400" cy="300" r="190" fill="none" stroke="rgba(59, 130, 246, 0.12)" stroke-dasharray="4 6"/>
-                <circle cx="400" cy="300" r="285" fill="none" stroke="rgba(59, 130, 246, 0.07)" stroke-dasharray="2 8"/>
-
-                <!-- Relieve / Contornos de cerros del valle de Loja -->
-                <path d="M 30,100 Q 120,60 220,120 T 320,200 T 260,380 T 180,520 T 60,560" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
-                <path d="M 760,80 Q 680,120 620,220 T 680,360 T 630,480 T 720,570" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
-
-                <!-- Ríos de Loja: Zamora y Malacatos -->
-                <!-- Río Zamora (flanco oriental hacia el norte) -->
-                <path d="M 525,580 Q 560,480 540,380 T 560,260 Q 550,210 460,160 T 430,40" 
-                      fill="none" stroke="url(#riverZamoraGrad)" stroke-width="4.5" stroke-linecap="round" filter="drop-shadow(0 0 6px rgba(56, 189, 248, 0.5))"/>
-                <!-- Río Malacatos (eje central hacia el norte) -->
-                <path d="M 390,590 Q 400,480 395,370 T 385,250 Q 380,210 420,170 T 430,150" 
-                      fill="none" stroke="url(#riverMalacatosGrad)" stroke-width="3.5" stroke-linecap="round" filter="drop-shadow(0 0 5px rgba(56, 189, 248, 0.4))"/>
-
-                <!-- Red vial y Avenidas principales de Loja -->
-                <!-- Av. Cuxibamba / Gran Colombia (Eje Norte) -->
-                <path d="M 440,30 L 450,110 L 390,190 L 390,260" fill="none" stroke="#253552" stroke-width="4" stroke-linecap="round"/>
-                <!-- Av. Universitaria (Eje longitudinal comercial) -->
-                <path d="M 370,190 L 370,580" fill="none" stroke="#253552" stroke-width="3.5" stroke-linecap="round"/>
-                <!-- Av. 18 de Noviembre (Eje comercial paralelo) -->
-                <path d="M 350,195 L 350,570" fill="none" stroke="#2a3f66" stroke-width="3" stroke-linecap="round"/>
-                <!-- Calle 10 de Agosto (Eje transversal central) -->
-                <line x1="240" y1="345" x2="520" y2="345" stroke="#3b537d" stroke-width="3" stroke-linecap="round"/>
-                <!-- Calle Bolívar -->
-                <line x1="250" y1="375" x2="520" y2="375" stroke="#1f2d47" stroke-width="2"/>
-                <!-- Calle Sucre -->
-                <line x1="250" y1="410" x2="510" y2="410" stroke="#1f2d47" stroke-width="2"/>
-                <!-- Calle Colón -->
-                <line x1="240" y1="310" x2="500" y2="310" stroke="#1f2d47" stroke-width="2"/>
-                <!-- Calle Rocafuerte -->
-                <line x1="240" y1="280" x2="490" y2="280" stroke="#1f2d47" stroke-width="2"/>
-                <!-- Calle Mercadillo -->
-                <line x1="260" y1="445" x2="510" y2="445" stroke="#1f2d47" stroke-width="2"/>
-                <!-- Calle Azuay -->
-                <line x1="265" y1="480" x2="500" y2="480" stroke="#1f2d47" stroke-width="2"/>
-                <!-- Av. Orillas del Zamora -->
-                <path d="M 505,200 L 535,280 L 525,400" fill="none" stroke="#233554" stroke-width="2.5"/>
-                <!-- Av. Manuel Agustín Aguirre -->
-                <path d="M 405,200 L 410,570" fill="none" stroke="#213250" stroke-width="2.5"/>
-
-                <!-- Manzanas y zonas urbanas de Loja -->
-                <rect x="290" y="275" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="290" y="310" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="290" y="345" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="290" y="380" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="290" y="415" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="290" y="450" width="45" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-
-                <rect x="420" y="275" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="420" y="310" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="420" y="345" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="420" y="380" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-                <rect x="420" y="415" width="55" height="25" rx="3" fill="rgba(37, 99, 235, 0.05)" stroke="rgba(255,255,255,0.04)"/>
-
-                <!-- Parque Central (Área verde céntrica) -->
-                <rect x="360" y="335" width="30" height="25" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.4)"/>
-                <!-- Plaza San Sebastián -->
-                <rect x="335" y="460" width="28" height="24" rx="4" fill="rgba(16, 185, 129, 0.12)" stroke="rgba(16, 185, 129, 0.3)"/>
-
-                <!-- Etiquetas geográficas de Loja -->
-                <text x="445" y="70" fill="rgba(148, 163, 184, 0.6)" font-size="10" font-family="'JetBrains Mono', monospace" letter-spacing="1">SALIDA NORTE / CUENCA</text>
-                <text x="565" y="380" fill="rgba(56, 189, 248, 0.7)" font-size="9" font-family="'JetBrains Mono', monospace" font-style="italic">RÍO ZAMORA</text>
-                <text x="325" y="550" fill="rgba(56, 189, 248, 0.6)" font-size="9" font-family="'JetBrains Mono', monospace" font-style="italic">RÍO MALACATOS</text>
-                <text x="180" y="348" fill="rgba(148, 163, 184, 0.5)" font-size="9" font-family="sans-serif">C. 10 de Agosto</text>
-                <text x="330" y="210" fill="rgba(148, 163, 184, 0.5)" font-size="8.5" font-family="sans-serif" transform="rotate(-90 330 210)">Av. 18 de Noviembre</text>
-                <text x="382" y="520" fill="rgba(148, 163, 184, 0.5)" font-size="8.5" font-family="sans-serif" transform="rotate(-90 382 520)">Av. Universitaria</text>
-
-                <!-- Rosa de los Vientos -->
-                <g transform="translate(730, 80)">
-                  <circle cx="0" cy="0" r="20" fill="rgba(15, 23, 42, 0.7)" stroke="rgba(59, 130, 246, 0.3)"/>
-                  <polygon points="0,-16 4,0 0,16 -4,0" fill="rgba(59, 130, 246, 0.6)"/>
-                  <polygon points="0,-16 4,0 0,-4" fill="#60a5fa"/>
-                  <text x="0" y="-20" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="bold" font-family="'JetBrains Mono', monospace">N</text>
-                </g>
-              </svg>
-
-              <!-- Pines Interactivos en el Mapa (Botones accesibles con pulso de radar) -->
-              <!-- Punto 1: Mall Plaza del Valle -->
-              <button type="button" class="loja-map-pin active" style="top: 41.6%; left: 68.7%;" data-id="mall" 
-                      data-name="Mall Plaza del Valle"
-                      data-zone="Zona Norte / Valle"
-                      data-loc="Mall Plaza del Valle — Pasillo Principal"
-                      data-views="+48,000 visitas/día"
-                      data-specs="75&quot; 4K UHD Ultra-Bright"
-                      data-freq="Pases cada 90 seg"
-                      data-channel="CANAL 01"
-                      data-desc="Ubicado en el pasillo principal y patio de comidas del centro comercial con mayor afluencia de Loja. Máximo alcance familiar, juvenil y compradores de alto consumo."
-                      data-img="/landing/assets/promo_retail.jpg"
-                      aria-label="Ver pantalla Mall Plaza del Valle">
-                <span class="pin-ring"></span>
-                <span class="pin-core"><span class="pin-dot"></span></span>
-                <span class="pin-tooltip">Mall Plaza del Valle</span>
-              </button>
-
-              <!-- Punto 2: Parque Central -->
-              <button type="button" class="loja-map-pin" style="top: 57.5%; left: 47.5%;" data-id="centro"
-                      data-name="Parque Central - Calle 10 de Agosto"
-                      data-zone="Centro Histórico & Financiero"
-                      data-loc="Parque Central — Calle 10 de Agosto y Bernardo Valdivieso"
-                      data-views="+52,000 peatones/día"
-                      data-specs="65&quot; 4K UHD Antirreflejo"
-                      data-freq="Pases continuos cada 60 seg"
-                      data-channel="CANAL 02"
-                      data-desc="Frente a la Catedral, Gobernación y principales entidades bancarias. El punto con mayor densidad peatonal y comercial de toda la ciudad de Loja."
-                      data-img="/landing/assets/pantalla_centro_loja.jpg"
-                      data-pos="center 40%"
-                      aria-label="Ver pantalla Parque Central">
-                <span class="pin-ring"></span>
-                <span class="pin-core"><span class="pin-dot"></span></span>
-                <span class="pin-tooltip">Parque Central</span>
-              </button>
-
-              <!-- Punto 3: Plaza San Sebastián / Calle Lourdes -->
-              <button type="button" class="loja-map-pin" style="top: 78.3%; left: 41.2%;" data-id="gourmet"
-                      data-name="Calle Lourdes & Plaza San Sebastián"
-                      data-zone="Distrito Gourmet & Turístico"
-                      data-loc="Calle Lourdes y Bolívar — Distrito Patrimonial"
-                      data-views="+28,000 visitas/día"
-                      data-specs="65&quot; Full HD Weatherproof"
-                      data-freq="Pases cada 90 seg"
-                      data-channel="CANAL 03"
-                      data-desc="Corredor cultural, gastronómico y patrimonial de Loja bajo el arco de Lourdes. Impacto prémium en clientes de cafeterías, galerías y turismo."
-                      data-img="/landing/assets/pantalla_calle_lourdes.jpg"
-                      data-pos="center center"
-                      aria-label="Ver pantalla Calle Lourdes">
-                <span class="pin-ring"></span>
-                <span class="pin-core"><span class="pin-dot"></span></span>
-                <span class="pin-tooltip">Calle Lourdes</span>
-              </button>
-
-              <!-- Punto 4: Puerta de la Ciudad -->
-              <button type="button" class="loja-map-pin" style="top: 30.8%; left: 46.8%;" data-id="puerta"
-                      data-name="Puerta de la Ciudad"
-                      data-zone="Acceso Principal Norte"
-                      data-loc="Puerta de la Ciudad — Av. Gran Colombia y Cuxibamba"
-                      data-views="+48,000 vehículos/día"
-                      data-specs="75&quot; 4K Outdoor High-Impact"
-                      data-freq="Pases de 15s sincronizados"
-                      data-channel="CANAL 04"
-                      data-desc="El monumento más icónico y puerta de ingreso vehicular obligatorio a Loja. Altísimo impacto visual diurno y nocturno ante tráfico rodado ininterrumpido."
-                      data-img="/landing/assets/pantalla_puerta_ciudad.jpg"
-                      aria-label="Ver pantalla Puerta de la Ciudad">
-                <span class="pin-ring"></span>
-                <span class="pin-core"><span class="pin-dot"></span></span>
-                <span class="pin-tooltip">Puerta de la Ciudad</span>
-              </button>
-
-              <!-- Punto 5: Terminal Terrestre Reina del Cisne -->
-              <button type="button" class="loja-map-pin" style="top: 17.5%; left: 57.5%;" data-id="terminal"
-                      data-name="Terminal Terrestre Reina del Cisne"
-                      data-zone="Hub de Tránsito Provincial"
-                      data-loc="Terminal Terrestre — Andén Principal y Sala de Espera"
-                      data-views="+31,000 viajeros/día"
-                      data-specs="65&quot; 4K HDR Alta Densidad"
-                      data-freq="Transmisión 24/7 sin pausas"
-                      data-channel="CANAL 05"
-                      data-desc="Lobby central de andenes y boleterías. Conexión directa y constante con viajeros provinciales, turistas interurbanos y transporte intercantonal."
-                      data-img="/landing/assets/promo_tech.jpg"
-                      aria-label="Ver pantalla Terminal Terrestre">
-                <span class="pin-ring"></span>
-                <span class="pin-core"><span class="pin-dot"></span></span>
-                <span class="pin-tooltip">Terminal Reina del Cisne</span>
-              </button>
-            </div>
-
-            <!-- Selector rápido inferior de puntos -->
-            <div class="map-quick-selector">
-              <span class="quick-sel-label">Puntos en Loja:</span>
-              <div class="quick-sel-buttons">
-                <button type="button" class="quick-btn active" data-target="mall">Mall del Valle</button>
-                <button type="button" class="quick-btn" data-target="centro">Parque Central</button>
-                <button type="button" class="quick-btn" data-target="gourmet">San Sebastián</button>
-                <button type="button" class="quick-btn" data-target="puerta">Puerta Ciudad</button>
-                <button type="button" class="quick-btn" data-target="terminal">Terminal</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Columna Derecha: Panel de Previsualización del TV en esa Ubicación -->
-          <div class="loja-tv-detail-card" id="loja-tv-detail-card">
-            
-            <!-- Marco TV Mockup en el panel -->
-            <div class="tv-mockup-frame">
-              <div class="tv-bezel">
-                <div class="tv-camera-dot"></div>
-                <img id="loja-tv-img" src="/landing/assets/promo_retail.jpg" alt="Pantalla Comercial en Loja" class="tv-screen-img"
-                     onclick="openImageLightbox(this.src, document.getElementById('loja-tv-title').textContent + ' — ' + document.getElementById('loja-tv-specs').textContent)">
-                <div class="tv-onair-badge" id="loja-tv-badge">
-                  <span class="pulse-dot"></span> <span id="loja-tv-channel">EN VIVO • CANAL 01</span>
-                </div>
-              </div>
-              <div class="tv-stand"></div>
-            </div>
-
-            <!-- Información detallada de la pantalla seleccionada -->
-            <div class="loja-tv-info">
-              <div class="screen-card-header">
-                <span class="screen-location-pin" id="loja-tv-zone">📍 Zona Norte / Valle</span>
-                <span class="screen-views-tag" id="loja-tv-views">+48,000 visitas/día</span>
-              </div>
-              
-              <h4 class="screen-title" id="loja-tv-title">Mall Plaza del Valle</h4>
-              
-              <p class="screen-desc" id="loja-tv-desc">
-                Ubicado en el pasillo principal y patio de comidas del centro comercial con mayor afluencia de Loja. Máximo alcance familiar, juvenil y compradores de alto consumo.
-              </p>
-
-              <div class="loja-specs-grid">
-                <div class="loja-spec-item">
-                  <span class="spec-label">📐 Formato:</span>
-                  <span class="spec-val" id="loja-tv-specs">75" 4K UHD Ultra-Bright</span>
-                </div>
-                <div class="loja-spec-item">
-                  <span class="spec-label">⏱️ Rotación:</span>
-                  <span class="spec-val" id="loja-tv-freq">Pases cada 90 seg</span>
-                </div>
-                <div class="loja-spec-item">
-                  <span class="spec-label">📍 Ubicación:</span>
-                  <span class="spec-val" id="loja-tv-loc">Mall Plaza del Valle — Pasillo Principal</span>
-                </div>
-                <div class="loja-spec-item">
-                  <span class="spec-label">📡 Transmisión:</span>
-                  <span class="spec-val text-success">🟢 Conectada &amp; Sincronizada</span>
-                </div>
-              </div>
-
-              <div class="loja-card-action">
-                <a href="/app" class="btn btn-primary btn-block btn-lg">
-                  <span>Publicitar en esta Pantalla</span> ➔
-                </a>
-              </div>
-            </div>
-
-          </div>
-
         </div>
       </div>
-
-    </div>
-  </section>
-
-  <!-- ================= SECCIÓN 4: INICIATIVA 1998, CONTACTO Y REDES SOCIALES ================= -->
-  <section class="content-section section-darker" id="iniciativa-1998">
-    <div class="section-container">
-
-      <!-- Bloque: Una iniciativa de 1998 con logotipo a la derecha -->
-      <div class="heritage-banner">
-        <div class="heritage-content">
-          <div class="heritage-badge">
-            <span>Trayectoria Institucional</span>
-          </div>
-          <h2 class="heritage-title">Una iniciativa de 1998</h2>
-          <p class="heritage-tagline">
-            Más de 25 años innovando en comunicación visual y publicidad exterior.
-          </p>
-          <p class="heritage-text">
-            Zero Media nació en 1998 impulsando la imagen en movimiento. Hoy unimos esa experiencia con tecnología digital
-            en tiempo real para que tu negocio crezca con visibilidad garantizada.
-          </p>
-          <div class="heritage-chips">
-            <span class="chip-item">★ +25 años de solidez</span>
-            <span class="chip-item">★ Tecnología propia</span>
-            <span class="chip-item">★ Cientos de marcas activas</span>
-          </div>
-        </div>
-
-        <!-- Logotipo Oficial 1998 a la derecha -->
-        <div class="heritage-logo-wrapper">
-          <div class="heritage-logo-card">
-            <img src="/landing/assets/logo_1998.jpg" alt="Logotipo Oficial 1998" class="heritage-logo-img">
-          </div>
-          <span class="heritage-logo-caption">1998 • Identidad Original</span>
-        </div>
-      </div>
-
-      <!-- Bloque de Contactos y Redes Sociales -->
-      <div class="contact-section" id="contacto">
-        <div class="section-header">
-          <div class="section-badge badge-amber">
-            <span>Canales Oficiales</span>
-          </div>
-          <h3 class="section-title">Contáctanos</h3>
-          <p class="section-subtitle">
-            Asesórate con nuestro equipo o vincula tus pantallas comerciales a la red.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <!-- Tarjeta 1: WhatsApp Comercial -->
-          <div class="contact-card">
-            <div class="contact-icon icon-green">💬</div>
-            <h4>WhatsApp Directo</h4>
-            <p>Cotizaciones y activación de campañas al instante.</p>
-            <a href="https://wa.me/573001234567?text=Hola%20Zero%20Media,%20deseo%20publicitar%20en%20sus%20pantallas"
-              target="_blank" rel="noopener" class="contact-link">
-              +57 (300) 123-4567 ➔
-            </a>
-          </div>
-
-          <!-- Tarjeta 2: Correo Electrónico -->
-          <div class="contact-card">
-            <div class="contact-icon icon-blue">✉️</div>
-            <h4>Correo Oficial</h4>
-            <p>Respuestas comerciales y soporte técnico ágil.</p>
-            <a href="mailto:comercial@zeromedia.com" class="contact-link">
-              comercial@zeromedia.com ➔
-            </a>
-          </div>
-
-          <!-- Tarjeta 3: Centro de Operaciones -->
-          <div class="contact-card">
-            <div class="contact-icon icon-amber">🏢</div>
-            <h4>Oficina Principal</h4>
-            <p>Centro de Monitoreo y Operaciones NOC.</p>
-            <span class="contact-info-text">Av. Principal # 45-80, Edificio Media Tower</span>
-          </div>
-
-          <!-- Tarjeta 4: Redes Sociales -->
-          <div class="contact-card social-card">
-            <div class="contact-icon icon-purple">🌐</div>
-            <h4>Redes Sociales</h4>
-            <p>Nuevas pantallas y casos de éxito en la ciudad.</p>
-            <div class="social-links-grid">
-              <a href="#" class="social-pill" title="Instagram">
-                <span>📸</span> Instagram
-              </a>
-              <a href="#" class="social-pill" title="LinkedIn">
-                <span>💼</span> LinkedIn
-              </a>
-              <a href="#" class="social-pill" title="Facebook">
-                <span>👥</span> Facebook
-              </a>
-              <a href="#" class="social-pill" title="YouTube">
-                <span>▶️</span> YouTube
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= FOOTER INSTITUCIONAL ================= -->
-  <footer class="landing-footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="/landing/assets/logo.png" alt="Zero Media Logo" class="footer-logo">
-          <div>
-            <h3>0Media Hub</h3>
-            <p>Red Inteligente de Publicidad Digital DOOH • Una iniciativa de 1998.</p>
-          </div>
-        </div>
-        <div class="footer-quick-cta">
-          <a href="/app" class="btn btn-primary">
-            <span>Entrar al Sistema</span> ➔
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 1998 - 2026 Zero Media Hub. Todos los derechos reservados.</p>
-        <div class="footer-links">
-          <a href="/app">Ingresar</a>
-          <a href="#que-hacemos">¿Cómo Funciona?</a>
-          <a href="#pantallas-ciudad">Pantallas</a>
-          <a href="#contacto">Contacto</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lightbox Modal para Fotografías de Pantallas -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeImageLightbox()">
-    <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button class="lightbox-close" onclick="closeImageLightbox()" aria-label="Cerrar vista previa">✕</button>
-      <img src="" alt="Vista previa de pantalla" id="lightbox-img">
-      <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
   </div>
+</section>
+</div>    </div>
+  </div>
+</section>
+</div>
 
-  <script src="/landing/app.js"></script>
+<!-- ================= ARMA TU CAMPAÑA ================= -->
+<section class="cfg-sec t-dark" id="campana-s">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lbl rv">Formatos</span><h2 class="rv d1" style="margin-top:18px">Arma tu<br><em>pantalla.</em></h2></div>
+      <p class="rv d2">Elige un formato, mira cómo se ve tu marca y súmalo a tu carrito con un toque.</p>
+    </div>
+    <div class="fbar rv" id="campana">
+      <div class="seg" id="seg" role="tablist">
+        <span class="pill" id="pill"></span>
+        <button role="tab" data-c="dooh" class="on">Digital</button><button role="tab" data-c="ooh">Impreso</button><button role="tab" data-c="brand">Contenido</button>
+      </div>
+      <span class="fdesc" id="cdesc">Pantallas LED que rotan tu anuncio todo el día.</span>
+      <a href="#cotizar" class="mine">Potenciar mi marca <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="fmt rv" id="fmt">
+      <div class="flist" id="flist" role="list"></div>
+      <div class="fright"><div class="fstage" id="fstage"><div class="fprev on" id="fprev"></div><span class="fst" id="fst"></span></div>
+        <div class="fctl"><span class="fori" id="fori"></span><div class="adch" id="adch" role="group" aria-label="Ver con otra publicidad"><span>Ver con</span><button data-a="0" class="on">Restaurante</button><button data-a="1">Moda</button><button data-a="2">Tecnología</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ELIGE TUS PANTALLAS ================= -->
+<section class="pick" id="pantallas" aria-label="Elige tus pantallas">
+  <div class="pstage" id="pstage">
+    <div class="pbgs" id="pbgs">
+      <div class="pbg on"><div class="cover">
+        <img src="/landing/assets/zm_av_universitaria.jpg" alt="Av. Universitaria">
+        <div class="led"><img data-img="FOOD" alt="" class="on"><img data-img="RETAIL" alt=""><img data-img="TECH" alt=""></div>
+      </div></div>
+      <div class="pbg"><img data-img="CENTROHD" alt="Pantalla del Parque Central"></div>
+      <div class="pbg"><img data-img="LOURDESHD" alt="Pantalla de la Calle Lourdes"></div>
+      <div class="pbg"><img data-img="PUERTAHD" alt="Pantalla de la Puerta de la Ciudad"></div>
+      <div class="pbg"><img data-img="RETAILHD" alt="Anuncio en el Mall del Valle"></div>
+      <div class="pbg"><img data-img="TECHHD" alt="Anuncio en la Terminal Terrestre"></div>
+      <div class="pveil"></div>
+    </div>
+    <div class="pw p1" aria-hidden="true"><span>Elige</span></div>
+    <div class="pw p2" aria-hidden="true"><span>Tu pantalla</span></div>
+    <div class="opts in live" id="opts">
+      <ul class="olist" id="olist" role="listbox" aria-label="Elige una pantalla"></ul>
+      <div class="ometa"><button class="oadd" id="oadd"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTORES ================= -->
+<div class="light">
+<section class="sect" id="sectores">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lbl rv">Clientes</span><h2 class="rv d1" style="margin-top:18px">Para cada tipo<br><em>de marca.</em></h2></div>
+      <p class="rv d2">Los sectores que más rinden en pantalla. Aquí irán los logos de clientes.</p>
+    </div>
+    <!-- Reemplazar por logos reales de clientes cuando estén disponibles -->
+    <div class="sgrid rv" id="sgrid"></div>
+  </div>
+</section>
+
+<!-- ================= COTIZAR ================= -->
+<section class="quote" id="cotizar">
+  <div class="wrap qgrid">
+    <div class="qside">
+      <span class="lbl rv">Cotizar</span>
+      <h2 class="rv d1" style="margin-top:18px">Potencia tu<br><em>marca ahora.</em></h2>
+      <p class="rv d2">Te respondemos con disponibilidad y precio en menos de 24 horas.</p>
+      <div class="qcart rv d2">
+        <div class="qc-h"><b>Tu campaña</b><span class="n-badge" id="qN">0</span></div>
+        <div class="sel" id="sel"></div>
+        <button type="button" class="qpay" id="qPay">Ir a pagar en línea →</button>
+      </div>
+      <div class="qcon rv d3">
+        <a href="#" id="waTop"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-2-1.2 7.4 7.4 0 01-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4.2-.4a.5.5 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 2.9 2.9 0 00-.9 2.2 5 5 0 001 2.7 11.5 11.5 0 004.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 001.6.1 2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></i><span><small>WhatsApp</small>+593 99 000 0000*</span></a>
+        <a href="mailto:ventas@zeromedia.ec"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span><small>Correo</small>ventas@zeromedia.ec*</span></a>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small>Horario</small>Lun – Vie · 08h30 – 17h30*</span></div>
+      </div>
+    </div>
+    <div class="qcard rv d1">
+      <form id="form" novalidate>
+        <div class="f"><label for="nom">Nombre</label><input id="nom" name="nombre" required autocomplete="name" placeholder="Tu nombre"></div>
+        <div class="f"><label for="emp">Empresa</label><input id="emp" name="empresa" autocomplete="organization" placeholder="Opcional"></div>
+        <div class="f"><label for="mail">Email</label><input id="mail" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com"></div>
+        <div class="f"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="09…"></div>
+        <div class="f"><label for="prov">Provincia</label><select id="prov" name="provincia" required></select></div>
+        <div class="f"><label for="ciu">Ciudad</label><input id="ciu" name="ciudad" value="Loja" required></div>
+        <div class="f full"><label>¿Qué te interesa?</label><div class="chips" id="svc"></div></div>
+        <div class="f full"><label for="txt">Descríbenos tu requerimiento*</label><textarea id="txt" name="mensaje" rows="3" required placeholder="Ej.: quiero 2 pantallas en el centro durante diciembre para mi restaurante"></textarea></div>
+        <div class="actions"><button class="btn btn-k qsend" type="submit" id="send">Enviar</button></div>
+        <span class="msg" id="msg" role="status"></span>
+      </form>
+      <div class="qdone" id="qdone" aria-live="polite"><div class="qok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>¡Listo! Recibimos tu cotización.</b><span>Te escribimos en menos de 24 horas.</span><button type="button" class="btn btn-gl" id="qagain">Enviar otra</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap ft-wrap">
+    <div class="ft2">
+      <div class="ft2-l">
+        <div class="ft2-id rv"><span class="ft2-mark" aria-label="Zero Media"><i></i></span>
+          <div class="ft2-soc"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 00-2.4-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.6v3h2.6V21z"/></svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 9H4.3v10.3h2.9zM5.7 4.6a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM19.7 13.3c0-2.8-1.5-4.1-3.5-4.1a3.1 3.1 0 00-2.8 1.5V9h-2.8v10.3h2.9v-5.1c0-1.4.3-2.6 1.9-2.6s1.6 1.5 1.6 2.7v5h2.9z"/></svg></a></div></div>
+        <h3 class="ft2-h rv d1">Conversemos</h3>
+        <div class="ft2-g rv d2"><b>Oficina</b><span>Lunes a viernes<br>08h30 – 17h30*</span></div>
+        <div class="ft2-g rv d2"><b>Soporte y ventas</b><a href="#" class="ft-wa">+593 99 000 0000*</a></div>
+      </div>
+      <div class="ft2-r">
+        <div class="ft2-g rv d1"><b>Matriz</b><a href="https://www.google.com/maps/search/?api=1&query=Loja%2C%20Ecuador" target="_blank" rel="noopener" class="ft2-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0114 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Loja, Ecuador</span></a></div>
+        <div class="ft2-g rv d2"><b>Nuestras pantallas</b><span class="ft2-locs"><a href="#pantallas" data-k="0">Av. Universitaria</a> · <a href="#pantallas" data-k="1">Parque Central</a> · <a href="#pantallas" data-k="2">Calle Lourdes</a> · <a href="#pantallas" data-k="3">Puerta de la Ciudad</a> · <a href="#pantallas" data-k="4">Mall del Valle</a> · <a href="#pantallas" data-k="5">Terminal Terrestre</a></span></div>
+        <div class="ft2-g rv d3"><b>E-mail</b><a href="mailto:ventas@zeromedia.ec">ventas@zeromedia.ec*</a></div>
+      </div>
+    </div>
+    <div class="ft-word" id="ftWord" aria-hidden="true"><span data-c="Z" style="--i:0">Z</span><span data-c="E" style="--i:1">E</span><span data-c="R" style="--i:2">R</span><span data-c="O" style="--i:3">O</span><span class="sp"></span><span data-c="M" style="--i:5">M</span><span data-c="E" style="--i:6">E</span><span data-c="D" style="--i:7">D</span><span data-c="I" style="--i:8">I</span><span data-c="A" style="--i:9">A</span></div>
+    <div class="ft-bot"><span>© 2026 Zero Media · Con la trayectoria de Agencia 1998</span></div>
+  </div>
+</footer>
+</div>
+
+<div class="cfab" id="cfab"><button type="button" id="cfabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span><b id="cfabN">0</b> en tu carrito</span><em id="cfabT">$0</em><i>Ver carrito →</i></button></div>
+<div class="pg" id="cartPg" aria-hidden="true">
+  <header class="pgbar"><a href="#" class="logo pgback" data-back><i></i>Zero Media</a><button type="button" class="pgcart" aria-label="Mi carrito"><span class="pc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><i id="pgN">0</i></span><span class="pc-t">Mi carrito<small id="pgT">US$0.00</small></span></button></header>
+  <div class="pgwrap">
+    <button type="button" class="pgvolver" data-back data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
+    <main class="pgmain">
+      <section class="box" id="cEmpty">
+        <div class="emp">
+          <div class="empart" aria-hidden="true"><svg viewBox="0 0 400 300" class="ecart">
+  <defs>
+    <linearGradient id="gBas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d45"/><stop offset="1" stop-color="#1c1e23"/></linearGradient>
+    <linearGradient id="gHan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFA54A"/><stop offset="1" stop-color="#F07F12"/></linearGradient>
+    <radialGradient id="gSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gWh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d55"/><stop offset="1" stop-color="#15161a"/></linearGradient>
+  </defs>
+  <ellipse cx="205" cy="262" rx="150" ry="16" fill="url(#gSh)"/>
+  <g class="cartg">
+    <!-- asa -->
+    <path d="M52 62 L92 62 Q100 62 102 70 L108 92" fill="none" stroke="url(#gHan)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- cesta: fondo -->
+    <path d="M104 92 L338 92 Q348 92 346 102 L326 186 Q323 198 311 198 L138 198 Q126 198 124 186 Z" fill="#ECEAE4"/>
+    <!-- rejilla -->
+    <g stroke="#2a2c32" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M150 96 L158 194"/><path d="M196 96 L200 194"/><path d="M242 96 L242 194"/><path d="M288 96 L284 194"/>
+      <path d="M112 124 L338 124"/><path d="M119 158 L330 158"/>
+    </g>
+    <!-- marco de la cesta -->
+    <path d="M104 92 L338 92 Q348 92 346 102 L326 186 Q323 198 311 198 L138 198 Q126 198 124 186 Z" fill="none" stroke="url(#gBas)" stroke-width="9" stroke-linejoin="round"/>
+    <!-- borde superior brillante -->
+    <path d="M110 90 L336 90" stroke="#5b5f69" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <!-- chasis -->
+    <path d="M136 198 L128 226 L320 226" fill="none" stroke="url(#gBas)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- ruedas -->
+    <g><circle cx="150" cy="244" r="15" fill="url(#gWh)"/><circle cx="150" cy="244" r="5" fill="#cfcbc2"/></g>
+    <g><circle cx="298" cy="244" r="15" fill="url(#gWh)"/><circle cx="298" cy="244" r="5" fill="#cfcbc2"/></g>
+    <!-- etiqueta -->
+    <g class="etag"><path d="M262 40 h58 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-58 l-14 -19 z" fill="#fff" stroke="#e2dfd7"/><circle cx="262" cy="59" r="3.5" fill="#ECEAE4"/><text x="294" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#0A0B0E" font-family="inherit">0</text><path d="M262 59 C248 62 240 74 236 92" fill="none" stroke="#bdb9b0" stroke-width="1.5" stroke-dasharray="3 3"/></g>
+  </g>
+  <!-- destellos -->
+  <g fill="var(--acc)" class="spk"><circle cx="70" cy="120" r="4"/><circle cx="370" cy="150" r="3"/><circle cx="355" cy="58" r="2.5"/></g>
+</svg></div>
+          <div><h2>Tu carrito de Zero Media está vacío</h2><a href="#" class="tlink" data-back data-to="pantallas">Ver las pantallas disponibles</a>
+            <div class="emp-b"><button type="button" class="by" data-login>Inicia sesión en tu cuenta</button><button type="button" class="bo" data-login>Regístrate ahora</button></div></div>
+        </div>
+      </section>
+      <section class="box" id="cFull">
+        <div class="ch"><h2>Carrito</h2><span>Precio</span></div>
+        <div id="cRows"></div>
+        <div class="csub" id="cSub2"></div>
+      </section>
+      <section class="box hsteps"><h3>Tu publicidad, rápido con nosotros</h3><ol><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><div><b>Elige tus pantallas</b><small>Por zona y audiencia</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span><div><b>Sube tu publicidad</b><small>O deja que la diseñemos</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><b>Paga en línea</b><small>Tarjeta o transferencia*</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0114 0M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v7"/></svg></span><div><b>Sale al aire</b><small>Revisamos y publicamos</small></div></li></ol></section>
+      <p class="pgnote">Los precios son referenciales y de ejemplo*. La disponibilidad de cada pantalla se confirma al revisar tu publicidad. ¿Tienes un código promocional? Te lo pediremos al momento de pagar.</p>
+    </main>
+    <aside class="pgside">
+      <section class="box sumbox" id="sumBox">
+        <div class="prog"><div class="bar"><i id="pBar"></i></div><span>3 pantallas</span></div>
+        <p class="pinfo" id="pInfo"></p>
+        <div class="stot" id="sTot"></div>
+        <button type="button" class="by wide" id="toPay">Proceder al pago</button>
+      </section>
+      <section class="box sumempty" id="sumEmpty">
+        <h3>Resumen de tu pedido</h3>
+        <div class="se-row"><span>Pantallas</span><span>0</span></div>
+        <div class="se-row"><span>Formatos y contenido</span><span>0</span></div>
+        <div class="se-row tot"><span>Subtotal</span><b>US$0.00</b></div>
+        <button type="button" class="by wide" disabled>Proceder al pago</button>
+        <p class="se-n">Agrega una pantalla para empezar tu campaña.</p>
+      </section>
+      <section class="box trustbox">
+        <h3>Contrata con confianza</h3>
+        <ul class="trust"><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><div><b>Pago protegido</b><small>Tarjeta o transferencia con pasarela certificada*</small></div></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>Revisión en 24 horas</b><small>Aprobamos tu anuncio antes de salir al aire</small></div></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><div><b>Factura electrónica</b><small>Emitida a nombre de tu empresa o persona*</small></div></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Reporte de tu campaña</b><small>Fotos y horarios en los que salió tu anuncio</small></div></li></ul>
+        <a href="#" class="tlink sm se-help">¿Necesitas ayuda? Habla con un asesor</a>
+      </section>
+    </aside>
+  </div>
+  <section class="reco">
+    <div class="reco-h"><h3 id="recoT">Las pantallas más contratadas</h3><div class="reco-n"><span id="recoP">Página 1 de 2</span></div></div>
+    <div class="reco-w"><button type="button" class="reco-a l" id="recoL" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="reco-t" id="recoList"></div>
+      <button type="button" class="reco-a r" id="recoR" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </section>
+  <footer class="pgft"><a href="#">Ayuda</a><a href="#">Acerca de Zero Media</a><a href="#">Condiciones de uso</a><a href="#">Aviso de privacidad</a><span>© 2026 Zero Media · Loja, Ecuador</span></footer>
+</div>
+<div class="pg lg" id="loginPg" aria-hidden="true">
+  <div class="lgin">
+    <a href="#" class="logo lglogo" data-back><i></i>Zero Media</a>
+    <div class="box lgbox" data-step="id">
+      <div class="lgs lgs-id">
+        <h2>Iniciar sesión o crear una cuenta</h2>
+        <label for="lgId">Correo electrónico o usuario</label>
+        <input id="lgId" autocomplete="username" autocapitalize="off" spellcheck="false">
+        <span class="lgerr" id="lgErr">Escribe tu correo o usuario.</span>
+        <button type="button" class="by wide" id="lgGo">Continuar</button>
+        <p class="lgsm">Al continuar, aceptas las <a href="#">Condiciones de uso</a> y el <a href="#">Aviso de privacidad</a> de 0Media.</p>
+        <a href="#" class="tlink sm">¿Necesitas ayuda?</a>
+        <hr>
+        <b class="lgq">¿Eres nuevo en 0Media?</b>
+        <button type="button" class="bo wide lgnewb" data-reg>Crear tu cuenta</button>
+      </div>
+      <div class="lgs lgs-pw">
+        <h2>Iniciar sesión</h2>
+        <p class="lgwho"><span id="lgWho"></span> <a href="#" class="tlink sm" data-step-to="id">Cambiar</a></p>
+        <label for="lgPw">Contraseña</label>
+        <input id="lgPw" type="password" autocomplete="current-password">
+        <span class="lgerr" id="lgPwErr"></span>
+        <button type="button" class="by wide" id="lgSignIn">Iniciar sesión</button>
+        <p class="lgsm">¿Olvidaste tu contraseña? Pídele al administrador de 0Media que la restablezca.</p>
+      </div>
+      <div class="lgs lgs-reg">
+        <h2>Crear cuenta</h2>
+        <div class="rg2"><div><label for="rgName">Tu nombre</label><input id="rgName" autocomplete="name"></div><div><label for="rgCompany">Empresa <small>(opcional)</small></label><input id="rgCompany" autocomplete="organization"></div></div>
+        <div class="rg2"><div><label for="rgEmail">Correo electrónico</label><input id="rgEmail" type="email" autocomplete="email"></div><div><label for="rgPhone">Celular</label><input id="rgPhone" type="tel" autocomplete="tel"></div></div>
+        <label for="rgUser">Usuario</label><input id="rgUser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ej. mimarca">
+        <label for="rgPw">Contraseña <small>(mínimo 4 caracteres)</small></label><input id="rgPw" type="password" autocomplete="new-password">
+        <span class="lgerr" id="rgErr"></span>
+        <button type="button" class="by wide" id="rgGo">Crear mi cuenta</button>
+        <p class="lgsm">¿Ya tienes cuenta? <a href="#" data-step-to="id">Inicia sesión</a></p>
+      </div>
+    </div>
+    <button type="button" class="pglink" id="lgBack">← Volver al carrito</button>
+    <footer class="lgft"><a href="/app">Acceso administrador</a><a href="#">Condiciones de uso</a><a href="#">Aviso de privacidad</a><a href="#">Ayuda</a><span>© 2026 0Media</span></footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="toastGo">Ver carrito</button></div>
+
+<script src="/landing/app.js"></script>
 </body>
-
 </html>
