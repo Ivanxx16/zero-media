@@ -87,6 +87,22 @@ function heroFrame(){
  $('#nav').classList.toggle('ink',p<.3);
 }
 
+if(heroMascota){
+ let mHover=false,mRaf=0,mTargetX=0,mCurX=0;
+ function mStep(t){
+  const sway=mHover?Math.sin(t*.007)*14:0;
+  const rot=mHover?Math.sin(t*.007)*5.5+mCurX*4:0;
+  const bob=mHover?-Math.abs(Math.sin(t*.014))*7:0;
+  mCurX+=(mTargetX-mCurX)*.18;
+  const tx=(sway+mCurX*10).toFixed(2);
+  heroMascota.style.transform=`translate(${tx}px,${bob.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${mHover?1.04:1})`;
+  if(mHover||Math.abs(mCurX)>.01){mRaf=requestAnimationFrame(mStep)}else{heroMascota.style.transform='';mRaf=0}
+ }
+ heroMascota.addEventListener('mouseenter',()=>{mHover=true;if(!mRaf)mRaf=requestAnimationFrame(mStep)});
+ heroMascota.addEventListener('mousemove',e=>{const r=heroMascota.getBoundingClientRect();mTargetX=((e.clientX-r.left)/Math.max(1,r.width)-.5)*2});
+ heroMascota.addEventListener('mouseleave',()=>{mHover=false;mTargetX=0});
+}
+
 /* ---------- nosotros: la red en vivo ---------- */
 const NET=[
  {n:'Av. Universitaria',f:'Eje comercial · 24/7',r:1376/768},
