@@ -749,10 +749,10 @@ button{background:none;border:none;cursor:pointer}
 .qok{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#0A0B0E;display:grid;place-items:center;transform:scale(.6);transition:transform .6s var(--e)}
 .qok svg{width:34px;height:34px}.qdone.on .qok{transform:none}
 /* carrito */
-.cartbtn{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;margin-right:8px;color:inherit;border:1.5px solid currentColor;border-color:rgba(127,127,127,.45);transition:border-color .3s,transform .3s var(--e)}
-.cartbtn:hover{border-color:currentColor;transform:translateY(-1px)}
-.cartbtn svg{width:24px;height:24px}
-.cartbtn .n-badge{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;font-size:11px;font-weight:800;background:var(--acc);color:#0A0B0E}
+.cartbtn{position:relative;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;margin-right:8px;color:inherit;border:none;background:none;transition:transform .3s var(--e)}
+.cartbtn:hover{transform:translateY(-1px) scale(1.06)}
+.cartbtn svg{width:32px;height:32px}
+.cartbtn .n-badge{position:absolute;top:0;right:-4px;min-width:20px;height:20px;font-size:11px;font-weight:800;background:var(--acc);color:#0A0B0E}
 .nav .cartbtn{display:inline-grid}
 .cfab{position:fixed;right:20px;bottom:20px;z-index:60;transform:translateY(140%);transition:transform .6s var(--e)}
 .cfab.on{transform:none}
