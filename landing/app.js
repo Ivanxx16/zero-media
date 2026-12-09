@@ -58,13 +58,13 @@ $$('[data-img]').forEach(im=>im.src=I[im.dataset.img]);
 $$('.led').forEach(led=>{const L=[...led.children];let k=0;setInterval(()=>{L[k].classList.remove('on');k=(k+1)%L.length;L[k].classList.add('on')},4000)});
 
 /* ---------- hero: apertura del recuadro ---------- */
-const hero=$('#inicio'),frame=$('#frame'),tvBezel=$('#tvBezel'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
+const hero=$('#inicio'),frame=$('#frame'),tvBezel=$('#tvBezel'),heroMascota=$('#heroMascota'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
 const zs=$$('.bgi .z');
 let P=0;
 function heroFrame(){
  const r=hero.getBoundingClientRect(),dist=hero.offsetHeight-innerHeight;
  const p=cl(-r.top/dist);P=p;
- const vw=innerWidth,vh=innerHeight;
+ const vw=document.documentElement.clientWidth,vh=innerHeight;
  const b1=w1.offsetTop+w1.offsetHeight,t2=w2.offsetTop,gap=Math.max(8,vh*.01);
  const top0=b1+gap,bot0=vh-t2+gap,h0=Math.max(180,vh-top0-bot0);
  const AR=1376/768;
@@ -75,6 +75,7 @@ function heroFrame(){
  frame.style.left=L+'px';frame.style.top=T+'px';frame.style.width=Wd+'px';frame.style.height=Hd+'px';frame.style.borderRadius=rad+'px';
  frame.style.boxShadow=e<.99?`0 24px 54px -18px rgba(10,11,14,${(.45*(1-e)).toFixed(3)})`:'none';
  if(tvBezel){const bOp=cl(1-e*1.6);tvBezel.style.opacity=bOp;tvBezel.style.borderWidth=(11*bOp).toFixed(2)+'px';}
+ if(heroMascota&&vw>960){const mw=heroMascota.offsetWidth||210,mh=heroMascota.offsetHeight||190;const mLeft=Math.min(vw-mw-10,L+Wd-16),mTop=Math.max(T+10,T+Hd-mh+6);heroMascota.style.left=mLeft+'px';heroMascota.style.top=mTop+'px';heroMascota.style.opacity=cl(1-e*1.8);heroMascota.style.transform=`translateX(${(e*48).toFixed(1)}px)`;}
  const b=vh-T-Hd;
  wl.style.clipPath=`inset(${T}px ${vw-L-Wd}px ${b}px ${L}px round ${rad}px)`;
  zs.forEach(z=>z.style.setProperty('--zs',lerp(1.04,1,e)));

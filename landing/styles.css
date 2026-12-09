@@ -65,6 +65,8 @@ button{background:none;border:none;cursor:pointer}
 .tv-bezel{position:absolute;inset:0;z-index:9;pointer-events:none;border-radius:inherit;border:11px solid #111318;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1.5px rgba(130,136,148,.65)}
 .tv-bezel::before{content:"";position:absolute;inset:-11px;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 22%,transparent 22.5%);pointer-events:none}
 .tv-bezel span{position:absolute;left:50%;bottom:-7.5px;transform:translateX(-50%);width:22px;height:4px;border-radius:99px;background:#3DDC84;box-shadow:0 0 8px rgba(61,220,132,.85)}
+.hero-mascota{position:absolute;z-index:7;pointer-events:none;width:clamp(150px,16vw,235px);height:auto;filter:drop-shadow(0 12px 24px rgba(10,11,14,.16));will-change:transform,opacity}
+@media(max-width:960px){.hero-mascota{display:none}}
 /* foto que cubre el recuadro manteniendo su proporción, para ubicar la pantalla con exactitud */
 .cover{position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * 1.7917));aspect-ratio:1376/768;transform:translate(-50%,-50%)}
 .cover>img{width:100%;height:100%;object-fit:cover}
