@@ -12,10 +12,10 @@
   --bg-input: #FFFFFF;         /* Fondo de inputs */
 
   /* Bordes notables de marca */
-  --border-subtle: #E1E0DA;    /* Borde normal */
-  --border-strong: #B8B5AD;    /* Borde destacado */
+  --border-subtle: #B8B5AD;    /* Borde notorio */
+  --border-strong: #8F8C84;    /* Borde destacado */
   --border-focus: #FF8A1F;     /* Borde activo naranja felix */
-  --border-specular: #E1E0DA;
+  --border-specular: #B8B5AD;
 
   /* Acentos de marca felix */
   --primary: #FF8A1F;          /* Naranja principal de marca Zero Media */
@@ -42,9 +42,9 @@
   /* Tipografías oscuras de alto contraste sobre blanco */
   --text-main: #0A0B0E;
   --text-primary: #0A0B0E;
-  --text-secondary: #1F2127;
-  --text-muted: #4A4843;
-  --text-dim: #73736D;
+  --text-secondary: #0A0B0E;
+  --text-muted: #1F2127;
+  --text-dim: #2E3038;
 
   --font-heading: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -99,8 +99,8 @@ body {
 .sidebar {
   width: var(--sidebar-width);
   background: #FFFFFF;
-  border-right: 1px solid #E1E0DA;
-  box-shadow: 4px 0 20px rgba(10, 11, 14, 0.04);
+  border-right: 1.5px solid #B8B5AD;
+  box-shadow: 4px 0 20px rgba(10, 11, 14, 0.05);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -115,7 +115,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 1px solid #E1E0DA;
+  border-bottom: 1.5px solid #B8B5AD;
   background: #FFFFFF;
 }
 
@@ -276,13 +276,16 @@ body {
 .topbar {
   height: 60px;
   padding: 0 24px;
-  border-bottom: 1px solid #E1E0DA;
+  border-bottom: 1.5px solid #B8B5AD;
   background: #FFFFFF;
-  box-shadow: 0 2px 10px rgba(10, 11, 14, 0.04);
+  box-shadow: 0 2px 10px rgba(10, 11, 14, 0.05);
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: #0A0B0E;
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 
 .topbar .topbar-title {
@@ -300,10 +303,6 @@ body {
 
 .topbar .user-profile-badge strong {
   color: #0A0B0E !important;
-}
-  position: sticky;
-  top: 0;
-  z-index: 40;
 }
 
 .topbar-left {
@@ -384,25 +383,29 @@ body {
 }
 
 .btn-secondary {
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-  border-color: var(--border-subtle);
+  background: #FFFFFF;
+  color: #0A0B0E;
+  font-weight: 600;
+  border: 1.5px solid #8F8C84;
+  border-radius: 999px;
 }
 
 .btn-secondary:hover {
-  background: var(--bg-card-hover);
-  color: #FFF;
-  border-color: var(--border-strong);
+  background: #F4F3EF;
+  color: #0A0B0E;
+  border-color: #0A0B0E;
 }
 
 .btn-danger {
   background: var(--status-danger-bg);
-  color: #F87171;
-  border-color: rgba(239, 68, 68, 0.25);
+  color: #B91C1C;
+  font-weight: 700;
+  border: 1.5px solid rgba(220, 38, 38, 0.45);
+  border-radius: 999px;
 }
 
 .btn-danger:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: #DC2626;
   color: #FFF;
 }
 
@@ -468,22 +471,23 @@ body {
 .stat-value {
   font-family: var(--font-mono);
   font-size: 1.85rem;
-  font-weight: 700;
-  color: #FFF;
+  font-weight: 800;
+  color: #0A0B0E;
   letter-spacing: -0.02em;
 }
 
 .stat-subtext {
-  font-size: 0.76rem;
-  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2E3038;
   margin-top: 4px;
 }
 
 /* ================= ENCABEZADOS DE SECCIÓN CENTRADOS Y SECCIONADOS ================= */
 .section-header {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--primary);
+  background: #FFFFFF;
+  border: 1.5px solid #B8B5AD;
+  border-top: 4px solid #FF8A1F;
   border-radius: var(--radius-lg);
   padding: 24px 28px;
   margin-bottom: 24px;
@@ -3543,6 +3547,214 @@ body.welcome-mode .welcome-metric-item .metric-lbl {
 .felix-auth-box .felix-back-home:hover {
   text-decoration: underline;
 }
+
+/* ================= REFUERZO GLOBAL DE BORDES, CONTRASTE Y SECCIONADO (TEMA CLARO FELIX) ================= */
+.nav-section-label {
+  color: #2E3038 !important;
+  font-weight: 800 !important;
+  border-top: 1.5px solid #E1E0DA;
+  margin-top: 10px;
+  padding-top: 12px !important;
+}
+
+.nav-item {
+  color: #1F2127;
+  font-weight: 600;
+}
+
+.stat-card,
+.device-card,
+.tv-selector-panel,
+.approval-card,
+.user-ad-card,
+.available-device-card,
+.global-ads-stats-banner,
+.duration-control-panel,
+.playlist-item-card,
+.user-portal-banner,
+.modal-window {
+  background: #FFFFFF !important;
+  border: 1.5px solid #B8B5AD !important;
+  box-shadow: 0 6px 18px rgba(10, 11, 14, 0.06) !important;
+  color: #0A0B0E;
+}
+
+.device-card:hover,
+.approval-card:hover,
+.user-ad-card:hover,
+.available-device-card:hover {
+  border-color: #0A0B0E !important;
+  box-shadow: 0 10px 26px rgba(10, 11, 14, 0.1) !important;
+}
+
+.section-title,
+.device-name,
+.modal-title,
+.tv-selector-title h3,
+.user-portal-banner h2,
+.global-ads-stats-banner h4,
+.available-device-title,
+.stat-label {
+  color: #0A0B0E !important;
+  font-weight: 800;
+}
+
+.section-subtitle,
+.device-location,
+.stat-subtext,
+.tv-selector-title p,
+.user-portal-banner p,
+.global-ads-stats-banner p,
+.spec-label,
+.available-device-spec-label {
+  color: #1F2127 !important;
+  font-weight: 500;
+}
+
+.spec-value,
+.available-device-spec-val {
+  color: #0A0B0E !important;
+  font-weight: 700;
+}
+
+.modal-header,
+.device-header {
+  border-bottom: 1.5px solid #D5D2CA !important;
+}
+
+.modal-footer,
+.device-actions,
+.available-device-footer {
+  border-top: 1.5px solid #D5D2CA !important;
+  background: #F9F8F5;
+}
+
+.form-input,
+.form-select,
+.content-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.content-area select,
+.content-area textarea {
+  background: #FFFFFF !important;
+  border: 1.5px solid #8F8C84 !important;
+  color: #0A0B0E !important;
+  font-weight: 600;
+}
+
+.form-input:focus,
+.form-select:focus,
+.content-area input:focus,
+.content-area select:focus,
+.content-area textarea:focus {
+  border-color: #FF8A1F !important;
+  box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.22) !important;
+}
+
+/* ================= MEJORAS DE SECCIONADO Y JERARQUÍA (ADMIN Y USUARIO) ================= */
+.stats-row {
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.stat-card {
+  border-top: 4px solid #0A0B0E !important;
+  padding: 20px 22px;
+}
+
+.stat-card:first-child {
+  border-top-color: #FF8A1F !important;
+}
+
+.stat-card:nth-child(2) {
+  border-top-color: #10B981 !important;
+}
+
+.devices-grid,
+.approvals-grid,
+.user-ads-grid,
+.global-ads-grid {
+  gap: 20px;
+}
+
+.playlist-workspace-grid,
+.playlists-layout {
+  gap: 22px;
+}
+
+.playlist-panel,
+.simulator-panel,
+.global-upload-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #B8B5AD !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(10, 11, 14, 0.06) !important;
+}
+
+.upload-dropzone,
+.drop-zone {
+  background: #F9F8F5 !important;
+  border: 2px dashed #8F8C84 !important;
+  color: #0A0B0E !important;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover,
+.drop-zone:hover,
+.drop-zone.dragover {
+  background: #FFF4ED !important;
+  border-color: #FF8A1F !important;
+}
+
+.tv-switcher-chip,
+.tv-selector-chip,
+.global-device-chip {
+  background: #FFFFFF !important;
+  border: 1.5px solid #B8B5AD !important;
+  color: #0A0B0E !important;
+  font-weight: 600;
+}
+
+.tv-switcher-chip.active,
+.tv-selector-chip.active,
+.global-device-chip.selected {
+  background: #FFF4ED !important;
+  border: 2px solid #FF8A1F !important;
+  color: #0A0B0E !important;
+  font-weight: 800;
+}
+
+.global-device-chip .chip-name,
+.global-device-chip .chip-loc {
+  color: #0A0B0E !important;
+}
+
+.device-tariff-badge {
+  background: #ECFDF5 !important;
+  color: #047857 !important;
+  border: 1.5px solid #6EE7B7 !important;
+  font-weight: 700 !important;
+}
+
+.device-slots-badge {
+  background: #FFF4ED !important;
+  color: #C2410C !important;
+  border: 1.5px solid #FDBA74 !important;
+  font-weight: 700 !important;
+}
+
+.user-portal-banner {
+  border-left: 5px solid #FF8A1F !important;
+  padding: 22px 26px !important;
+  margin-bottom: 24px !important;
+}
+
+.btn-time-pill {
+  background: #F4F3EF !important;
+  border: 1.5px solid #B8B5AD !important;
+  color: #0A0B0E !important;
+  font-weight: 600;
+}
+
+
 
 
 

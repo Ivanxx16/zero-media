@@ -581,9 +581,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (pairedDevices.length === 0) {
       devicesContainer.innerHTML = `
-        <div class="empty-devices-state" style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 620px; margin: 30px auto;">
+        <div class="empty-devices-state" style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: #F4F3EF; border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 620px; margin: 30px auto;">
           <div style="font-size: 3rem; margin-bottom: 12px;">📺 ✨</div>
-          <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h4>
+          <h4 style="color: #0A0B0E; font-size: 1.25rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0 auto 20px;">
             Abre la app <strong>0Media Signage</strong> en tu televisor o celular. Verás un <strong>código único de 6 caracteres</strong> en pantalla. Haz clic en el botón de abajo para autorizarla e iniciar el control independiente.
           </p>
@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;text-align:center;padding:14px;background:#0f172a;">
             <div>
               <div style="font-size:2rem;margin-bottom:6px;">📺</div>
-              <strong style="color:#FFF;">Sin Anuncios</strong>
+              <strong style="color: #0A0B0E;">Sin Anuncios</strong>
               <div style="font-size:0.75rem;margin-top:4px;">Haz clic en 'Editar Publicidad' para subir una foto</div>
             </div>
           </div>
@@ -825,7 +825,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tvPlaylistItemsContainer.innerHTML = `
           <div style="text-align: center; padding: 50px 20px; background: var(--bg-card); border-radius: 16px; border: 1px dashed var(--border-subtle);">
             <div style="font-size: 2.8rem; margin-bottom: 12px;">📺 🔒</div>
-            <h5 style="color: #FFF; font-size: 1.15rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h5>
+            <h5 style="color: #0A0B0E; font-size: 1.15rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h5>
             <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 480px; margin: 0 auto 18px;">
               Primero vincula tu televisor o celular con su código de 6 caracteres para poder subir fotos y videos a su programación exclusiva.
             </p>
@@ -842,8 +842,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;text-align:center;padding:20px;">
             <div>
               <div style="font-size:2.5rem;margin-bottom:8px;">📱 📺</div>
-              <strong style="color:#FFF;">Esperando Pantalla</strong>
-              <div style="font-size:0.75rem;margin-top:4px;color:#94a3b8;">Vincula un dispositivo para ver su emisión aquí</div>
+              <strong style="color: #0A0B0E;">Esperando Pantalla</strong>
+              <div style="font-size:0.75rem;margin-top:4px;color: #2E3038;">Vincula un dispositivo para ver su emisión aquí</div>
             </div>
           </div>
         `;
@@ -942,7 +942,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tvPlaylistItemsContainer.innerHTML = `
         <div style="text-align: center; padding: 40px; background: var(--bg-card); border-radius: 16px; border: 1px dashed var(--border-subtle);">
           <div style="font-size: 2.2rem; margin-bottom: 10px;">📭</div>
-          <h5 style="color: #FFF; font-size: 1.1rem; margin-bottom: 6px;">Este televisor no tiene anuncios programados</h5>
+          <h5 style="color: #0A0B0E; font-size: 1.1rem; margin-bottom: 6px;">Este televisor no tiene anuncios programados</h5>
           <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 440px; margin: 0 auto 16px;">
             Haz clic en <strong>"📂 Seleccionar Videos o Fotos"</strong> a la izquierda o arrastra tus imágenes para comenzar la transmisión en carrusel en esta pantalla.
           </p>
@@ -1377,7 +1377,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:1.1rem;text-align:center;padding:20px;">
           <div>
             <div style="font-size:3rem;margin-bottom:10px;">${hasBlocked ? '🔒' : '📺'}</div>
-            <strong style="color:#FFF;">${hasBlocked ? 'Todos los anuncios están bloqueados' : 'Carrusel Vacío'}</strong>
+            <strong style="color: #0A0B0E;">${hasBlocked ? 'Todos los anuncios están bloqueados' : 'Carrusel Vacío'}</strong>
             <div style="font-size:0.85rem;margin-top:6px;">${hasBlocked ? 'Desbloquea algún anuncio con el botón 👁️ para proyectarlo' : 'Sube fotos o videos para proyectar en esta pantalla'}</div>
           </div>
         </div>
@@ -2597,9 +2597,9 @@ document.addEventListener('DOMContentLoaded', () => {
       pendingApprovalsContainer.innerHTML = '';
       if (pendingAds.length === 0) {
         pendingApprovalsContainer.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 600px; margin: 30px auto;">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: #F4F3EF; border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 600px; margin: 30px auto;">
             <div style="font-size: 3rem; margin-bottom: 12px;">🎉 ✅</div>
-            <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">¡Bandeja de Aprobaciones al Día!</h4>
+            <h4 style="color: #0A0B0E; font-size: 1.25rem; margin-bottom: 8px;">¡Bandeja de Aprobaciones al Día!</h4>
             <p style="color: var(--text-muted); font-size: 0.88rem;">
               No hay publicidades pendientes de aprobación en este momento. Cuando un usuario suba un anuncio a cualquiera de tus televisores, llegará aquí de inmediato para que lo revises.
             </p>
@@ -2619,7 +2619,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.innerHTML = `
           <div class="approval-card-preview">
             ${mediaHtml}
-            <span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.8);color:#FCD34D;padding:3px 8px;border-radius:6px;font-size:0.75rem;font-weight:700;">
+            <span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.8);color: #B45309;padding:3px 8px;border-radius:6px;font-size:0.75rem;font-weight:700;">
               ⏳ Pendiente de Aprobación
             </span>
             <span style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.8);color:#FFF;padding:3px 8px;border-radius:6px;font-size:0.75rem;font-family:var(--font-mono);">
@@ -2627,7 +2627,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </span>
           </div>
           <div class="approval-card-body">
-            <h4 style="color:#FFF;font-size:1.05rem;margin:0;">${ad.title}</h4>
+            <h4 style="color: #0A0B0E;font-size:1.05rem;margin:0;">${ad.title}</h4>
             <div style="font-size:0.83rem;color:var(--text-muted);display:flex;flex-direction:column;gap:5px;">
               <div>👤 <strong>Anunciante:</strong> ${ad.clientName || 'Cliente'}</div>
               ${ad.clientPhone ? `<div>📱 <strong>Teléfono:</strong> ${ad.clientPhone}</div>` : ''}
@@ -2747,7 +2747,7 @@ document.addEventListener('DOMContentLoaded', () => {
           availableDevicesList.innerHTML = `
             <div style="text-align:center;padding:36px 16px;color:var(--text-muted);">
               <div style="font-size:2.5rem;margin-bottom:8px;">📺</div>
-              <h4 style="color:#FFF;margin-bottom:6px;">No hay pantallas activas en este momento</h4>
+              <h4 style="color: #0A0B0E;margin-bottom:6px;">No hay pantallas activas en este momento</h4>
               <p style="font-size:0.85rem;">El Administrador aún no ha vinculado dispositivos físicos Android TV.</p>
             </div>
           `;
@@ -2764,7 +2764,7 @@ document.addEventListener('DOMContentLoaded', () => {
           card.innerHTML = `
             <div class="available-device-header">
               <div>
-                <h4 class="available-device-title"><span>📺</span> ${s.name} ${isInLandingCart ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,0.2);color:#93C5FD;border:1px solid rgba(59,130,246,0.4);margin-left:6px;">🛒 En tu carrito</span>' : ''}</h4>
+                <h4 class="available-device-title"><span>📺</span> ${s.name} ${isInLandingCart ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,0.2);color: #C2410C;border:1px solid rgba(59,130,246,0.4);margin-left:6px;">🛒 En tu carrito</span>' : ''}</h4>
                 <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">📍 ${s.location}</div>
               </div>
               <span class="status-badge status-online">🟢 ${s.status === 'ONLINE' ? 'Transmitiendo en Vivo' : 'Activo'}</span>
@@ -2773,11 +2773,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="available-device-specs-grid">
               <div class="available-device-spec-item">
                 <span class="available-device-spec-label">💵 Tarifa Comercial</span>
-                <span class="available-device-spec-val" style="color:#6EE7B7;">${s.tariff || '$50.00 / mes'}</span>
+                <span class="available-device-spec-val" style="color: #047857;">${s.tariff || '$50.00 / mes'}</span>
               </div>
               <div class="available-device-spec-item">
                 <span class="available-device-spec-label">📊 Cupos Comerciales</span>
-                <span class="available-device-spec-val" style="color:#93C5FD;">${s.availableSlots} de ${s.maxSlots} disponibles</span>
+                <span class="available-device-spec-val" style="color: #C2410C;">${s.availableSlots} de ${s.maxSlots} disponibles</span>
               </div>
               <div class="available-device-spec-item">
                 <span class="available-device-spec-label">🖥️ Resolución</span>
@@ -2792,7 +2792,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="available-device-footer">
               <span style="font-size:0.75rem;color:var(--text-muted);">Soporta: Fotos JPG/PNG, Videos MP4 y GIFs</span>
               ${isLinked
-              ? `<span style="padding:6px 14px;background:rgba(16,185,129,0.15);color:#6EE7B7;border:1px solid rgba(16,185,129,0.3);border-radius:6px;font-size:0.82rem;font-weight:600;">✅ Ya vinculado a esta pantalla</span>`
+              ? `<span style="padding:6px 14px;background:rgba(16,185,129,0.15);color: #047857;border:1px solid rgba(16,185,129,0.3);border-radius:6px;font-size:0.82rem;font-weight:600;">✅ Ya vinculado a esta pantalla</span>`
               : `<button class="btn btn-primary btn-link-device-action" data-id="${s.id}" data-name="${s.name}" style="padding:7px 16px;font-size:0.85rem;background:linear-gradient(135deg,#2563EB,#4F46E5);"><span>🔗</span> Vincularme a esta Pantalla</button>`
             }
             </div>
@@ -2928,17 +2928,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const chipsHtml = cartData.items.map(ci => {
       const linkedTv = devices.find(d => screenMatchesCartId(d, ci.id));
-      const badge = linkedTv ? ` <span style="color:#6EE7B7;font-weight:700;">(✓ ${linkedTv.name})</span>` : '';
-      return `<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:rgba(37,99,235,0.16);border:1px solid rgba(59,130,246,0.35);color:#DBEAFE;font-size:0.82rem;">🛒 <strong>${ci.label}</strong> · ${ci.weeks} sem.${badge}</span>`;
+      const badge = linkedTv ? ` <span style="color: #047857;font-weight:700;">(✓ ${linkedTv.name})</span>` : '';
+      return `<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:#FFFFFF;border:1.5px solid #FF8A1F;color:#0A0B0E;font-size:0.82rem;">🛒 <strong>${ci.label}</strong> · ${ci.weeks} sem.${badge}</span>`;
     }).join('');
 
     banner.style.display = 'block';
     banner.innerHTML = `
-      <div style="background:linear-gradient(135deg, rgba(30,58,138,0.35), rgba(15,23,42,0.75)); border:1px solid rgba(59,130,246,0.4); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+      <div style="background:linear-gradient(135deg, #FFF4ED, #FFFFFF); border:1px solid rgba(59,130,246,0.4); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
           <div>
-            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:#93C5FD; font-weight:700;">🛒 Selección importada desde la web</div>
-            <div style="font-size:0.95rem; color:#FFF; font-weight:600; margin-top:2px;">
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color: #C2410C; font-weight:700;">🛒 Selección importada desde la web</div>
+            <div style="font-size:0.95rem; color: #0A0B0E; font-weight:600; margin-top:2px;">
               ${matchedLinked.length > 0
                 ? `Preseleccionamos "${matchedLinked[0].name}" para tu campaña.`
                 : 'Elige o vincúlate a las pantallas disponibles del catálogo para subir tu anuncio.'}
@@ -3010,9 +3010,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (userPortalTvTariff) userPortalTvTariff.textContent = '💵 Tarifas según pantalla';
       if (userPortalTvSlots) userPortalTvSlots.textContent = '📊 Elige un cupo';
       userPortalAdsContainer.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
+        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: #F4F3EF; border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
           <div style="font-size: 3rem; margin-bottom: 12px;">📺 🔗</div>
-          <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">Aún no te has vinculado a ningún televisor</h4>
+          <h4 style="color: #0A0B0E; font-size: 1.25rem; margin-bottom: 8px;">Aún no te has vinculado a ningún televisor</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
             Elige una pantalla disponible en nuestra red comercial para ver sus especificaciones y empezar a subir tus fotos, videos o GIFs.
           </p>
@@ -3056,9 +3056,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (items.length === 0) {
       userPortalAdsContainer.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
+        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: #F4F3EF; border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
           <div style="font-size: 3rem; margin-bottom: 12px;">📢 🎬</div>
-          <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">Aún no tienes publicidades en esta pantalla</h4>
+          <h4 style="color: #0A0B0E; font-size: 1.25rem; margin-bottom: 8px;">Aún no tienes publicidades en esta pantalla</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
             Sube tu primera foto, video o GIF animado para proyectarlo en "${myDevice.name}" ante tus clientes.
           </p>
@@ -3086,15 +3086,15 @@ document.addEventListener('DOMContentLoaded', () => {
       let statusDesc = '';
       if (item.approvalStatus === 'PENDING') {
         statusBadge = '<span class="user-ad-status-badge badge-status-pending">⏳ En Espera de Aprobación</span>';
-        statusDesc = '<div style="font-size:0.78rem;color:#FCD34D;">ℹ️ El Administrador está revisando tu anuncio antes de ponerlo al aire.</div>';
+        statusDesc = '<div style="font-size:0.78rem;color: #B45309;">ℹ️ El Administrador está revisando tu anuncio antes de ponerlo al aire.</div>';
       } else if (item.approvalStatus === 'REJECTED') {
         statusBadge = '<span class="user-ad-status-badge badge-status-rejected">🔴 Rechazado</span>';
         statusDesc = `<div style="font-size:0.78rem;color:#FCA5A5;">Motivo: ${item.rejectionReason || 'Contenido no aprobado.'}</div>`;
       } else {
         statusBadge = item.isEnabled !== false
           ? '<span class="user-ad-status-badge badge-status-approved">🟢 Transmitiendo al Aire</span>'
-          : '<span class="user-ad-status-badge" style="background:rgba(100,116,139,0.3);color:#94A3B8;">⏸️ En Pausa</span>';
-        statusDesc = `<div style="font-size:0.8rem;color:#94A3B8;">📊 <strong>${item.playCount || 0}</strong> emisiones registradas en este TV</div>`;
+          : '<span class="user-ad-status-badge" style="background:rgba(100,116,139,0.3);color: #2E3038;">⏸️ En Pausa</span>';
+        statusDesc = `<div style="font-size:0.8rem;color: #2E3038;">📊 <strong>${item.playCount || 0}</strong> emisiones registradas en este TV</div>`;
       }
 
       const isVideo = item.mediaType === 'VIDEO' || (item.mimeType && item.mimeType.startsWith('video/'));
@@ -3111,7 +3111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="user-ad-card-body">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <h4 style="color:#FFF;font-size:0.98rem;margin:0;">${item.title}</h4>
+            <h4 style="color: #0A0B0E;font-size:0.98rem;margin:0;">${item.title}</h4>
             ${statusBadge}
           </div>
           ${statusDesc}
@@ -3754,7 +3754,7 @@ document.addEventListener('DOMContentLoaded', () => {
       globalAdsContainer.innerHTML = `
         <div style="grid-column: 1 / -1; background: var(--bg-card); border: 1px dashed rgba(59, 130, 246, 0.3); border-radius: 14px; padding: 48px 20px; text-align: center;">
           <div style="font-size: 2.8rem; margin-bottom: 12px;">🌐</div>
-          <h4 style="color: #FFF; font-size: 1.2rem; margin-bottom: 6px;">No hay Publicidades Generales activas</h4>
+          <h4 style="color: #0A0B0E; font-size: 1.2rem; margin-bottom: 6px;">No hay Publicidades Generales activas</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 520px; margin: 0 auto 16px;">
             Sube un video, foto o GIF en el formulario superior para emitirlo simultáneamente en todos los televisores vinculados con máxima prioridad.
           </p>
@@ -3778,7 +3778,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.innerHTML = `
         <div class="global-ad-card-preview">
           ${mediaHtml}
-          <span style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); color: #93C5FD; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(59,130,246,0.4);">
+          <span style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); color: #C2410C; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(59,130,246,0.4);">
             👑 Admin
           </span>
           <span style="position: absolute; top: 10px; right: 10px; background: rgba(16, 185, 129, 0.85); color: #FFF; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">
@@ -3791,15 +3791,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="global-ad-card-body">
           <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
-            <h4 style="color: #FFF; font-size: 1.05rem; margin: 0; line-height: 1.3;">${ad.title}</h4>
-            <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 12px; font-weight: 700; ${isPaused ? 'background: rgba(100,116,139,0.3); color: #94A3B8;' : 'background: rgba(16,185,129,0.2); color: #34D399;'}">
+            <h4 style="color: #0A0B0E; font-size: 1.05rem; margin: 0; line-height: 1.3;">${ad.title}</h4>
+            <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 12px; font-weight: 700; ${isPaused ? 'background: rgba(100,116,139,0.3); color: #2E3038;' : 'background: rgba(16,185,129,0.2); color: #34D399;'}">
               ${isPaused ? '⏸️ En Pausa' : '🟢 Al Aire'}
             </span>
           </div>
 
           <div style="font-size: 0.82rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px;">
-            <div>📺 Cobertura: <strong style="color: #6EE7B7;">${ad.isAllDevices || ad.activeDevicesCount >= totalPaired ? `Todas las Pantallas (${totalPaired} TVs)` : `${ad.activeDevicesCount} Pantalla(s)${ad.targetDeviceNames && ad.targetDeviceNames.length ? ' (' + ad.targetDeviceNames.join(', ') + ')' : ''}`}</strong></div>
-            <div>⚡ Reproducción: <strong style="color: #FCD34D;">Al inicio del carrusel en cada TV</strong></div>
+            <div>📺 Cobertura: <strong style="color: #047857;">${ad.isAllDevices || ad.activeDevicesCount >= totalPaired ? `Todas las Pantallas (${totalPaired} TVs)` : `${ad.activeDevicesCount} Pantalla(s)${ad.targetDeviceNames && ad.targetDeviceNames.length ? ' (' + ad.targetDeviceNames.join(', ') + ')' : ''}`}</strong></div>
+            <div>⚡ Reproducción: <strong style="color: #B45309;">Al inicio del carrusel en cada TV</strong></div>
           </div>
 
           <!-- Modificar Duración Rápida -->
@@ -3930,9 +3930,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (list.length === 0) {
         quotesContainer.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: #F4F3EF; border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
             <div style="font-size: 2.8rem; margin-bottom: 10px;">📩</div>
-            <h4 style="color: #FFF; font-size: 1.2rem; margin-bottom: 6px;">Aún no hay cotizaciones registradas</h4>
+            <h4 style="color: #0A0B0E; font-size: 1.2rem; margin-bottom: 6px;">Aún no hay cotizaciones registradas</h4>
             <p style="color: var(--text-muted); font-size: 0.88rem;">Las solicitudes enviadas desde el formulario de la landing aparecerán aquí en tiempo real.</p>
           </div>
         `;
@@ -3959,16 +3959,16 @@ document.addEventListener('DOMContentLoaded', () => {
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
             <div>
-              <h4 style="color:#FFF; margin:0; font-size:1.05rem;">${escapeHtml(q.nombre)} ${q.empresa ? `<span style="color:#94A3B8;font-weight:400;font-size:0.85rem;">(${escapeHtml(q.empresa)})</span>` : ''}</h4>
+              <h4 style="color: #0A0B0E; margin:0; font-size:1.05rem;">${escapeHtml(q.nombre)} ${q.empresa ? `<span style="color: #2E3038;font-weight:400;font-size:0.85rem;">(${escapeHtml(q.empresa)})</span>` : ''}</h4>
               <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">🕒 ${escapeHtml(dateStr)} · 📍 ${escapeHtml(q.ciudad || '')}${q.provincia ? ', ' + escapeHtml(q.provincia) : ''}</div>
             </div>
             <span style="padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:700; background:${st.bg}; color:${st.color}; border:1px solid ${st.border};">${st.label}</span>
           </div>
-          <div style="font-size:0.84rem; color:#CBD5E1; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+          <div style="font-size:0.84rem; color: #1F2127; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
             <div>📧 <strong>Email:</strong> ${escapeHtml(q.email)} &nbsp;|&nbsp; 📱 <strong>Tel:</strong> ${escapeHtml(q.telefono)}</div>
             <div>🎯 <strong>Interés:</strong> ${escapeHtml(svcs)}</div>
             ${cartList ? `<div>🛒 <strong>Carrito web:</strong> ${escapeHtml(cartList)}</div>` : ''}
-            <div style="background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px; color:#F8FAFC; white-space:pre-wrap;">${escapeHtml(q.mensaje)}</div>
+            <div style="background:#F4F3EF; border:1.5px solid #C2BFB6; border-radius:8px; padding:10px; color: #0A0B0E; white-space:pre-wrap;">${escapeHtml(q.mensaje)}</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             ${q.status !== 'CONTACTED' ? `<button type="button" class="btn btn-secondary btn-quote-status" data-id="${q.id}" data-status="CONTACTED" style="padding:6px 12px;font-size:0.8rem;">📞 Marcar Contactada</button>` : ''}
