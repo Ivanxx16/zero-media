@@ -335,6 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const logoutButtons = document.querySelectorAll('.btn-logout-action, #btn-sidebar-logout, #btn-admin-logout');
 
     if (currentUser) {
+      document.body.classList.remove('welcome-mode');
       // Una vez logueado, ocultar la página de bienvenida Zero Media del menú lateral
       if (navWelcome) navWelcome.style.display = 'none';
 
@@ -386,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderUserPortal();
       }
     } else {
+      document.body.classList.add('welcome-mode');
       // Modo visitante antes del registro / login: mostrar página de bienvenida Zero Media
       if (navWelcome) navWelcome.style.display = 'flex';
 

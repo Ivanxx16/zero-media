@@ -2619,16 +2619,58 @@ body {
   opacity: 0.40;
 }
 
-/* ================= ADAPTACIÓN DE BIENVENIDA AL ESTILO RAMA FELIX ================= */
+/* ================= ADAPTACIÓN DE BIENVENIDA AL ESTILO BLANCO RAMA FELIX ================= */
+body.welcome-mode {
+  background-color: #FFFFFF;
+  color: #0A0B0E;
+}
+
+body.welcome-mode .signage-backdrop,
+body.welcome-mode .sidebar {
+  display: none !important;
+}
+
+body.welcome-mode .main-wrapper {
+  margin-left: 0 !important;
+  width: 100% !important;
+  background: #FFFFFF;
+}
+
+body.welcome-mode .topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E1E0DA;
+  box-shadow: none;
+  color: #0A0B0E;
+}
+
+body.welcome-mode .topbar-title {
+  color: #0A0B0E;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+body.welcome-mode .master-clock,
+body.welcome-mode .system-status-pill,
+body.welcome-mode .user-profile-badge {
+  background: #F4F3EF !important;
+  border: 1px solid #E1E0DA !important;
+  color: #0A0B0E !important;
+  backdrop-filter: none !important;
+}
+
+body.welcome-mode .user-profile-badge strong {
+  color: #0A0B0E;
+}
+
 #view-welcome {
-  background: #0A0B0E;
+  background: #FFFFFF;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
 .welcome-hero-container {
-  max-width: 1180px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 44px 24px 56px;
+  padding: 48px 24px 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2650,13 +2692,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #15171D;
-  border: 1px solid #24272F;
+  background: #F4F3EF;
+  border: 1px solid #E1E0DA;
   padding: 7px 16px;
   border-radius: 999px;
   font-family: 'Inter Tight', system-ui, sans-serif;
   font-size: 0.72rem;
-  color: #C9CCD3;
+  color: #73736D;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2674,7 +2716,7 @@ body {
   font-family: 'Inter Tight', system-ui, sans-serif;
   font-size: clamp(2.1rem, 4vw, 3.1rem);
   font-weight: 700;
-  color: #FFFFFF;
+  color: #0A0B0E;
   margin: 0;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -2688,20 +2730,20 @@ body {
   font-family: 'Inter Tight', system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #C9CCD3;
+  color: #2a2c33;
   margin: 14px 0 10px;
   letter-spacing: -0.015em;
 }
 
 .welcome-description {
   font-size: 0.96rem;
-  color: #8B8F99;
-  max-width: 620px;
+  color: #73736D;
+  max-width: 600px;
   line-height: 1.6;
   margin: 0 auto;
 }
 
-/* Grilla con los 2 botones de acceso principales */
+/* Grilla centrada con los 2 botones de acceso principales */
 .welcome-cards-grid {
   position: relative;
   z-index: 1;
@@ -2709,8 +2751,8 @@ body {
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   width: 100%;
-  max-width: 1080px;
-  margin-bottom: 32px;
+  max-width: 880px;
+  margin: 0 auto 32px;
 }
 
 @media (max-width: 860px) {
@@ -2720,18 +2762,18 @@ body {
 }
 
 .welcome-access-card {
-  background: #15171D;
-  border: 1px solid #24272F;
+  background: #FFFFFF;
+  border: 1px solid #ddd;
   border-radius: 16px;
-  padding: 34px 32px;
+  padding: 34px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
   text-align: center;
-  transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
-  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.75);
-  min-height: 450px;
+  transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+  box-shadow: 0 16px 40px -28px rgba(10, 11, 14, 0.16);
+  min-height: 430px;
   position: relative;
   z-index: 1;
 }
@@ -2749,25 +2791,23 @@ body {
 }
 
 .welcome-access-card.card-admin:hover {
-  background: #181B22;
-  border-color: rgba(255, 138, 31, 0.45);
-  border-top-color: #FF8A1F;
+  border-color: #FF8A1F;
+  box-shadow: 0 22px 50px -26px rgba(255, 138, 31, 0.28);
   transform: translateY(-3px);
 }
 
 .welcome-access-card.card-user {
-  border-top: 3px solid #3DDC84;
+  border-top: 3px solid #0A0B0E;
 }
 
 .welcome-access-card.card-user:hover {
-  background: #181B22;
-  border-color: rgba(61, 220, 132, 0.45);
-  border-top-color: #3DDC84;
+  border-color: #0A0B0E;
+  box-shadow: 0 22px 50px -26px rgba(10, 11, 14, 0.24);
   transform: translateY(-3px);
 }
 
 .welcome-card-icon {
-  font-size: 2.4rem;
+  font-size: 2.35rem;
   margin-bottom: 12px;
   text-align: center;
 }
@@ -2786,40 +2826,40 @@ body {
 }
 
 .welcome-card-badge.admin-badge {
-  background: rgba(255, 138, 31, 0.14);
-  color: #FF8A1F;
-  border: 1px solid rgba(255, 138, 31, 0.35);
+  background: #FFF4ED;
+  color: #C2410C;
+  border: 1px solid #FDBA74;
 }
 
 .welcome-card-badge.user-badge {
-  background: rgba(61, 220, 132, 0.14);
-  color: #3DDC84;
-  border: 1px solid rgba(61, 220, 132, 0.35);
+  background: #F4F3EF;
+  color: #0A0B0E;
+  border: 1px solid #E1E0DA;
 }
 
 .welcome-card-title {
   font-family: 'Inter Tight', system-ui, sans-serif;
   font-size: 1.55rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #0A0B0E;
   margin: 0 0 10px;
   letter-spacing: -0.025em;
   text-align: center;
 }
 
 .welcome-card-desc {
-  font-size: 0.96rem;
-  color: #8B8F99;
+  font-size: 0.95rem;
+  color: #73736D;
   line-height: 1.6;
   margin: 0 auto 22px;
-  max-width: 440px;
+  max-width: 400px;
   text-align: center;
 }
 
 .welcome-card-features {
   list-style: none;
   padding: 0;
-  margin: 0 auto 28px;
+  margin: 0 auto 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2832,8 +2872,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-size: 0.92rem;
-  color: #C9CCD3;
+  font-size: 0.91rem;
+  color: #2a2c33;
   text-align: center;
   width: 100%;
 }
@@ -2851,13 +2891,13 @@ body {
 }
 
 .card-admin .welcome-card-features li span {
-  background: rgba(255, 138, 31, 0.16);
+  background: #FFF4ED;
   color: #FF8A1F;
 }
 
 .card-user .welcome-card-features li span {
-  background: rgba(61, 220, 132, 0.16);
-  color: #3DDC84;
+  background: #ECFDF5;
+  color: #10B981;
 }
 
 .welcome-action-btn {
@@ -2873,7 +2913,7 @@ body {
   border-radius: 999px;
   gap: 8px;
   cursor: pointer;
-  transition: filter 0.2s, transform 0.2s;
+  transition: filter 0.2s, transform 0.2s, background 0.2s;
 }
 
 .welcome-action-btn:hover {
@@ -2890,9 +2930,14 @@ body {
 
 .btn-user-action,
 .welcome-action-btn.btn-user-action {
-  background: #3DDC84;
+  background: #0A0B0E;
   border: none;
-  color: #0A0B0E;
+  color: #FFFFFF;
+}
+
+.btn-user-action:hover,
+.welcome-action-btn.btn-user-action:hover {
+  background: #2a2c33;
 }
 
 .welcome-metrics-strip {
@@ -2902,9 +2947,9 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
   width: 100%;
-  max-width: 1080px;
-  background: #111318;
-  border: 1px solid #24272F;
+  max-width: 880px;
+  background: #F4F3EF;
+  border: 1px solid #E1E0DA;
   border-radius: 16px;
   padding: 18px 24px;
 }
@@ -2914,6 +2959,16 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+body.welcome-mode .welcome-metric-item .metric-num {
+  color: #0A0B0E;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+body.welcome-mode .welcome-metric-item .metric-lbl {
+  color: #73736D;
 }
 
 .welcome-metric-item .metric-num {
