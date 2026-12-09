@@ -365,23 +365,30 @@ $('#cartPg').addEventListener('click',e=>{const row=e.target.closest('.crow'),id
  if(e.target.closest('[data-map]')){e.preventDefault();showPg(null);setTimeout(()=>{$('#pantallas').scrollIntoView({behavior:'smooth'});select(Object.keys(PIN2ID).indexOf(Object.keys(PIN2ID).find(k=>PIN2ID[k]===id)))},300);return}
  const t=e.target.closest('[data-addtop]');if(t){e.preventDefault();const tid=t.dataset.addtop;if(inCart(tid)){if(!ONCE.has(tid))W[tid]=wk(tid)+1}else{cart.push(tid);sync();toast(`${findItem(tid).n} agregada al carrito`)}drawCart();cartUI();return}
  const b=e.target.closest('[data-back]');if(b){e.preventDefault();showPg(null);if(b.dataset.home!==undefined)scrollTo({top:0,behavior:'instant'});if(b.dataset.to)setTimeout(()=>$('#'+b.dataset.to).scrollIntoView({behavior:'smooth'}),300);return}
- const lb=e.target.closest('[data-login]');if(lb||e.target.closest('#toPay')){if(authUser&&!lb){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}location.href='/app';return}$('#loginPg').classList.remove('nav');lgStep(lb&&/Reg/.test(lb.textContent)?'reg':'id');showPg('loginPg')}});
+ const lb=e.target.closest('[data-login]');if(lb||e.target.closest('#toPay')){if(authUser&&!lb){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}location.href='/app';return}$('#loginPg').classList.remove('nav');const toReg=lb&&/Reg/.test(lb.textContent);if(toReg)lgSetRole('user');lgStep(toReg?'reg':'id');showPg('loginPg')}});
 $('#loginPg').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){e.preventDefault();showPg(null)}});
 $('#lgBack').addEventListener('click',openCart);
 /* ---------- cuentas reales: usa los mismos endpoints y token que el panel /app ---------- */
 const TOKEN_KEY='0media_auth_token';let authUser=null;
+// Tipo de acceso elegido en el login: 'admin' o 'user' (anunciante)
+let lgRole='user';
+const lgSetRole=r=>{lgRole=r==='admin'?'admin':'user';$('.lgbox').dataset.role=lgRole;$$('.lgrole').forEach(b=>{const on=b.dataset.rolePick===lgRole;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})};
+$('#loginPg').addEventListener('click',e=>{const p=e.target.closest('[data-role-pick]');if(p){e.preventDefault();lgSetRole(p.dataset.rolePick)}});
 const lgStep=st=>{$('.lgbox').dataset.step=st;$$('.lgbox .lgerr').forEach(x=>{x.textContent='';x.classList.remove('show')});setTimeout(()=>{const f={id:'#lgId',pw:'#lgPw',reg:'#rgName'}[st];$(f)&&$(f).focus()},50)};
 const lgErr=(sel,msg)=>{const e=$(sel);e.textContent=msg;e.classList.add('show')};
 async function api(path,body){const h={'Content-Type':'application/json'},t=localStorage.getItem(TOKEN_KEY);if(t)h.Authorization='Bearer '+t;
  const r=await fetch(path,{method:body?'POST':'GET',headers:h,credentials:'same-origin',body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch(e){}return {ok:r.ok,status:r.status,data:d}}
 function goPanel(user){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(e){}toast(`¡Bienvenido${user&&(user.name||user.username)?', '+(user.name||user.username):''}!`);setTimeout(()=>{location.href='/app'},700)}
 async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){return 'No pudimos conectar con el servidor. Intenta de nuevo.'}finally{btn.disabled=false}}
-$('#lgGo').addEventListener('click',()=>{const v=$('#lgId').value.trim();if(v.length<3){lgErr('#lgErr','Escribe tu correo o usuario.');return}$('#lgWho').textContent=v;$('#lgPw').value='';lgStep('pw')});
-$('#lgId').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgGo').click()});
-$('#lgPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgSignIn').click()});
+$('#lgGo').addEventListener('click',()=>{const v=$('#lgId').value.trim();if(v.length<3){lgErr('#lgErr','Escribe tu correo o usuario.');return}$('#lgWho').textContent=v;$('#lgSignIn').click()});
+$('#lgId').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgPw').focus()});
+$('#lgPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgGo').click()});
 $('#lgSignIn').addEventListener('click',async()=>{const pw=$('#lgPw').value;if(!pw){lgErr('#lgPwErr','Escribe tu contraseña.');return}
  const fail=await busy($('#lgSignIn'),async()=>{const r=await api('/api/v1/auth/login',{username:$('#lgId').value.trim(),password:pw});
-  if(r.data.success&&r.data.token){localStorage.setItem(TOKEN_KEY,r.data.token);authUser=r.data.user;goPanel(r.data.user)}else lgErr('#lgPwErr',r.data.error||'Usuario o contraseña incorrectos.')});
+  if(r.data.success&&r.data.token){const esAdmin=r.data.user&&r.data.user.role==='ADMIN';
+   if(lgRole==='admin'&&!esAdmin){lgErr('#lgPwErr','Esta cuenta no es de administrador. Elige «Usuario anunciante».');return}
+   if(lgRole==='user'&&esAdmin){lgErr('#lgPwErr','Esta es una cuenta de administrador. Elige «Administrador».');return}
+   localStorage.setItem(TOKEN_KEY,r.data.token);authUser=r.data.user;goPanel(r.data.user)}else lgErr('#lgPwErr',r.data.error||'Usuario o contraseña incorrectos.')});
  if(fail)lgErr('#lgPwErr',fail)});
 $('#rgGo').addEventListener('click',async()=>{const name=$('#rgName').value.trim(),email=$('#rgEmail').value.trim(),phone=$('#rgPhone').value.trim(),username=$('#rgUser').value.trim().toLowerCase(),password=$('#rgPw').value,company=$('#rgCompany').value.trim();
  if(!name)return lgErr('#rgErr','Escribe tu nombre.');if(!/^\S+@\S+\.\S+$/.test(email))return lgErr('#rgErr','Escribe un correo válido.');

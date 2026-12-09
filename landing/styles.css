@@ -1195,3 +1195,20 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
   .ft-top{grid-template-columns:1fr 1fr !important}.ft-brand,.ft-cta{grid-column:1/-1}.ft-bot{flex-direction:column;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Volver (debajo de Crear tu cuenta): regresa a la landing */
+.lgvolver{display:block;width:100%;margin-top:14px;padding:8px 0;background:none;border:0;font:500 14px var(--h);color:var(--ink);text-align:center;cursor:pointer;opacity:.75;transition:opacity .3s var(--e)}.lgvolver:hover{opacity:1;text-decoration:underline}
+
+/* Login: elegir Administrador o Usuario anunciante debajo de la contraseña */
+.lgrolelbl{display:block;margin-top:16px;font:600 14px var(--h)}
+.lgroles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lgrole{height:44px;padding:0 10px;background:#fff;border:1px solid #d9d6cf;border-radius:10px;font:500 14px var(--h);color:#56544f;cursor:pointer;transition:border-color .3s var(--e),background .3s var(--e),color .3s var(--e)}
+.lgrole:hover{border-color:var(--ink);color:var(--ink)}
+.lgrole.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.lgrole:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lgtitle-admin{display:none}
+.lgbox[data-role="admin"] .lgtitle-user{display:none}
+.lgbox[data-role="admin"] .lgtitle-admin{display:block}
+.lgbox[data-role="admin"] .lgs-id hr,
+.lgbox[data-role="admin"] .lgs-id .lgq,
+.lgbox[data-role="admin"] .lgs-id .lgnewb{display:none}
