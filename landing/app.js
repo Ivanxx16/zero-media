@@ -365,32 +365,11 @@ $('#cartPg').addEventListener('click',e=>{const row=e.target.closest('.crow'),id
  if(e.target.closest('[data-map]')){e.preventDefault();showPg(null);setTimeout(()=>{$('#pantallas').scrollIntoView({behavior:'smooth'});select(Object.keys(PIN2ID).indexOf(Object.keys(PIN2ID).find(k=>PIN2ID[k]===id)))},300);return}
  const t=e.target.closest('[data-addtop]');if(t){e.preventDefault();const tid=t.dataset.addtop;if(inCart(tid)){if(!ONCE.has(tid))W[tid]=wk(tid)+1}else{cart.push(tid);sync();toast(`${findItem(tid).n} agregada al carrito`)}drawCart();cartUI();return}
  const b=e.target.closest('[data-back]');if(b){e.preventDefault();showPg(null);if(b.dataset.home!==undefined)scrollTo({top:0,behavior:'instant'});if(b.dataset.to)setTimeout(()=>$('#'+b.dataset.to).scrollIntoView({behavior:'smooth'}),300);return}
- const lb=e.target.closest('[data-login]');if(lb||e.target.closest('#toPay')){if(authUser&&!lb){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}location.href='/app';return}$('#loginPg').classList.remove('nav');lgStep(lb&&/Reg/.test(lb.textContent)?'reg':'id');showPg('loginPg')}});
-$('#loginPg').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){e.preventDefault();showPg(null)}});
-$('#lgBack').addEventListener('click',openCart);
-/* ---------- cuentas reales: usa los mismos endpoints y token que el panel /app ---------- */
+ const lb=e.target.closest('[data-login]');if(lb||e.target.closest('#toPay')){e.preventDefault();try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}if(authUser&&!lb){location.href='/app';return}location.href=lb&&/Reg/.test(lb.textContent)?'/app#register-user':'/app#login-user'}});
+/* ---------- cuentas reales: redirige al login/registro unificado en /app ---------- */
 const TOKEN_KEY='0media_auth_token';let authUser=null;
-const lgStep=st=>{$('.lgbox').dataset.step=st;$$('.lgbox .lgerr').forEach(x=>{x.textContent='';x.classList.remove('show')});setTimeout(()=>{const f={id:'#lgId',pw:'#lgPw',reg:'#rgName'}[st];$(f)&&$(f).focus()},50)};
-const lgErr=(sel,msg)=>{const e=$(sel);e.textContent=msg;e.classList.add('show')};
 async function api(path,body){const h={'Content-Type':'application/json'},t=localStorage.getItem(TOKEN_KEY);if(t)h.Authorization='Bearer '+t;
  const r=await fetch(path,{method:body?'POST':'GET',headers:h,credentials:'same-origin',body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch(e){}return {ok:r.ok,status:r.status,data:d}}
-function goPanel(user){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(e){}toast(`¡Bienvenido${user&&(user.name||user.username)?', '+(user.name||user.username):''}!`);setTimeout(()=>{location.href='/app'},700)}
-async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){return 'No pudimos conectar con el servidor. Intenta de nuevo.'}finally{btn.disabled=false}}
-$('#lgGo').addEventListener('click',()=>{const v=$('#lgId').value.trim();if(v.length<3){lgErr('#lgErr','Escribe tu correo o usuario.');return}$('#lgWho').textContent=v;$('#lgPw').value='';lgStep('pw')});
-$('#lgId').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgGo').click()});
-$('#lgPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgSignIn').click()});
-$('#lgSignIn').addEventListener('click',async()=>{const pw=$('#lgPw').value;if(!pw){lgErr('#lgPwErr','Escribe tu contraseña.');return}
- const fail=await busy($('#lgSignIn'),async()=>{const r=await api('/api/v1/auth/login',{username:$('#lgId').value.trim(),password:pw});
-  if(r.data.success&&r.data.token){localStorage.setItem(TOKEN_KEY,r.data.token);authUser=r.data.user;goPanel(r.data.user)}else lgErr('#lgPwErr',r.data.error||'Usuario o contraseña incorrectos.')});
- if(fail)lgErr('#lgPwErr',fail)});
-$('#rgGo').addEventListener('click',async()=>{const name=$('#rgName').value.trim(),email=$('#rgEmail').value.trim(),phone=$('#rgPhone').value.trim(),username=$('#rgUser').value.trim().toLowerCase(),password=$('#rgPw').value,company=$('#rgCompany').value.trim();
- if(!name)return lgErr('#rgErr','Escribe tu nombre.');if(!/^\S+@\S+\.\S+$/.test(email))return lgErr('#rgErr','Escribe un correo válido.');
- if(!/^[a-z0-9_.-]{3,}$/.test(username))return lgErr('#rgErr','El usuario debe tener al menos 3 caracteres: letras, números, puntos o guiones.');if(password.length<4)return lgErr('#rgErr','La contraseña debe tener al menos 4 caracteres.');
- const fail=await busy($('#rgGo'),async()=>{const r=await api('/api/v1/auth/register',{username,password,name,company,email,phone});
-  if(r.data.success&&r.data.token){localStorage.setItem(TOKEN_KEY,r.data.token);authUser=r.data.user;goPanel(r.data.user)}else lgErr('#rgErr',r.data.error||'No se pudo crear la cuenta.')});
- if(fail)lgErr('#rgErr',fail)});
-$('#loginPg').addEventListener('click',e=>{const r=e.target.closest('[data-reg]');if(r){e.preventDefault();lgStep('reg');return}const t=e.target.closest('[data-step-to]');if(t){e.preventDefault();lgStep(t.dataset.stepTo)}});
-$$('.rg2 input,#rgUser,#rgPw').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#rgGo').click()}));
 /* pantallas reales del sistema (/api/v1/public/screens): si una coincide por nombre, se muestra su disponibilidad real */
 const LIVE={};const KEYW={'p-univ':/universitaria/i,'p-centro':/parque|centro/i,'p-lourdes':/lourdes/i,'p-puerta':/puerta/i,'p-mall':/mall|valle/i,'p-terminal':/terminal/i};
 function availTag(id){const l=LIVE[id];if(!l)return '<span class="ok">Disponible para tu campaña</span>';return l.availableSlots>0?`<span class="ok">Disponible · ${l.availableSlots} ${l.availableSlots>1?'espacios libres':'espacio libre'}</span>`:'<span class="ok" style="color:#c2410c">Sin espacios libres por ahora</span>'}
@@ -398,15 +377,23 @@ api('/api/v1/public/screens').then(r=>{(r.data&&r.data.screens||[]).forEach(sc=>
 /* sesión abierta: los botones de ingresar llevan directo al panel */
 api('/api/v1/auth/me').then(r=>{if(r.data&&r.data.isAuthenticated&&r.data.user){authUser=r.data.user;$$('a[href="#ingresar"]').forEach(a=>{a.textContent='Mi panel';a.href='/app'})}}).catch(()=>{});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.pg.on'))showPg(null)});
-document.querySelectorAll('a[href="#ingresar"]').forEach(a=>a.addEventListener('click',e=>{if(authUser)return;e.preventDefault();$('#loginPg').classList.add('nav');lgStep('id');showPg('loginPg')}));
+document.querySelectorAll('a[href="#ingresar"]').forEach(a=>a.addEventListener('click',e=>{if(authUser)return;e.preventDefault();try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}location.href='/app#login-user'}));
 
 try{const z=JSON.parse(localStorage.getItem('zm_cart')||'null');if(z&&Array.isArray(z.cart)){z.cart.filter(id=>findItem(id)).forEach(id=>cart.push(id));Object.assign(W,z.W||{});if(cart.length){sync();cart.forEach(id=>$$(`[data-add="${id}"]`).forEach(x=>{x.classList.add('on');x.innerHTML=ICO.ok}))}}}catch(e){}
 cartUI();
 const M=$('#msg');
-$('#form').addEventListener('submit',e=>{e.preventDefault();if(!valid()){M.className='msg bad';M.textContent='Revisa los campos marcados.';return}
+$('#form').addEventListener('submit',async e=>{e.preventDefault();if(!valid()){M.className='msg bad';M.textContent='Revisa los campos marcados.';return}
  M.className='msg';M.textContent='Enviando…';$('#send').disabled=true;
- /* Conectar aquí el envío real (API o correo de Zero Media). */
- setTimeout(()=>{M.textContent='';$('#send').disabled=false;$('#qdone').classList.add('on')},900)});
+ const F=Object.fromEntries(new FormData($('#form')));
+ const servicios=$$('#svc .chip.on').map(c=>c.dataset.v);
+ const cartItems=cart.map(id=>({id,name:findItem(id).n,weeks:wk(id)}));
+ const cartWeeks={...W};
+ try{
+  const r=await api('/api/v1/public/quotes',{nombre:F.nombre,empresa:F.empresa,email:F.email,telefono:F.telefono,provincia:F.provincia,ciudad:F.ciudad,mensaje:F.mensaje,servicios,cartItems,cartWeeks});
+  if(r.ok&&r.data&&r.data.success){M.textContent='';$('#qdone').classList.add('on')}
+  else{M.className='msg bad';M.textContent=(r.data&&r.data.error)||'No se pudo enviar tu cotización. Intenta de nuevo.'}
+ }catch(err){M.className='msg bad';M.textContent='No pudimos conectar con el servidor. Intenta de nuevo.'}
+ finally{$('#send').disabled=false}});
 $('#qagain').addEventListener('click',()=>{$('#qdone').classList.remove('on');$('#form').reset();$('#ciu').value='Loja';$('#prov').value='Loja'});
 
 $('#waTop').href=`https://wa.me/${WHATSAPP}`;

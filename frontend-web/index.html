@@ -7,6 +7,9 @@
   <title>Zero Media — Tu mejor alternativa para hacer Publicidad</title>
   <meta name="description"
     content="Centro de control maestro para gestión de pantallas Android TV y programación de campañas publicitarias independientes con videos, fotos y GIFs para 0Media Digital Signage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="assets/logo.png">
 </head>
@@ -31,12 +34,6 @@
     </div>
 
     <nav class="sidebar-nav">
-      <!-- ENLACE DIRECTO A LA LANDING PAGE INFORMATIVA -->
-      <a class="nav-item" href="/" id="nav-landing-hub" title="Ver Landing Page informativa de Zero Media">
-        <span class="icon">🌐</span>
-        <span>Landing Informativa</span>
-      </a>
-
       <!-- VISTA PRINCIPAL DE BIENVENIDA -->
       <a class="nav-item active" href="#welcome" data-view="welcome" id="nav-welcome">
         <span class="icon">🏠</span>
@@ -72,6 +69,13 @@
           <span>Aprobaciones</span>
           <span class="badge-counter" id="badge-pending-count"
             style="background: #F59E0B; color: #000; font-weight: 800; display: none;">0</span>
+        </a>
+
+        <a class="nav-item" href="#quotes" data-view="quotes" id="nav-quotes">
+          <span class="icon">📩</span>
+          <span>Cotizaciones</span>
+          <span class="badge-counter" id="badge-quotes-count"
+            style="background: #10B981; color: #000; font-weight: 800; display: none;">0</span>
         </a>
       </div>
 
@@ -313,6 +317,27 @@
         </div>
       </section>
 
+      <!-- ================= VISTA 2.5: COTIZACIONES DESDE LA LANDING ================= -->
+      <section class="view-section" id="view-quotes">
+        <div class="section-header header-emerald">
+          <span class="section-header-badge badge-emerald">📩 Leads Comerciales Web</span>
+          <h3 class="section-title">Solicitudes de Cotización</h3>
+          <div class="section-title-divider"></div>
+          <p class="section-subtitle">
+            Revisa los requerimientos enviados desde el formulario de la landing page, los formatos seleccionados y su estado de seguimiento.
+          </p>
+          <div class="section-actions">
+            <button class="btn btn-secondary" id="btn-refresh-quotes">
+              <span>🔄</span> Actualizar Cotizaciones
+            </button>
+          </div>
+        </div>
+
+        <div class="approvals-grid" id="quotes-container">
+          <!-- Generado dinámicamente por JavaScript -->
+        </div>
+      </section>
+
       <!-- ================= VISTA 3: LISTA DE CAMPAÑAS ================= -->
       <section class="view-section" id="view-playlists">
         <div class="section-header header-indigo">
@@ -534,6 +559,9 @@
 
       <!-- ================= VISTA 4: PANEL DE USUARIO ANUNCIANTE (PONER PUBLICIDAD) ================= -->
       <section class="view-section" id="view-user-portal">
+        <!-- Banner de carrito importado desde la Landing (zm_cart) -->
+        <div id="user-cart-import-banner" style="display: none; margin-bottom: 18px;"></div>
+
         <!-- Switcher de pantallas si el usuario está vinculado a más de una -->
         <div class="user-portal-tv-switcher" id="user-portal-tv-switcher" style="display: none;"></div>
 
@@ -1052,14 +1080,13 @@
   </div>
 
   <!-- ================= MODAL: INICIO DE SESIÓN — 2 OPCIONES: ADMINISTRADOR O USUARIO ================= -->
-  <div class="modal-backdrop" id="login-modal" style="z-index: 99999;">
-    <div class="modal-window"
-      style="max-width: 460px; border-color: var(--border-strong); box-shadow: var(--shadow-lg);">
-      <div class="modal-header"
-        style="display: flex; align-items: center; justify-content: space-between; position: relative;">
-        <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
-          <span>🔐</span> 0Media — Acceso al Sistema
-        </h3>
+  <div class="modal-backdrop felix-auth-modal" id="login-modal" style="z-index: 99999;">
+    <div class="felix-auth-brand">
+      <a href="/" class="felix-logo"><i aria-hidden="true"></i>Zero Media</a>
+    </div>
+    <div class="modal-window felix-auth-box">
+      <div class="modal-header felix-auth-header">
+        <h3 class="modal-title">Acceso al Sistema</h3>
         <button type="button" class="modal-close-btn" id="btn-close-login-modal" title="Cerrar">&times;</button>
       </div>
 
@@ -1078,36 +1105,31 @@
           </button>
         </div>
 
-        <div id="login-error-alert"
-          style="display: none; padding: 10px 14px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; color: #FCA5A5; font-size: 0.82rem;">
+        <div id="login-error-alert" class="felix-auth-error" style="display: none;">
           <!-- Error message -->
         </div>
 
         <!-- FORMULARIO 1: ADMINISTRADOR -->
         <form id="form-admin-login">
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">
+            <p class="felix-auth-desc">
               Ingresa como Administrador para vincular pantallas, fijar tarifas y aprobar o rechazar anuncios.
             </p>
 
             <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-              <label class="form-label" style="font-size: 0.82rem; color: var(--text-muted);">Usuario
-                Administrador</label>
+              <label class="form-label" for="login-username">Usuario Administrador</label>
               <input type="text" id="login-username" class="form-input" placeholder="admin" value="admin" required
-                autocomplete="username"
-                style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 10px 12px; border-radius: 6px; font-size: 0.9rem;">
+                autocomplete="username">
             </div>
 
             <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-              <label class="form-label" style="font-size: 0.82rem; color: var(--text-muted);">Contraseña</label>
-              <input type="password" id="login-password" class="form-input" placeholder="admin" value="admin"
-                autocomplete="current-password"
-                style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 10px 12px; border-radius: 6px; font-size: 0.9rem;">
+              <label class="form-label" for="login-password">Contraseña</label>
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" value="admin"
+                autocomplete="current-password">
             </div>
 
-            <button type="submit" class="btn btn-primary" id="btn-submit-admin-login"
-              style="width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; margin-top: 6px;">
-              <span>🚀</span> Entrar al Panel de Administrador
+            <button type="submit" class="btn felix-btn-primary" id="btn-submit-admin-login">
+              Entrar al Panel de Administrador
             </button>
           </div>
         </form>
@@ -1126,50 +1148,42 @@
 
           <!-- SUB-FORMULARIO A: INICIAR SESIÓN DE ANUNCIANTE -->
           <form id="form-user-login">
-            <div style="display: flex; flex-direction: column; gap: 11px;">
-              <p style="font-size: 0.81rem; color: var(--text-muted); margin: 0;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <p class="felix-auth-desc">
                 Ingresa con tu usuario y contraseña de anunciante para gestionar tus publicidades.
               </p>
 
               <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-                <label class="form-label" style="font-size: 0.82rem; color: var(--text-muted);">👤 Nombre de Usuario o
-                  Correo:</label>
+                <label class="form-label" for="login-client-username">Nombre de Usuario o Correo</label>
                 <input type="text" id="login-client-username" class="form-input" placeholder="ej. pizzerianapoles"
-                  required autocomplete="username"
-                  style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 10px 12px; border-radius: 6px; font-size: 0.9rem;">
+                  required autocomplete="username">
               </div>
 
               <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-                <label class="form-label" style="font-size: 0.82rem; color: var(--text-muted);">🔑 Contraseña:</label>
+                <label class="form-label" for="login-client-password">Contraseña</label>
                 <input type="password" id="login-client-password" class="form-input" placeholder="••••••••" required
-                  autocomplete="current-password"
-                  style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 10px 12px; border-radius: 6px; font-size: 0.9rem;">
+                  autocomplete="current-password">
               </div>
 
               <!-- OPCIÓN DE ACCESO DIRECTO A PANTALLA ESPECÍFICA (LEGACY COMPATIBLE) -->
               <div id="login-tv-select-wrap" style="display: none; flex-direction: column; gap: 6px;">
-                <label class="form-label" style="font-size: 0.82rem; color: var(--text-muted);">📺 Televisor
-                  asignado:</label>
-                <select id="login-tv-select" class="form-input"
-                  style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem;">
+                <label class="form-label" for="login-tv-select">Televisor asignado</label>
+                <select id="login-tv-select" class="form-input">
                   <option value="">Cargando pantallas disponibles...</option>
                 </select>
               </div>
 
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
-                <button type="button" id="btn-toggle-tv-direct-login"
-                  style="background: none; border: none; color: #93C5FD; font-size: 0.75rem; cursor: pointer; text-decoration: underline;">
+                <button type="button" id="btn-toggle-tv-direct-login" class="felix-link-btn">
                   Acceder directo por TV
                 </button>
-                <button type="button" id="btn-switch-to-register"
-                  style="background: none; border: none; color: #60A5FA; font-size: 0.78rem; cursor: pointer; font-weight: 600;">
+                <button type="button" id="btn-switch-to-register" class="felix-link-btn strong">
                   ¿No tienes cuenta? Regístrate gratis
                 </button>
               </div>
 
-              <button type="submit" class="btn btn-primary" id="btn-submit-user-login"
-                style="width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; margin-top: 4px; border-radius: var(--radius-sm);">
-                <span>🎬</span> Iniciar Sesión en Mi Panel
+              <button type="submit" class="btn felix-btn-primary" id="btn-submit-user-login">
+                Iniciar Sesión en Mi Panel
               </button>
             </div>
           </form>
@@ -1177,49 +1191,38 @@
           <!-- SUB-FORMULARIO B: CREAR CUENTA DE ANUNCIANTE (SIN APK) -->
           <form id="form-user-register" style="display: none;">
             <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div
-                style="padding: 8px 12px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; font-size: 0.78rem; color: #93C5FD;">
-                💡 <strong>Acceso 100% Web:</strong> Sin necesidad de instalar APK. Crea tu cuenta, elige la pantalla y
-                sube tus anuncios directamente desde tu navegador.
+              <div class="felix-info-pill">
+                💡 <strong>Acceso 100% Web:</strong> Crea tu cuenta, elige la pantalla y sube tus anuncios directamente desde tu navegador.
               </div>
 
               <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" style="font-size: 0.78rem; color: var(--text-muted);">Empresa /
-                    Negocio:</label>
-                  <input type="text" id="reg-company" class="form-input" placeholder="ej. Pizzería Nápoles" required
-                    style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem;">
+                  <label class="form-label" for="reg-company">Empresa / Negocio</label>
+                  <input type="text" id="reg-company" class="form-input" placeholder="ej. Pizzería Nápoles" required>
                 </div>
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" style="font-size: 0.78rem; color: var(--text-muted);">Teléfono /
-                    WhatsApp:</label>
-                  <input type="tel" id="reg-phone" class="form-input" placeholder="ej. 0991234567" required
-                    style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem;">
+                  <label class="form-label" for="reg-phone">Teléfono / WhatsApp</label>
+                  <input type="tel" id="reg-phone" class="form-input" placeholder="ej. 0991234567" required>
                 </div>
               </div>
 
               <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" style="font-size: 0.78rem; color: var(--text-muted);">Nombre de
-                    Usuario:</label>
+                  <label class="form-label" for="reg-username">Nombre de Usuario</label>
                   <input type="text" id="reg-username" class="form-input" placeholder="ej. napoles" required
-                    autocomplete="username"
-                    style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem;">
+                    autocomplete="username">
                 </div>
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" style="font-size: 0.78rem; color: var(--text-muted);">Contraseña:</label>
+                  <label class="form-label" for="reg-password">Contraseña</label>
                   <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required
-                    autocomplete="new-password"
-                    style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem;">
+                    autocomplete="new-password">
                 </div>
               </div>
 
               <!-- SELECTOR DE PANTALLA DISPONIBLE Y CARACTERÍSTICAS -->
               <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
-                <label class="form-label" style="font-size: 0.78rem; color: var(--text-muted);">📺 Selecciona el
-                  televisor donde deseas publicitar:</label>
-                <select id="reg-tv-select" class="form-input"
-                  style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle); color: #FFF; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem;">
+                <label class="form-label" for="reg-tv-select">Selecciona el televisor donde deseas publicitar</label>
+                <select id="reg-tv-select" class="form-input">
                   <option value="">Cargando pantallas disponibles...</option>
                 </select>
               </div>
@@ -1232,11 +1235,11 @@
                 </div>
                 <div class="spec-row">
                   <span>💵 Tarifa comercial:</span>
-                  <strong id="reg-spec-tariff" style="color: #6EE7B7;">--</strong>
+                  <strong id="reg-spec-tariff" style="color: #059669;">--</strong>
                 </div>
                 <div class="spec-row">
                   <span>📊 Cupos disponibles:</span>
-                  <strong id="reg-spec-slots" style="color: #93C5FD;">--</strong>
+                  <strong id="reg-spec-slots" style="color: #1d4ed8;">--</strong>
                 </div>
                 <div class="spec-row">
                   <span>🖥️ Resolución / Soporte:</span>
@@ -1245,24 +1248,22 @@
               </div>
 
               <div style="display: flex; justify-content: flex-end;">
-                <button type="button" id="btn-switch-to-login"
-                  style="background: none; border: none; color: #93C5FD; font-size: 0.78rem; cursor: pointer; text-decoration: underline;">
+                <button type="button" id="btn-switch-to-login" class="felix-link-btn">
                   ¿Ya tienes cuenta? Inicia sesión aquí
                 </button>
               </div>
 
-              <button type="submit" class="btn btn-primary" id="btn-submit-user-register"
-                style="width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; margin-top: 4px; background: var(--success); border-color: var(--success); border-radius: var(--radius-sm);">
-                <span>🚀</span> Crear Cuenta y Empezar a Publicitar
+              <button type="submit" class="btn felix-btn-primary" id="btn-submit-user-register">
+                Crear Cuenta y Empezar a Publicitar
               </button>
             </div>
           </form>
         </div>
       </div>
 
-      <div class="modal-footer" style="padding: 10px 18px; justify-content: center;">
-        <span style="font-size: 0.75rem; color: var(--text-muted);">0Media Digital Signage • Sistema de Pantallas y
-          Publicidad</span>
+      <div class="modal-footer felix-auth-footer">
+        <a href="/" class="felix-back-home">← Volver a Zero Media</a>
+        <span>© 2026 0Media</span>
       </div>
     </div>
   </div>

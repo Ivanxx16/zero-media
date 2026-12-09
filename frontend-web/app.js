@@ -361,6 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         loadAndRenderApprovals();
         loadAndRenderGlobalAds();
+        loadAndRenderQuotes();
       } else {
         // Rol DEVICE_USER o CLIENT: Usuario que quiere poner publicidad en un televisor
         if (roleIcon) roleIcon.textContent = '📺';
@@ -468,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
     welcome: "Bienvenidos a Zero Media — Tu mejor alternativa para hacer Publicidad",
     devices: "Pantallas en Vivo — Monitoreo en Tiempo Real",
     approvals: "Bandeja de Aprobación de Publicidades",
+    quotes: "Solicitudes de Cotización — Leads Comerciales",
     playlists: "Lista de Campañas — Publicidad por Televisor",
     'global-ads': "Publicidad General — Emisión Prioritaria en Toda la Red",
     'user-portal': "Panel de Anunciante — Mi Pantalla y Publicidad"
@@ -484,7 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Si es usuario normal de TV o cliente, no permitir ingresar a vistas de admin
-    if (currentUser && currentUser.role !== 'ADMIN' && (targetView === 'devices' || targetView === 'approvals' || targetView === 'playlists' || targetView === 'global-ads')) {
+    if (currentUser && currentUser.role !== 'ADMIN' && (targetView === 'devices' || targetView === 'approvals' || targetView === 'quotes' || targetView === 'playlists' || targetView === 'global-ads')) {
       targetView = 'user-portal';
     }
 
@@ -517,6 +519,8 @@ document.addEventListener('DOMContentLoaded', () => {
       renderTvSelector();
     } else if (targetView === 'approvals') {
       loadAndRenderApprovals();
+    } else if (targetView === 'quotes') {
+      loadAndRenderQuotes();
     } else if (targetView === 'global-ads') {
       loadAndRenderGlobalAds();
     } else if (targetView === 'user-portal') {
@@ -551,6 +555,8 @@ document.addEventListener('DOMContentLoaded', () => {
       switchView(currentUser ? (currentUser.role === 'ADMIN' ? 'devices' : 'user-portal') : 'welcome');
     } else if (hash === 'approvals') {
       switchView('approvals');
+    } else if (hash === 'quotes') {
+      switchView('quotes');
     } else if (hash === 'playlists') {
       switchView('playlists');
     } else if (hash === 'global-ads') {
@@ -2747,14 +2753,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         availableDevicesList.innerHTML = '';
+        const landingCart = getLandingCart();
         data.screens.forEach(s => {
           const isLinked = devices.some(d => d.id === s.id) || (currentUser && Array.isArray(currentUser.assignedDevices) && currentUser.assignedDevices.includes(s.id));
+          const isInLandingCart = landingCart ? landingCart.items.some(ci => screenMatchesCartId(s, ci.id)) : false;
           const card = document.createElement('div');
           card.className = 'available-device-card';
           card.innerHTML = `
             <div class="available-device-header">
               <div>
-                <h4 class="available-device-title"><span>📺</span> ${s.name}</h4>
+                <h4 class="available-device-title"><span>📺</span> ${s.name} ${isInLandingCart ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,0.2);color:#93C5FD;border:1px solid rgba(59,130,246,0.4);margin-left:6px;">🛒 En tu carrito</span>' : ''}</h4>
                 <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">📍 ${s.location}</div>
               </div>
               <span class="status-badge status-online">🟢 ${s.status === 'ONLINE' ? 'Transmitiendo en Vivo' : 'Activo'}</span>
@@ -2839,8 +2847,126 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnUserOpenCatalog = document.getElementById('btn-user-open-catalog');
   const btnRefreshUserAds = document.getElementById('btn-refresh-user-ads');
 
+  // ================= IMPORTACIÓN DE CARRITO DESDE LANDING (zm_cart) =================
+  const LANDING_CART_KEY = 'zm_cart';
+  const LANDING_SCREEN_KEYWORDS = {
+    'p-univ': /universitaria/i,
+    'p-centro': /parque|centro/i,
+    'p-lourdes': /lourdes/i,
+    'p-puerta': /puerta/i,
+    'p-mall': /mall|valle/i,
+    'p-terminal': /terminal/i
+  };
+  const LANDING_ITEM_LABELS = {
+    'p-univ': 'Pantalla Av. Universitaria',
+    'p-centro': 'Pantalla Parque Central',
+    'p-lourdes': 'Pantalla Calle Lourdes',
+    'p-puerta': 'Pantalla Puerta de la Ciudad',
+    'p-mall': 'Pantalla Mall del Valle',
+    'p-terminal': 'Pantalla Terminal Terrestre',
+    'led-ext': 'LED exterior',
+    'led-int': 'LED interior',
+    'circuito': 'Circuito completo',
+    'totem': 'Tótem LED',
+    'valla': 'Valla tradicional',
+    'hibrida': 'Valla híbrida',
+    'paradero': 'Paraderos',
+    'mural': 'Murales',
+    'diseno': 'Diseño de anuncio',
+    'motion': 'Animación',
+    'video': 'Video corto',
+    'integral': 'Campaña integral'
+  };
+
+  function screenMatchesCartId(screen, cartId) {
+    const rx = LANDING_SCREEN_KEYWORDS[cartId];
+    if (!rx || !screen) return false;
+    return rx.test(`${screen.name || ''} ${screen.location || ''}`);
+  }
+
+  function getLandingCart() {
+    try {
+      const raw = localStorage.getItem(LANDING_CART_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.cart) || parsed.cart.length === 0) return null;
+      const weeksMap = parsed.W && typeof parsed.W === 'object' ? parsed.W : {};
+      const items = parsed.cart.map(id => ({
+        id,
+        label: LANDING_ITEM_LABELS[id] || id,
+        weeks: Math.max(1, parseInt(weeksMap[id], 10) || 1)
+      }));
+      return { items, weeksMap };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function renderLandingCartBanner() {
+    const banner = document.getElementById('user-cart-import-banner');
+    if (!banner) return;
+    const cartData = getLandingCart();
+    if (!cartData) {
+      banner.style.display = 'none';
+      banner.innerHTML = '';
+      return;
+    }
+
+    const matchedLinked = [];
+    cartData.items.forEach(ci => {
+      const found = devices.find(d => screenMatchesCartId(d, ci.id));
+      if (found && !matchedLinked.some(m => m.id === found.id)) {
+        matchedLinked.push(found);
+      }
+    });
+
+    if (matchedLinked.length > 0 && (!currentSelectedTvId || !matchedLinked.some(m => m.id === currentSelectedTvId))) {
+      currentSelectedTvId = matchedLinked[0].id;
+    }
+
+    const chipsHtml = cartData.items.map(ci => {
+      const linkedTv = devices.find(d => screenMatchesCartId(d, ci.id));
+      const badge = linkedTv ? ` <span style="color:#6EE7B7;font-weight:700;">(✓ ${linkedTv.name})</span>` : '';
+      return `<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:rgba(37,99,235,0.16);border:1px solid rgba(59,130,246,0.35);color:#DBEAFE;font-size:0.82rem;">🛒 <strong>${ci.label}</strong> · ${ci.weeks} sem.${badge}</span>`;
+    }).join('');
+
+    banner.style.display = 'block';
+    banner.innerHTML = `
+      <div style="background:linear-gradient(135deg, rgba(30,58,138,0.35), rgba(15,23,42,0.75)); border:1px solid rgba(59,130,246,0.4); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:#93C5FD; font-weight:700;">🛒 Selección importada desde la web</div>
+            <div style="font-size:0.95rem; color:#FFF; font-weight:600; margin-top:2px;">
+              ${matchedLinked.length > 0
+                ? `Preseleccionamos "${matchedLinked[0].name}" para tu campaña.`
+                : 'Elige o vincúlate a las pantallas disponibles del catálogo para subir tu anuncio.'}
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-cart-open-catalog" style="padding:7px 14px; font-size:0.82rem;">🔗 Ver en Catálogo</button>
+            <button type="button" class="btn btn-secondary" id="btn-cart-dismiss" style="padding:7px 12px; font-size:0.82rem;">✕ Descartar</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">${chipsHtml}</div>
+      </div>
+    `;
+
+    const btnCat = document.getElementById('btn-cart-open-catalog');
+    if (btnCat) btnCat.addEventListener('click', openAvailableDevicesCatalog);
+    const btnDis = document.getElementById('btn-cart-dismiss');
+    if (btnDis) {
+      btnDis.addEventListener('click', () => {
+        localStorage.removeItem(LANDING_CART_KEY);
+        renderLandingCartBanner();
+        showToast('Selección de carrito descartada.', '#64748B');
+      });
+    }
+  }
+
   function renderUserPortal() {
     if (!userPortalAdsContainer) return;
+
+    renderLandingCartBanner();
 
     // Selector horizontal de pantallas si el usuario tiene más de 1 pantalla vinculada
     if (devices.length > 1) {
@@ -3089,6 +3215,16 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.removeItem('0media_auth_token');
         applyUserRoleUI();
         switchView('welcome');
+        const h = window.location.hash.replace('#', '');
+        if (h === 'login-admin' || h === 'login-user' || h === 'register-user') {
+          openLoginModal();
+          if (h === 'login-admin' && tabLoginAdmin) {
+            tabLoginAdmin.click();
+          } else if (tabLoginUser) {
+            tabLoginUser.click();
+            if (h === 'register-user') showUserRegisterForm();
+          }
+        }
       }
     } catch (e) {
       currentUser = null;
@@ -3745,6 +3881,146 @@ document.addEventListener('DOMContentLoaded', () => {
 
       globalAdsContainer.appendChild(card);
     });
+  }
+
+  // ================= 11.5 BANDEJA DE COTIZACIONES (SOLO ADMIN) =================
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  const quotesContainer = document.getElementById('quotes-container');
+  const badgeQuotesCount = document.getElementById('badge-quotes-count');
+  const btnRefreshQuotes = document.getElementById('btn-refresh-quotes');
+
+  if (btnRefreshQuotes) {
+    btnRefreshQuotes.addEventListener('click', () => {
+      loadAndRenderQuotes();
+      showToast('🔄 Cotizaciones actualizadas.', '#10B981');
+    });
+  }
+
+  async function loadAndRenderQuotes() {
+    if (!currentUser || currentUser.role !== 'ADMIN') return;
+    try {
+      const res = await apiFetch('/api/v1/admin/quotes');
+      const data = await res.json();
+      if (!data.success) return;
+
+      const list = Array.isArray(data.quotes) ? data.quotes : [];
+      const pendingCount = Number(data.pendingCount || 0);
+
+      if (badgeQuotesCount) {
+        if (pendingCount > 0) {
+          badgeQuotesCount.textContent = pendingCount;
+          badgeQuotesCount.style.display = 'inline-block';
+        } else {
+          badgeQuotesCount.style.display = 'none';
+        }
+      }
+
+      if (!quotesContainer) return;
+      quotesContainer.innerHTML = '';
+
+      if (list.length === 0) {
+        quotesContainer.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 580px; margin: 20px auto;">
+            <div style="font-size: 2.8rem; margin-bottom: 10px;">📩</div>
+            <h4 style="color: #FFF; font-size: 1.2rem; margin-bottom: 6px;">Aún no hay cotizaciones registradas</h4>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Las solicitudes enviadas desde el formulario de la landing aparecerán aquí en tiempo real.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const statusBadgeMap = {
+        PENDING: { label: '⏳ Pendiente', bg: 'rgba(245,158,11,0.18)', color: '#FCD34D', border: 'rgba(245,158,11,0.4)' },
+        CONTACTED: { label: '📞 Contactada', bg: 'rgba(59,130,246,0.18)', color: '#93C5FD', border: 'rgba(59,130,246,0.4)' },
+        CLOSED: { label: '✅ Cerrada', bg: 'rgba(16,185,129,0.18)', color: '#6EE7B7', border: 'rgba(16,185,129,0.4)' }
+      };
+
+      list.forEach(q => {
+        const st = statusBadgeMap[q.status] || statusBadgeMap.PENDING;
+        const dateStr = q.createdAt ? new Date(q.createdAt).toLocaleString('es-EC') : '';
+        const svcs = Array.isArray(q.servicios) && q.servicios.length ? q.servicios.join(', ') : 'Por definir';
+        const cartList = Array.isArray(q.cartItems) && q.cartItems.length
+          ? q.cartItems.map(c => `${c.name || c.id} (${c.weeks || 1} sem.)`).join(' · ')
+          : '';
+
+        const card = document.createElement('div');
+        card.className = 'approval-card';
+        card.style.padding = '18px';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <h4 style="color:#FFF; margin:0; font-size:1.05rem;">${escapeHtml(q.nombre)} ${q.empresa ? `<span style="color:#94A3B8;font-weight:400;font-size:0.85rem;">(${escapeHtml(q.empresa)})</span>` : ''}</h4>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">🕒 ${escapeHtml(dateStr)} · 📍 ${escapeHtml(q.ciudad || '')}${q.provincia ? ', ' + escapeHtml(q.provincia) : ''}</div>
+            </div>
+            <span style="padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:700; background:${st.bg}; color:${st.color}; border:1px solid ${st.border};">${st.label}</span>
+          </div>
+          <div style="font-size:0.84rem; color:#CBD5E1; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+            <div>📧 <strong>Email:</strong> ${escapeHtml(q.email)} &nbsp;|&nbsp; 📱 <strong>Tel:</strong> ${escapeHtml(q.telefono)}</div>
+            <div>🎯 <strong>Interés:</strong> ${escapeHtml(svcs)}</div>
+            ${cartList ? `<div>🛒 <strong>Carrito web:</strong> ${escapeHtml(cartList)}</div>` : ''}
+            <div style="background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18); border-radius:8px; padding:10px; color:#F8FAFC; white-space:pre-wrap;">${escapeHtml(q.mensaje)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${q.status !== 'CONTACTED' ? `<button type="button" class="btn btn-secondary btn-quote-status" data-id="${q.id}" data-status="CONTACTED" style="padding:6px 12px;font-size:0.8rem;">📞 Marcar Contactada</button>` : ''}
+            ${q.status !== 'CLOSED' ? `<button type="button" class="btn btn-primary btn-quote-status" data-id="${q.id}" data-status="CLOSED" style="padding:6px 12px;font-size:0.8rem;">✅ Cerrar</button>` : ''}
+            <button type="button" class="btn btn-secondary btn-quote-delete" data-id="${q.id}" style="padding:6px 12px;font-size:0.8rem;border-color:rgba(239,68,68,0.4);color:#FCA5A5;">🗑️ Eliminar</button>
+          </div>
+        `;
+        quotesContainer.appendChild(card);
+      });
+
+      quotesContainer.querySelectorAll('.btn-quote-status').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.currentTarget.getAttribute('data-id');
+          const status = e.currentTarget.getAttribute('data-status');
+          try {
+            const r = await apiFetch('/api/v1/admin/quotes/status', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id, status })
+            });
+            const d = await r.json();
+            if (d.success) {
+              showToast('Estado de cotización actualizado.', '#10B981');
+              loadAndRenderQuotes();
+            }
+          } catch (err) {
+            showToast('⚠️ Error al actualizar cotización.', '#EF4444');
+          }
+        });
+      });
+
+      quotesContainer.querySelectorAll('.btn-quote-delete').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.currentTarget.getAttribute('data-id');
+          if (!confirm('¿Eliminar esta solicitud de cotización?')) return;
+          try {
+            const r = await apiFetch('/api/v1/admin/quotes/delete', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id })
+            });
+            const d = await r.json();
+            if (d.success) {
+              showToast('🗑️ Cotización eliminada.', '#64748B');
+              loadAndRenderQuotes();
+            }
+          } catch (err) {
+            showToast('⚠️ Error al eliminar cotización.', '#EF4444');
+          }
+        });
+      });
+    } catch (err) {
+      console.error('[QUOTES LOAD ERROR]:', err);
+    }
   }
 
   // ================= 12. INICIALIZACIÓN COMPLETA =================

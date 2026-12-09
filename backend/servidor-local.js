@@ -387,6 +387,21 @@ try {
       rendered_duration_ms INTEGER,
       completed_normally INTEGER
     );
+    CREATE TABLE IF NOT EXISTS quotes (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      empresa TEXT,
+      email TEXT NOT NULL,
+      telefono TEXT NOT NULL,
+      provincia TEXT,
+      ciudad TEXT,
+      servicios TEXT,
+      mensaje TEXT NOT NULL,
+      cart_items TEXT,
+      cart_weeks TEXT,
+      status TEXT DEFAULT 'PENDING',
+      created_at INTEGER
+    );
   `);
 
   // Migraciones automáticas no destructivas
@@ -413,7 +428,8 @@ let state = {
   devices: [],
   manifestVersion: "v1.0.0",
   customItems: [],
-  users: []
+  users: [],
+  quotes: []
 };
 
 function generateUniquePairingCode() {
@@ -517,6 +533,25 @@ function loadState() {
         }
       } catch (uErr) {}
 
+      try {
+        const quoteRows = sqliteDb.prepare('SELECT * FROM quotes ORDER BY created_at DESC').all() || [];
+        state.quotes = quoteRows.map(q => ({
+          id: q.id,
+          nombre: q.nombre,
+          empresa: q.empresa || '',
+          email: q.email,
+          telefono: q.telefono,
+          provincia: q.provincia || '',
+          ciudad: q.ciudad || '',
+          servicios: q.servicios ? JSON.parse(q.servicios) : [],
+          mensaje: q.mensaje,
+          cartItems: q.cart_items ? JSON.parse(q.cart_items) : [],
+          cartWeeks: q.cart_weeks ? JSON.parse(q.cart_weeks) : {},
+          status: q.status || 'PENDING',
+          createdAt: q.created_at || Date.now()
+        }));
+      } catch (qErr) {}
+
       if (metaVer && metaVer.value) state.manifestVersion = metaVer.value;
       loadedFromSqlite = true;
       console.log(`[STATE] Cargado desde SQLite: ${state.devices.length} pantallas, ${state.customItems.length} anuncios globales.`);
@@ -535,6 +570,7 @@ function loadState() {
       if (data.manifestVersion) state.manifestVersion = data.manifestVersion;
       if (Array.isArray(data.customItems)) state.customItems = data.customItems;
       if (Array.isArray(data.users)) state.users = data.users;
+      if (Array.isArray(data.quotes)) state.quotes = data.quotes;
       console.log(`[STATE] Migrado desde ${STATE_FILE}: ${state.devices.length} dispositivos y ${state.customItems.length} anuncios.`);
       saveState(); // Sincroniza inmediatamente a SQLite
     } catch (err) {
@@ -610,6 +646,22 @@ function saveState() {
           u.id, u.username, u.email || '', u.passwordHash, u.name || '', u.company || '',
           u.role || 'CLIENT', u.phone || '', JSON.stringify(u.assignedDevices || ['*']),
           u.isActive !== false ? 1 : 0, u.createdAt || Date.now()
+        );
+      }
+
+      const insertQuote = sqliteDb.prepare(`
+        INSERT OR REPLACE INTO quotes (
+          id, nombre, empresa, email, telefono, provincia, ciudad,
+          servicios, mensaje, cart_items, cart_weeks, status, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      sqliteDb.exec('DELETE FROM quotes;');
+      for (const q of (state.quotes || [])) {
+        insertQuote.run(
+          q.id, q.nombre || '', q.empresa || '', q.email || '', q.telefono || '',
+          q.provincia || '', q.ciudad || '', JSON.stringify(q.servicios || []),
+          q.mensaje || '', JSON.stringify(q.cartItems || []), JSON.stringify(q.cartWeeks || {}),
+          q.status || 'PENDING', q.createdAt || Date.now()
         );
       }
 
@@ -981,6 +1033,73 @@ const server = http.createServer((req, res) => {
       });
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ success: true, screens }));
+    return;
+  }
+
+  // 1.0.1 RECEPCIÓN PÚBLICA DE COTIZACIONES DESDE LA LANDING
+  if (req.method === 'POST' && url === '/api/v1/public/quotes') {
+    const quoteLimit = isRateLimited(`quote_${clientIp}`, 10, 15 * 60 * 1000);
+    if (quoteLimit.limited) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': String(quoteLimit.retryAfter) });
+      res.end(JSON.stringify({
+        success: false,
+        error: `Demasiadas solicitudes enviadas. Por favor espera ${quoteLimit.retryAfter} segundos.`
+      }));
+      return;
+    }
+
+    parseBody(data => {
+      const nombre = String(data.nombre || '').trim();
+      const empresa = String(data.empresa || '').trim();
+      const email = String(data.email || '').trim();
+      const telefono = String(data.telefono || '').trim();
+      const provincia = String(data.provincia || '').trim();
+      const ciudad = String(data.ciudad || '').trim();
+      const mensaje = String(data.mensaje || '').trim();
+      const servicios = Array.isArray(data.servicios) ? data.servicios.map(s => String(s).trim()).filter(Boolean) : [];
+      const cartItems = Array.isArray(data.cartItems) ? data.cartItems : [];
+      const cartWeeks = data.cartWeeks && typeof data.cartWeeks === 'object' ? data.cartWeeks : {};
+
+      if (!nombre || !/^\S+@\S+\.\S+$/.test(email) || !telefono || !mensaje) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: false,
+          error: "Completa los campos obligatorios: nombre, correo válido, teléfono y requerimiento."
+        }));
+        return;
+      }
+
+      const newQuote = {
+        id: `qt_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`,
+        nombre,
+        empresa,
+        email,
+        telefono,
+        provincia,
+        ciudad,
+        servicios,
+        mensaje,
+        cartItems,
+        cartWeeks,
+        status: 'PENDING',
+        createdAt: Date.now()
+      };
+
+      if (!Array.isArray(state.quotes)) state.quotes = [];
+      state.quotes.unshift(newQuote);
+      saveState();
+
+      console.log(`[QUOTE] Nueva cotización de "${nombre}" (${email}) guardada con ID ${newQuote.id}`);
+      res.writeHead(201, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: true,
+        quote: {
+          id: newQuote.id,
+          status: newQuote.status,
+          createdAt: newQuote.createdAt
+        }
+      }));
+    });
     return;
   }
 
@@ -1446,6 +1565,85 @@ const server = http.createServer((req, res) => {
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: true, message: "Usuario cliente eliminado con éxito." }));
+    });
+    return;
+  }
+
+  // ================= 1.2.1 GESTIÓN DE COTIZACIONES DESDE LA LANDING (ADMIN) =================
+  if (req.method === 'GET' && url === '/api/v1/admin/quotes') {
+    if (!checkAdminAuth(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: "No autorizado." }));
+      return;
+    }
+
+    const list = Array.isArray(state.quotes) ? [...state.quotes].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
+    const pendingCount = list.filter(q => q.status === 'PENDING').length;
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, quotes: list, pendingCount }));
+    return;
+  }
+
+  if (req.method === 'POST' && url === '/api/v1/admin/quotes/status') {
+    if (!checkAdminAuth(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: "No autorizado." }));
+      return;
+    }
+
+    parseBody(data => {
+      const id = String(data.id || '').trim();
+      const status = String(data.status || '').trim().toUpperCase();
+      const allowed = ['PENDING', 'CONTACTED', 'CLOSED'];
+      if (!id || !allowed.includes(status)) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: "ID y estado válido (PENDING, CONTACTED, CLOSED) requeridos." }));
+        return;
+      }
+
+      const target = (state.quotes || []).find(q => q.id === id);
+      if (!target) {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: "Cotización no encontrada." }));
+        return;
+      }
+
+      target.status = status;
+      saveState();
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, quote: target }));
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && url === '/api/v1/admin/quotes/delete') {
+    if (!checkAdminAuth(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: "No autorizado." }));
+      return;
+    }
+
+    parseBody(data => {
+      const id = String(data.id || '').trim();
+      if (!id) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: "ID de cotización requerido." }));
+        return;
+      }
+
+      const prevLen = (state.quotes || []).length;
+      state.quotes = (state.quotes || []).filter(q => q.id !== id);
+      if (state.quotes.length === prevLen) {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: "Cotización no encontrada." }));
+        return;
+      }
+
+      saveState();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true }));
     });
     return;
   }
