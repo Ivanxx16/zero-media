@@ -4,7 +4,7 @@
    ========================================================== */
 :root{
   --bg:#0A0B0E;--bg2:#111318;--card:#15171D;--line:#24272F;--mut:#8B8F99;--soft:#C9CCD3;
-  --paper:#F4F3EF;--ink:#0A0B0E;--line-l:#E1E0DA;--mut-l:#73736D;
+  --paper:#F4F3EF;--ink:#0A0B0E;--line-l:#C8C5BD;--mut-l:#2E3038;
   --acc:#FF8A1F;--ok:#3DDC84;
   --h:'Inter Tight',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
   --e:cubic-bezier(.22,1,.36,1);
@@ -12,15 +12,15 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--b);background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+body{font-family:var(--b);font-weight:500;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .wrap{width:100%;max-width:clamp(1280px,88vw,1760px);margin:0 auto;padding:0 var(--pad)}
-.lbl{font:600 11px var(--h);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font:600 13px var(--h);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .4s var(--e),color .4s var(--e),border-color .4s var(--e),transform .4s var(--e)}
+.lbl{font:700 11.5px var(--h);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font:700 13px var(--h);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background .4s var(--e),color .4s var(--e),border-color .4s var(--e),transform .4s var(--e)}
 .btn:active{transform:scale(.97)}
 .btn-a{background:var(--acc);color:#111}.btn-a:hover{background:#ffa64d}
 .btn-w{background:#fff;color:#111}.btn-w:hover{background:#e9e9e6}
@@ -39,14 +39,15 @@ button{background:none;border:none;cursor:pointer}
 .nav.hide{transform:translateY(-100%)}
 .nav.solid{background:rgba(10,11,14,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .nav .wrap{max-width:1560px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
-.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--h);letter-spacing:-.02em;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px var(--h);letter-spacing:-.02em;white-space:nowrap}
 .logo i{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,var(--acc),#F6BE3B,#2F6BFF,var(--acc));position:relative;flex:none}
 .logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
-.links{display:flex;gap:34px;font:500 14px var(--h)}
-.links a{color:rgba(255,255,255,.7);transition:color .4s var(--e)}
+.nav .logo{font-size:21px}
+.links{display:flex;gap:32px;font:700 16px var(--h)}
+.links a{color:rgba(255,255,255,.85);transition:color .4s var(--e)}
 .links a:hover,.links a.on{color:#fff}
 .nav .end{display:flex;justify-content:flex-end;align-items:center;gap:12px}
-.nav .btn{height:40px;padding:0 18px;font-size:12px}
+.nav .btn{height:40px;padding:0 20px;font-size:13.5px;font-weight:800}
 .burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);place-items:center}
 .burger span{width:14px;height:1.5px;background:#fff;box-shadow:0 4.5px 0 #fff,0 -4.5px 0 #fff}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--bg);padding:20px var(--pad);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s var(--e)}
@@ -114,7 +115,7 @@ button{background:none;border:none;cursor:pointer}
 .nm{transition:color .5s var(--e),background-color .5s var(--e)}
 /* las palabras grandes toman los colores de la escena (como en la referencia) */
 .word.lt .clip>span{color:var(--c1)}
-.word{position:absolute;left:0;right:0;z-index:0;text-align:center;font:700 min(9vw,13vh,155px)/.82 var(--h);letter-spacing:-.055em;word-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--ink);pointer-events:none;will-change:transform}
+.word{position:absolute;left:0;right:0;z-index:0;text-align:center;font:800 min(9vw,13vh,155px)/.82 var(--h);letter-spacing:-.05em;word-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--ink);pointer-events:none;will-change:transform}
 .word span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--e)}
 .word .clip{display:block;overflow:hidden;padding:.04em 0}
 .loaded .word span{transform:none}
@@ -411,7 +412,7 @@ button{background:none;border:none;cursor:pointer}
 .nav.ink{color:var(--ink)}
 .nav.ink.solid{background:rgba(244,243,239,.88)}
 .nav.ink .wrap{color:var(--ink)}
-.nav.ink .links a{color:rgba(10,11,14,.62)}.nav.ink .links a:hover{color:var(--ink)}
+.nav.ink .links a{color:#0A0B0E}.nav.ink .links a:hover,.nav.ink .links a.on{color:#000}
 .nav.ink .logo i::after{background:var(--paper)}
 .nav.ink .burger{border-color:rgba(10,11,14,.25)}.nav.ink .burger span{background:var(--ink);box-shadow:0 4.5px 0 var(--ink),0 -4.5px 0 var(--ink)}
 /* configurador */
@@ -1003,7 +1004,7 @@ body.hasfab .toast{bottom:92px}
 /* ================= COBERTURA ================= */
 .cov{padding:clamp(64px,7vw,112px) 0;background:var(--bg)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(44px,6vw,80px);flex-wrap:wrap}
-.head h2{font:600 clamp(40px,5.6vw,84px)/.96 var(--h);letter-spacing:-.045em}
+.head h2{font:700 clamp(40px,5.6vw,84px)/.96 var(--h);letter-spacing:-.04em}
 .head h2 em{font-style:normal;color:var(--mut)}
 .head p{max-width:340px;color:var(--mut)}
 .covgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:stretch}
