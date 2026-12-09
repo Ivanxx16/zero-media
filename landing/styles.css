@@ -49,7 +49,7 @@ button{background:none;border:none;cursor:pointer}
 .links a{color:rgba(255,255,255,.52);transition:color .4s var(--e)}
 .links a:hover,.links a.on{color:#fff}
 .nav .end{display:flex;justify-content:flex-end;align-items:center;gap:12px}
-.nav .btn{height:40px;padding:0 20px;font-size:13.5px;font-weight:800}
+.nav .btn{height:50px;padding:0 28px;font-size:15.5px;font-weight:800}
 .burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);place-items:center}
 .burger span{width:14px;height:1.5px;background:#fff;box-shadow:0 4.5px 0 #fff,0 -4.5px 0 #fff}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--bg);padding:20px var(--pad);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s var(--e)}
@@ -749,10 +749,10 @@ button{background:none;border:none;cursor:pointer}
 .qok{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#0A0B0E;display:grid;place-items:center;transform:scale(.6);transition:transform .6s var(--e)}
 .qok svg{width:34px;height:34px}.qdone.on .qok{transform:none}
 /* carrito */
-.cartbtn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-right:8px;color:inherit;border:1px solid currentColor;border-color:rgba(127,127,127,.35);transition:border-color .3s,transform .3s var(--e)}
+.cartbtn{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;margin-right:8px;color:inherit;border:1.5px solid currentColor;border-color:rgba(127,127,127,.45);transition:border-color .3s,transform .3s var(--e)}
 .cartbtn:hover{border-color:currentColor;transform:translateY(-1px)}
-.cartbtn svg{width:20px;height:20px}
-.cartbtn .n-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;font-size:10px;background:var(--acc);color:#0A0B0E}
+.cartbtn svg{width:24px;height:24px}
+.cartbtn .n-badge{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;font-size:11px;font-weight:800;background:var(--acc);color:#0A0B0E}
 .nav .cartbtn{display:inline-grid}
 .cfab{position:fixed;right:20px;bottom:20px;z-index:60;transform:translateY(140%);transition:transform .6s var(--e)}
 .cfab.on{transform:none}
