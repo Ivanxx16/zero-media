@@ -2,68 +2,65 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
 :root {
-  /* ================= ZERO MEDIA — BROADCAST STUDIO & SIGNAGE PALETTE ================= */
-  /* Obsidian Studio Canvas (Fondo oscuro sólido, casi negro azulado #0A0E1A) */
-  --bg-app: #0A0E1A;           /* Fondo oscuro sólido #0A0E1A */
-  --bg-sidebar: #0B101E;       /* Barra lateral negro azulado */
-  --bg-topbar: #0B101E;        /* Cabecera de control negro azulado */
-  --bg-card: #101626;          /* Superficie de tarjeta / rack multimedia */
-  --bg-card-hover: #151D33;    /* Hover de tarjeta */
-  --bg-surface: #131A2B;       /* Superficie elevada / fondos de inputs / contenedores */
-  --bg-input: #0D1220;         /* Fondo de campos de formulario */
+  /* ================= ZERO MEDIA — PALETA UNIFICADA RAMA FELIX ================= */
+  --bg-app: #0A0B0E;           /* Fondo oscuro de estudio #0A0B0E */
+  --bg-sidebar: #111318;       /* Barra lateral #111318 */
+  --bg-topbar: #111318;        /* Cabecera de control #111318 */
+  --bg-card: #15171D;          /* Superficie de tarjeta #15171D */
+  --bg-card-hover: #1C1F27;    /* Hover de tarjeta */
+  --bg-surface: #15171D;       /* Superficie elevada */
+  --bg-input: #0A0B0E;         /* Fondo de campos de formulario */
 
-  /* Hairline Precision Borders (Bordes milimétricos de hardware broadcast) */
-  --border-subtle: #1F2536;    /* Borde normal suave */
-  --border-strong: #2D374D;    /* Borde destacado / divisores */
-  --border-focus: #3B82F6;     /* Borde activo */
-  --border-specular: rgba(255, 255, 255, 0.06); /* Reflejo sutil superior */
+  /* Bordes sutiles de marca */
+  --border-subtle: #24272F;    /* Borde normal */
+  --border-strong: #343844;    /* Borde destacado / divisores */
+  --border-focus: #FF8A1F;     /* Borde activo naranja felix */
+  --border-specular: rgba(255, 255, 255, 0.06);
 
-  /* Broadcast Functional Accents */
-  --primary: #2563EB;          /* Azul de interfaz de control broadcast */
-  --primary-hover: #1D4ED8;
-  --primary-light: #60A5FA;
-  --primary-subtle: rgba(37, 99, 235, 0.14);
+  /* Acentos de marca felix */
+  --primary: #FF8A1F;          /* Naranja principal de marca Zero Media */
+  --primary-hover: #FFA64D;
+  --primary-light: #FFB366;
+  --primary-subtle: rgba(255, 138, 31, 0.14);
 
-  --status-online: #10B981;     /* Pantalla En Línea / Señal OK / Aprobado */
-  --status-online-bg: rgba(16, 185, 129, 0.12);
-  --status-warning: #F59E0B;   /* Tarifas comerciales / Moderación / Cupos */
-  --status-warning-bg: rgba(245, 158, 11, 0.12);
-  --status-danger: #EF4444;    /* ON AIR / Standby / Alerta / Offline */
-  --status-danger-bg: rgba(239, 68, 68, 0.12);
+  --status-online: #3DDC84;     /* Verde activo de marca felix */
+  --status-online-bg: rgba(61, 220, 132, 0.14);
+  --status-warning: #F6BE3B;
+  --status-warning-bg: rgba(246, 190, 59, 0.14);
+  --status-danger: #EF4444;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
 
-  --success: #10B981;          /* Esmeralda corporativo para clientes y estado OK */
-  --success-hover: #059669;
-  --success-subtle: rgba(16, 185, 129, 0.14);
+  --success: #3DDC84;
+  --success-hover: #2BC46E;
+  --success-subtle: rgba(61, 220, 132, 0.14);
 
-  --live-emerald: #10B981;
+  --live-emerald: #3DDC84;
   --on-air-red: #EF4444;
-  --commercial-amber: #F59E0B;
-  --broadcast-purple: #8B5CF6;
+  --commercial-amber: #FF8A1F;
+  --broadcast-purple: #FF8A1F;
 
-  /* Studio Typography Colors */
-  --text-main: #FFFFFF;        /* Títulos y datos primarios en blanco absoluto */
-  --text-primary: #FFFFFF;     /* Alias primario */
-  --text-secondary: #CBD5E1;   /* Textos de cuerpo y etiquetas secundarias */
-  --text-muted: #8E9BAE;       /* Metadatos, especificaciones técnicas y descripciones */
-  --text-dim: #556277;         /* Textos atenuados, marcas de agua, placeholders */
+  /* Tipografías de marca felix */
+  --text-main: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C9CCD3;
+  --text-muted: #8B8F99;
+  --text-dim: #6B6F79;
 
-  /* Tipografías */
-  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
 
-  /* Dimensiones y radios refinados */
+  /* Dimensiones y radios */
   --sidebar-width: 250px;
-  --radius-xs: 3px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
-  /* Sombras técnicas calibradas para pantallas oscuras */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -101,7 +98,7 @@ body {
 /* ================= SIDEBAR ================= */
 .sidebar {
   width: var(--sidebar-width);
-  background: rgba(11, 16, 30, 0.90);
+  background: rgba(17, 19, 24, 0.90);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-right: 1px solid rgba(255, 255, 255, 0.06);
@@ -177,9 +174,9 @@ body {
 
 .nav-item.active {
   color: #FFF;
-  background: rgba(37, 99, 235, 0.12);
-  border-left-color: var(--primary);
-  font-weight: 600;
+  background: rgba(255, 138, 31, 0.14);
+  border-left-color: #FF8A1F;
+  font-weight: 700;
 }
 
 .nav-item .icon {
@@ -201,9 +198,10 @@ body {
 }
 
 .nav-item.active .badge-counter {
-  background: var(--primary);
-  color: #FFF;
-  border-color: var(--primary);
+  background: #FF8A1F;
+  color: #0A0B0E;
+  font-weight: 800;
+  border-color: #FF8A1F;
 }
 
 .sidebar-footer {
@@ -287,7 +285,7 @@ body {
   height: 60px;
   padding: 0 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(11, 16, 30, 0.86);
+  background: rgba(17, 19, 24, 0.86);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
@@ -362,15 +360,18 @@ body {
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: #FFF;
-  border-color: #1D4ED8;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  background: #FF8A1F;
+  color: #0A0B0E;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  border-color: #FF8A1F;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
+  background: #FFA64D;
+  border-color: #FFA64D;
 }
 
 .btn-secondary {
@@ -506,7 +507,7 @@ body {
   gap: 6px;
   background: var(--primary-subtle);
   color: var(--primary-light);
-  border: 1px solid rgba(37, 99, 235, 0.35);
+  border: 1px solid rgba(255, 138, 31, 0.35);
   padding: 4px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.72rem;
@@ -1185,7 +1186,7 @@ body {
 
 .upload-drop-content:hover, .upload-drop-content.dragover {
   border-color: var(--primary);
-  background: rgba(37, 99, 235, 0.05);
+  background: rgba(255, 138, 31, 0.05);
 }
 
 .supported-formats-pills {
@@ -1204,9 +1205,9 @@ body {
 }
 
 .format-video {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60A5FA;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(255, 138, 31, 0.15);
+  color: #FFB366;
+  border: 1px solid rgba(255, 138, 31, 0.3);
 }
 
 .format-image {
@@ -1787,9 +1788,10 @@ body {
 }
 
 .btn-time-pill.active {
-  background: #2563EB !important;
-  border-color: #1D4ED8 !important;
-  color: #ffffff !important;
+  background: #FF8A1F !important;
+  border-color: #FFA64D !important;
+  color: #0A0B0E !important;
+  font-weight: 700;
   box-shadow: var(--shadow-sm);
 }
 
@@ -1807,9 +1809,10 @@ body {
 }
 
 .btn-time-pill.mini.active {
-  background: #2563EB !important;
-  border-color: #1D4ED8 !important;
-  color: #ffffff !important;
+  background: #FF8A1F !important;
+  border-color: #FFA64D !important;
+  color: #0A0B0E !important;
+  font-weight: 700;
   box-shadow: none;
 }
 
@@ -2038,9 +2041,9 @@ body {
 }
 
 .device-slots-badge {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60A5FA;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(255, 138, 31, 0.15);
+  color: #FFB366;
+  border: 1px solid rgba(255, 138, 31, 0.3);
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.76rem;
@@ -2553,7 +2556,7 @@ body {
   min-height: calc(100vh - 110px);
 }
 
-/* Fondo oscuro sólido, casi negro azulado (#0A0E1A) para todo el viewport */
+/* Fondo oscuro sólido, casi negro azulado (#0A0B0E) para todo el viewport */
 .signage-backdrop {
   position: fixed;
   inset: 0;
@@ -2562,7 +2565,7 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  background-color: #0A0E1A;
+  background-color: #0A0B0E;
 }
 
 /* Solo acento de luz muy sutil detrás del título: glow radial azul al 15-20% de opacidad */
@@ -2574,7 +2577,7 @@ body {
   width: 960px;
   height: 620px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.18) 0%, rgba(29, 78, 216, 0.08) 45%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255, 138, 31, 0.18) 0%, rgba(255, 138, 31, 0.08) 45%, transparent 70%);
   filter: blur(60px);
   pointer-events: none;
 }
@@ -2588,7 +2591,7 @@ body {
   width: 700px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.16) 0%, rgba(37, 99, 235, 0.05) 50%, transparent 75%);
+  background: radial-gradient(ellipse at center, rgba(255, 138, 31, 0.16) 0%, rgba(255, 138, 31, 0.05) 50%, transparent 75%);
   filter: blur(48px);
   pointer-events: none;
   z-index: 0;
