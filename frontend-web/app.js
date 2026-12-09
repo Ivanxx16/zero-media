@@ -169,6 +169,67 @@ document.addEventListener('DOMContentLoaded', () => {
   // Toast Container
   const toastContainer = document.getElementById('toast-container');
 
+  // Íconos de línea (sin emojis) para los botones de cada pantalla
+  const ZM_SVG = (p) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ZM_ICONS = {
+    power: ZM_SVG('<path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/>'),
+    settings: ZM_SVG('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+    alert: ZM_SVG('<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'),
+    sync: ZM_SVG('<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/>'),
+    eye: ZM_SVG('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+    lock: ZM_SVG('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+    up: ZM_SVG('<path d="M6 15l6-6 6 6"/>'),
+    down: ZM_SVG('<path d="M6 9l6 6 6-6"/>'),
+    zoom: ZM_SVG('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+    trash: ZM_SVG('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>')
+  };
+
+  // ================= DISTRIBUCIÓN DEL PANEL (solo cambia la ubicación de elementos existentes) =================
+  // - "Vincular Pantalla TV" pasa al encabezado de Pantallas en Vivo
+  // - "Desvincular / Pedir Código" pasa al menú lateral, debajo de Publicidad General
+  // - El perfil (AD · Administrador · Control Maestro) pasa a la barra superior y al hacer clic muestra "Cerrar Sesión"
+  (function reorganizarPanel() {
+    const btnPair = document.getElementById('btn-open-pairing-modal');
+    const devicesActions = document.querySelector('#view-devices .section-actions');
+    if (btnPair && devicesActions) devicesActions.appendChild(btnPair);
+
+    const btnRevoke = document.getElementById('btn-revoke-session');
+    const navGlobalAds = document.getElementById('nav-global-ads');
+    if (btnRevoke && navGlobalAds) {
+      btnRevoke.classList.add('nav-revoke-item');
+      navGlobalAds.insertAdjacentElement('afterend', btnRevoke);
+    }
+
+    const profile = document.getElementById('sidebar-user-profile');
+    const btnLogout = document.getElementById('btn-sidebar-logout');
+    const topbarRight = document.querySelector('.topbar-right');
+    if (profile && topbarRight) {
+      const menu = document.createElement('div');
+      menu.className = 'zm-profile-menu';
+      menu.id = 'zm-profile-menu';
+      const dropdown = document.createElement('div');
+      dropdown.className = 'zm-profile-dropdown';
+      profile.setAttribute('role', 'button');
+      profile.setAttribute('tabindex', '0');
+      profile.setAttribute('title', 'Cuenta');
+      menu.appendChild(profile);
+      if (btnLogout) dropdown.appendChild(btnLogout);
+      menu.appendChild(dropdown);
+      topbarRight.appendChild(menu);
+      const toggle = (e) => {
+        e.stopPropagation();
+        if (!currentUser) return;
+        menu.classList.toggle('open');
+      };
+      profile.addEventListener('click', toggle);
+      profile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
+      if (btnLogout) btnLogout.addEventListener('click', () => menu.classList.remove('open'));
+    }
+    const sidebarFooter = document.getElementById('sidebar-footer');
+    if (sidebarFooter) sidebarFooter.style.display = 'none';
+  })();
+
   // ================= 3. FUNCIONES DE PERSISTENCIA Y SINCRONIZACIÓN =================
   // Detección multi-host infalible (soporta file://, localhost, 127.0.0.1, LiveServer o IP de red local)
   function getApiCandidateBases() {
@@ -337,6 +398,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentUser) {
       // Una vez logueado, ocultar la página de bienvenida Zero Media del menú lateral
       if (navWelcome) navWelcome.style.display = 'none';
+      // Con sesión iniciada no se muestra el enlace a la Landing Informativa
+      const navLandingHub = document.getElementById('nav-landing-hub');
+      if (navLandingHub) navLandingHub.style.display = 'none';
 
       // Al loguearse (como Admin o como Usuario), mostrar siempre el botón de cerrar sesión en el sidebar
       logoutButtons.forEach(b => {
@@ -387,6 +451,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       // Modo visitante antes del registro / login: mostrar página de bienvenida Zero Media
       if (navWelcome) navWelcome.style.display = 'flex';
+      const navLandingHubVisitor = document.getElementById('nav-landing-hub');
+      if (navLandingHubVisitor) navLandingHubVisitor.style.display = 'flex';
 
       if (roleIcon) roleIcon.textContent = '👋';
       if (displayName) displayName.textContent = 'Visitante';
@@ -450,6 +516,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showToast(message, borderColor = '#2563EB') {
     if (!toastContainer) return;
+    // Notificaciones en texto plano (sin emojis)
+    message = String(message).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s{2,}/g, ' ').trim();
     const toast = document.createElement('div');
     toast.className = 'toast';
     toast.style.borderColor = borderColor;
@@ -565,8 +633,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ================= 5. VISTA 1: RENDER DE PANTALLAS EN VIVO =================
+
   function renderDevices() {
     if (!devicesContainer) return;
+    // Antes de limpiar la lista, devolver "Vincular Pantalla TV" al encabezado para no perderlo
+    const btnPairKeep = document.getElementById('btn-open-pairing-modal');
+    const headerActionsKeep = document.querySelector('#view-devices .section-actions');
+    if (btnPairKeep && headerActionsKeep && devicesContainer.contains(btnPairKeep)) headerActionsKeep.appendChild(btnPairKeep);
     devicesContainer.innerHTML = '';
 
     const pairedDevices = devices.filter(d => d.isPaired);
@@ -574,22 +647,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pairedDevices.length === 0) {
       devicesContainer.innerHTML = `
         <div class="empty-devices-state" style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 620px; margin: 30px auto;">
-          <div style="font-size: 3rem; margin-bottom: 12px;">📺 ✨</div>
-          <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h4>
+                    <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0 auto 20px;">
             Abre la app <strong>0Media Signage</strong> en tu televisor o celular. Verás un <strong>código único de 6 caracteres</strong> en pantalla. Haz clic en el botón de abajo para autorizarla e iniciar el control independiente.
           </p>
-          <button class="btn btn-primary" id="btn-empty-add-screen" style="padding: 12px 24px; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
-            <span>➕</span> Vincular Mi Primera Pantalla
-          </button>
+          <div class="empty-devices-actions" id="empty-devices-actions"></div>
         </div>
       `;
-      const btnEmptyAdd = document.getElementById('btn-empty-add-screen');
-      if (btnEmptyAdd) {
-        btnEmptyAdd.addEventListener('click', () => openPairingModal());
-      }
+      // Sin pantallas: el botón "Vincular Pantalla TV" se muestra debajo de este mensaje
+      const emptyActions = document.getElementById('empty-devices-actions');
+      const btnPairEmpty = document.getElementById('btn-open-pairing-modal');
+      if (emptyActions && btnPairEmpty) emptyActions.appendChild(btnPairEmpty);
       return;
     }
+
+    // Con pantallas: el botón vuelve al encabezado, junto a "Refrescar Pantallas"
+    const headerActions = document.querySelector('#view-devices .section-actions');
+    const btnPairHeader = document.getElementById('btn-open-pairing-modal');
+    if (headerActions && btnPairHeader && btnPairHeader.parentElement !== headerActions) headerActions.appendChild(btnPairHeader);
 
     pairedDevices.forEach(device => {
       const card = document.createElement('div');
@@ -604,8 +679,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mediaPreviewHtml = `
           <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;text-align:center;padding:14px;background:#0f172a;">
             <div>
-              <div style="font-size:2rem;margin-bottom:6px;">📺</div>
-              <strong style="color:#FFF;">Sin Anuncios</strong>
+                            <strong style="color:#FFF;">Sin Anuncios</strong>
               <div style="font-size:0.75rem;margin-top:4px;">Haz clic en 'Editar Publicidad' para subir una foto</div>
             </div>
           </div>
@@ -634,12 +708,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="device-card-header">
           <div class="device-card-title-group">
             <div class="device-name">${device.name}</div>
-            <div class="device-location">📍 ${device.location}</div>
+            <div class="device-location">${device.location}</div>
             <div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center;">
-              <span class="device-tariff-badge">💵 ${device.tariff || '$50.00 / mes'}</span>
-              <span class="device-slots-badge">📊 Cupos: ${(device.items || []).length} / ${device.maxSlots || 10}</span>
-              ${device.operatingHours && device.operatingHours.enabled ? `<span class="schedule-pill" title="Horario programado: ${device.operatingHours.turnOnTime} a ${device.operatingHours.turnOffTime}">⏰ ${device.operatingHours.turnOnTime} - ${device.operatingHours.turnOffTime}</span>` : ''}
-              ${isAdmin ? `<span class="device-user-badge" style="font-size:0.75rem; background:rgba(99,102,241,0.18); color:#A5B4FC; padding:2px 8px; border-radius:12px; border:1px solid rgba(99,102,241,0.3);">👤 Acceso: <strong>${device.tvUser || 'Solo Admin'}</strong></span>` : ''}
+              <span class="device-tariff-badge">${device.tariff || '$50.00 / mes'}</span>
+              <span class="device-slots-badge">Cupos: ${(device.items || []).length} / ${device.maxSlots || 10}</span>
+              ${device.operatingHours && device.operatingHours.enabled ? `<span class="schedule-pill" title="Horario programado: ${device.operatingHours.turnOnTime} a ${device.operatingHours.turnOffTime}">${device.operatingHours.turnOnTime} - ${device.operatingHours.turnOffTime}</span>` : ''}
+              ${isAdmin ? `<span class="device-user-badge" style="font-size:0.75rem; background:rgba(99,102,241,0.18); color:#A5B4FC; padding:2px 8px; border-radius:12px; border:1px solid rgba(99,102,241,0.3);">Acceso: <strong>${device.tvUser || 'Solo Admin'}</strong></span>` : ''}
             </div>
           </div>
           ${statusBadgeHtml}
@@ -675,14 +749,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="device-card-footer">
           <button class="btn btn-primary btn-manage-campaign" data-id="${device.id}" title="Añadir videos, fotos o GIFs a este televisor">
-            <span>🎬</span> Publicidad (${device.items.length})
+            Publicidad (${device.items.length})
           </button>
           <div class="device-secondary-btns">
-            ${isAdmin ? `<button class="btn btn-secondary btn-power-device" data-id="${device.id}" title="Control de Pantalla (Suspender / Despertar)">🌙</button>` : ''}
-            ${isAdmin ? `<button class="btn btn-secondary btn-edit-device-settings" data-id="${device.id}" title="Configurar Tarifa, Horarios y Pantalla">⚙️</button>` : ''}
-            <button class="btn btn-secondary btn-alert-device" data-id="${device.id}" title="Enviar mensaje de alerta">📢</button>
-            <button class="btn btn-secondary btn-sync-device" data-id="${device.id}" title="Sincronizar ahora">🔄</button>
-            ${isAdmin ? `<button class="btn btn-danger btn-revoke-device" data-id="${device.id}" title="Desvincular">🗑️</button>` : ''}
+            ${isAdmin ? `<button class="btn btn-secondary btn-power-device" data-id="${device.id}" title="Control de Pantalla (Suspender / Despertar)">${ZM_ICONS.power}</button>` : ''}
+            ${isAdmin ? `<button class="btn btn-secondary btn-edit-device-settings" data-id="${device.id}" title="Configurar Tarifa, Horarios y Pantalla">${ZM_ICONS.settings}</button>` : ''}
+            <button class="btn btn-secondary btn-alert-device" data-id="${device.id}" title="Enviar mensaje de alerta">${ZM_ICONS.alert}</button>
+            <button class="btn btn-secondary btn-sync-device" data-id="${device.id}" title="Sincronizar ahora">${ZM_ICONS.sync}</button>
+            ${isAdmin ? `<button class="btn btn-danger btn-revoke-device" data-id="${device.id}" title="Desvincular">${ZM_ICONS.trash}</button>` : ''}
           </div>
         </div>
       `;
@@ -816,13 +890,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tvPlaylistItemsContainer) {
         tvPlaylistItemsContainer.innerHTML = `
           <div style="text-align: center; padding: 50px 20px; background: var(--bg-card); border-radius: 16px; border: 1px dashed var(--border-subtle);">
-            <div style="font-size: 2.8rem; margin-bottom: 12px;">📺 🔒</div>
-            <h5 style="color: #FFF; font-size: 1.15rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h5>
+                        <h5 style="color: #FFF; font-size: 1.15rem; margin-bottom: 8px;">No hay pantallas vinculadas todavía</h5>
             <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 480px; margin: 0 auto 18px;">
               Primero vincula tu televisor o celular con su código de 6 caracteres para poder subir fotos y videos a su programación exclusiva.
             </p>
             <button class="btn btn-primary" id="btn-empty-link-screen-pl" style="padding: 10px 20px; font-size: 0.9rem;">
-              <span>🔗</span> Vincular Pantalla Ahora
+              Vincular Pantalla Ahora
             </button>
           </div>
         `;
@@ -833,8 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
         simulatorMediaContainer.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;text-align:center;padding:20px;">
             <div>
-              <div style="font-size:2.5rem;margin-bottom:8px;">📱 📺</div>
-              <strong style="color:#FFF;">Esperando Pantalla</strong>
+                            <strong style="color:#FFF;">Esperando Pantalla</strong>
               <div style="font-size:0.75rem;margin-top:4px;color:#94a3b8;">Vincula un dispositivo para ver su emisión aquí</div>
             </div>
           </div>
@@ -848,7 +920,7 @@ document.addEventListener('DOMContentLoaded', () => {
     devices.forEach(dev => {
       const opt = document.createElement('option');
       opt.value = dev.id;
-      opt.textContent = `📺 ${dev.name} (${dev.items.length} anuncios) — ${dev.location}`;
+      opt.textContent = `${dev.name} (${dev.items.length} anuncios) — ${dev.location}`;
       if (dev.id === currentSelectedTvId) {
         opt.selected = true;
       }
@@ -861,7 +933,7 @@ document.addEventListener('DOMContentLoaded', () => {
       devices.forEach(dev => {
         const chip = document.createElement('div');
         chip.className = `tv-chip ${dev.id === currentSelectedTvId ? 'active' : ''}`;
-        chip.innerHTML = `<span>📺</span> <span>${dev.name.split('—')[0].trim()}</span> <span style="font-size: 0.72rem; opacity: 0.8; font-family: var(--font-mono);">(${dev.items.length})</span>`;
+        chip.innerHTML = `<span>${dev.name.split('—')[0].trim()}</span> <span style="font-size: 0.72rem; opacity: 0.8; font-family: var(--font-mono);">(${dev.items.length})</span>`;
         chip.addEventListener('click', () => {
           if (currentSelectedTvId !== dev.id) {
             currentPlaylistClientFilter = 'all';
@@ -882,7 +954,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tvBannerName) tvBannerName.textContent = currentDevice.name;
       if (tvBannerMeta) {
         tvBannerMeta.innerHTML = `
-          <span>📍 ${currentDevice.location}</span>
+          <span>${currentDevice.location}</span>
           <span>• IP: ${currentDevice.ip}</span>
           <span>• Código de Vinculación: <strong style="color:var(--primary); font-family:var(--font-mono); font-size:1rem;">${currentDevice.pairingCode || 'A7X9K2'}</strong></span>
         `;
@@ -933,10 +1005,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (playlistClientFilters) playlistClientFilters.style.display = 'none';
       tvPlaylistItemsContainer.innerHTML = `
         <div style="text-align: center; padding: 40px; background: var(--bg-card); border-radius: 16px; border: 1px dashed var(--border-subtle);">
-          <div style="font-size: 2.2rem; margin-bottom: 10px;">📭</div>
-          <h5 style="color: #FFF; font-size: 1.1rem; margin-bottom: 6px;">Este televisor no tiene anuncios programados</h5>
+                    <h5 style="color: #FFF; font-size: 1.1rem; margin-bottom: 6px;">Este televisor no tiene anuncios programados</h5>
           <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 440px; margin: 0 auto 16px;">
-            Haz clic en <strong>"📂 Seleccionar Videos o Fotos"</strong> a la izquierda o arrastra tus imágenes para comenzar la transmisión en carrusel en esta pantalla.
+            Haz clic en <strong>"Seleccionar Videos o Fotos"</strong> a la izquierda o arrastra tus imágenes para comenzar la transmisión en carrusel en esta pantalla.
           </p>
         </div>
       `;
@@ -985,7 +1056,7 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.style.borderColor = cl.theme.border;
           btn.style.color = cl.theme.text;
         }
-        btn.innerHTML = `<span class="client-filter-dot" style="background:${cl.theme.border};"></span>👤 ${cl.displayName} <span class="client-filter-count" style="background:${cl.theme.badgeBg}; color:${cl.theme.text};">${cl.count}</span>`;
+        btn.innerHTML = `<span class="client-filter-dot" style="background:${cl.theme.border};"></span>${cl.displayName} <span class="client-filter-count" style="background:${cl.theme.badgeBg}; color:${cl.theme.text};">${cl.count}</span>`;
         btn.addEventListener('click', () => {
           currentPlaylistClientFilter = cl.key;
           applyClientFilter();
@@ -1052,11 +1123,11 @@ document.addEventListener('DOMContentLoaded', () => {
       // Estado de moderación / emisión
       let statusBadgeHtml = '';
       if (item.approvalStatus === 'PENDING') {
-        statusBadgeHtml = `<span class="badge-status-pill pending">⏳ Pendiente de Aprobación</span>`;
+        statusBadgeHtml = `<span class="badge-status-pill pending">Pendiente de Aprobación</span>`;
       } else if (item.approvalStatus === 'REJECTED') {
-        statusBadgeHtml = `<span class="badge-status-pill rejected" title="${item.rejectionReason || 'Rechazado por administración'}">❌ Rechazado</span>`;
+        statusBadgeHtml = `<span class="badge-status-pill rejected" title="${item.rejectionReason || 'Rechazado por administración'}">Rechazado</span>`;
       } else {
-        statusBadgeHtml = `<span class="badge-status-pill ${isBlocked ? 'blocked' : 'active'}">${isBlocked ? '🔒 Pausado / Oculto' : '🟢 Al Aire'}</span>`;
+        statusBadgeHtml = `<span class="badge-status-pill ${isBlocked ? 'blocked' : 'active'}">${isBlocked ? 'Pausado / Oculto' : 'Al Aire'}</span>`;
       }
 
       // Vigencia / Contrato
@@ -1064,9 +1135,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (item.validTo) {
         const todayStr = new Date().toISOString().split('T')[0];
         const isExpired = todayStr > item.validTo;
-        contractBadge = `<span class="badge-contract-dates ${isExpired ? 'expired' : ''}">📅 ${item.validFrom ? item.validFrom + ' al ' : 'Hasta '}${item.validTo}${isExpired ? ' (VENCIDO)' : ''}</span>`;
+        contractBadge = `<span class="badge-contract-dates ${isExpired ? 'expired' : ''}">${item.validFrom ? item.validFrom + ' al ' : 'Hasta '}${item.validTo}${isExpired ? ' (VENCIDO)' : ''}</span>`;
       } else if (item.validFrom) {
-        contractBadge = `<span class="badge-contract-dates">📅 Desde ${item.validFrom}</span>`;
+        contractBadge = `<span class="badge-contract-dates">Desde ${item.validFrom}</span>`;
       }
 
       // Fila de moderación para Administrador
@@ -1075,10 +1146,10 @@ document.addEventListener('DOMContentLoaded', () => {
         moderationRowHtml = `
           <div class="item-moderation-row">
             <button class="btn-approve-ad" data-id="${item.id}" data-tvid="${device.id}">
-              <span>✅</span> Aprobar Anuncio
+              Aprobar Anuncio
             </button>
             <button class="btn-reject-ad" data-id="${item.id}" data-tvid="${device.id}">
-              <span>❌</span> Rechazar
+              Rechazar
             </button>
           </div>
         `;
@@ -1102,9 +1173,9 @@ document.addEventListener('DOMContentLoaded', () => {
             ${statusBadgeHtml}
             <span class="badge-client-owner" style="background:${theme.badgeBg}; color:${theme.text}; border:1px solid ${theme.border}; box-shadow: 0 0 6px ${theme.glow};">
               <span class="client-color-dot" style="background:${theme.border};"></span>
-              👤 ${clientLabel}
+              ${clientLabel}
             </span>
-            <span class="badge-play-count" title="Total de emisiones registradas por la app en la TV">📊 ${item.playCount || 0} emisiones</span>
+            <span class="badge-play-count" title="Total de emisiones registradas por la app en la TV">${item.playCount || 0} emisiones</span>
             ${contractBadge}
           </div>
 
@@ -1116,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <!-- Selector de Permanencia por Anuncio: 15 seg, 30 seg, 1 min -->
           <div class="item-duration-row">
-            <span class="item-duration-label">⏱️ Permanencia:</span>
+            <span class="item-duration-label">Permanencia:</span>
             <div class="duration-preset-pills duration-card-pills" data-idx="${index}">
               <button type="button" class="btn-time-pill mini ${itemDur === 15 ? 'active' : ''}" data-sec="15" ${!isOwnerOrAdmin ? 'disabled' : ''}>15 seg</button>
               <button type="button" class="btn-time-pill mini ${itemDur === 30 ? 'active' : ''}" data-sec="30" ${!isOwnerOrAdmin ? 'disabled' : ''}>30 seg</button>
@@ -1129,12 +1200,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="item-actions-col">
           <button class="btn-icon-action btn-toggle-block ${isBlocked ? 'blocked' : 'active'}" data-idx="${index}" title="${isBlocked ? 'Desbloquear: proyectar en el carrusel de la TV' : 'Bloquear: pausar temporalmente de la TV'}" ${!isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''}>
-            ${isBlocked ? '🔒' : '👁️'}
+            ${isBlocked ? ZM_ICONS.lock : ZM_ICONS.eye}
           </button>
-          <button class="btn-icon-action btn-move-up" data-idx="${index}" title="Mover hacia arriba" ${index === 0 || !isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:default;"' : ''}>▲</button>
-          <button class="btn-icon-action btn-move-down" data-idx="${index}" title="Mover hacia abajo" ${index === device.items.length - 1 || !isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:default;"' : ''}>▼</button>
-          <button class="btn-icon-action btn-preview-item" data-idx="${index}" title="Previsualizar en grande">🔍</button>
-          <button class="btn-icon-action danger btn-delete-item" data-idx="${index}" title="Eliminar anuncio de este televisor" ${!isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''}>🗑️</button>
+          <button class="btn-icon-action btn-move-up" data-idx="${index}" title="Mover hacia arriba" ${index === 0 || !isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:default;"' : ''}>${ZM_ICONS.up}</button>
+          <button class="btn-icon-action btn-move-down" data-idx="${index}" title="Mover hacia abajo" ${index === device.items.length - 1 || !isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:default;"' : ''}>${ZM_ICONS.down}</button>
+          <button class="btn-icon-action btn-preview-item" data-idx="${index}" title="Previsualizar en grande">${ZM_ICONS.zoom}</button>
+          <button class="btn-icon-action danger btn-delete-item" data-idx="${index}" title="Eliminar anuncio de este televisor" ${!isOwnerOrAdmin ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''}>${ZM_ICONS.trash}</button>
         </div>
       `;
 
@@ -1368,9 +1439,8 @@ document.addEventListener('DOMContentLoaded', () => {
       simulatorMediaContainer.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:1.1rem;text-align:center;padding:20px;">
           <div>
-            <div style="font-size:3rem;margin-bottom:10px;">${hasBlocked ? '🔒' : '📺'}</div>
-            <strong style="color:#FFF;">${hasBlocked ? 'Todos los anuncios están bloqueados' : 'Carrusel Vacío'}</strong>
-            <div style="font-size:0.85rem;margin-top:6px;">${hasBlocked ? 'Desbloquea algún anuncio con el botón 👁️ para proyectarlo' : 'Sube fotos o videos para proyectar en esta pantalla'}</div>
+                        <strong style="color:#FFF;">${hasBlocked ? 'Todos los anuncios están bloqueados' : 'Carrusel Vacío'}</strong>
+            <div style="font-size:0.85rem;margin-top:6px;">${hasBlocked ? 'Desbloquea algún anuncio con el botón del ojo para proyectarlo' : 'Sube fotos o videos para proyectar en esta pantalla'}</div>
           </div>
         </div>
       `;
@@ -1458,7 +1528,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const item = items[idx];
     if (item) {
       const dur = Math.max(1, parseInt(item.durationSeconds, 10) || 15);
-      simTimerPill.innerHTML = `Carrusel: <strong>${idx + 1} / ${items.length} activos</strong> (${totalCount} en lista) • ⏱️ <strong>${dur}s</strong>`;
+      simTimerPill.innerHTML = `Carrusel: <strong>${idx + 1} / ${items.length} activos</strong> (${totalCount} en lista) • <strong>${dur}s</strong>`;
     }
   }
 
@@ -1758,7 +1828,7 @@ document.addEventListener('DOMContentLoaded', () => {
       await loadDevicesFromBackend();
       renderDevices();
       updateStats();
-      showToast("🔄 ¡Pantallas y sincronización actualizadas desde el servidor!", '#10B981');
+      showToast("Pantallas actualizadas desde el servidor.", '#10B981');
     });
   }
 
@@ -2081,11 +2151,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
+  // Ventana de confirmación con el diseño del panel (reemplaza al cuadro del navegador)
+  function zmConfirm({ title, message, note = '', confirmText = 'Aceptar', cancelText = 'Cancelar' }) {
+    return new Promise(resolve => {
+      const overlay = document.createElement('div');
+      overlay.className = 'zm-confirm-overlay';
+      overlay.innerHTML = `
+        <div class="zm-confirm" role="dialog" aria-modal="true" aria-labelledby="zm-confirm-title">
+          <h4 id="zm-confirm-title">${title}</h4>
+          <p>${message}</p>
+          ${note ? `<p class="zm-confirm-note">${note}</p>` : ''}
+          <div class="zm-confirm-actions">
+            <button type="button" class="zm-confirm-cancel">${cancelText}</button>
+            <button type="button" class="zm-confirm-ok">${confirmText}</button>
+          </div>
+        </div>`;
+      const close = (value) => {
+        document.removeEventListener('keydown', onKey);
+        overlay.remove();
+        resolve(value);
+      };
+      const onKey = (e) => { if (e.key === 'Escape') close(false); };
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(false); });
+      overlay.querySelector('.zm-confirm-cancel').addEventListener('click', () => close(false));
+      overlay.querySelector('.zm-confirm-ok').addEventListener('click', () => close(true));
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(overlay);
+      overlay.querySelector('.zm-confirm-cancel').focus();
+    });
+  }
+
   // Botón en topbar para desvincular / volver a pedir código
   const btnRevokeSession = document.getElementById('btn-revoke-session');
   if (btnRevokeSession) {
     btnRevokeSession.addEventListener('click', async () => {
-      if (confirm('¿Deseas desvincular el televisor y cerrar la sesión actual? El televisor volverá a pedir escanear el QR o ingresar el código de 6 caracteres.')) {
+      const totalVinculadas = (devices || []).filter(d => d.isPaired).length;
+      const confirmado = await zmConfirm({
+        title: 'Desvincular pantallas',
+        message: totalVinculadas > 0
+          ? `Se desvincularán <strong>todas las pantallas (${totalVinculadas} ${totalVinculadas === 1 ? 'TV' : 'TVs'})</strong>. Cada televisor dejará de mostrar anuncios y volverá a pedir el código de 6 caracteres o el QR.`
+          : 'No hay pantallas vinculadas en este momento. Los televisores volverán a pedir el código de 6 caracteres o el QR.',
+        note: 'Tu sesión de administrador no se cierra.',
+        confirmText: 'Desvincular',
+        cancelText: 'Cancelar'
+      });
+      if (confirmado) {
         try {
           await apiFetch('/api/v1/admin/revoke-pairing', { method: 'POST' });
         } catch (e) { }
@@ -2363,7 +2474,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           if (passwordInput) passwordInput.value = '';
           closeLoginModal();
-          showToast(`👑 ¡Bienvenido Administrador Maestro!`, '#10B981');
+          showToast(`¡Bienvenido, Administrador!`, '#10B981');
           await loadDevicesFromBackend();
           switchView('devices');
         } else {
@@ -2431,7 +2542,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           if (clientPassInput) clientPassInput.value = '';
           closeLoginModal();
-          showToast(`🎬 ¡Bienvenido ${currentUser.company || currentUser.name || currentUser.username}!`, '#10B981');
+          showToast(`¡Bienvenido, ${currentUser.company || currentUser.name || currentUser.username}!`, '#10B981');
           await loadDevicesFromBackend();
           switchView('user-portal');
         } else {
@@ -2545,8 +2656,8 @@ document.addEventListener('DOMContentLoaded', () => {
       devices = [];
       currentUser = null;
       applyUserRoleUI();
-      showToast('🔒 Sesión cerrada.', '#64748B');
-      switchView('welcome');
+      // Al cerrar sesión se regresa a la landing principal
+      window.location.href = '/';
     });
   });
 
@@ -2590,8 +2701,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (pendingAds.length === 0) {
         pendingApprovalsContainer.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 48px 24px; background: rgba(30, 41, 59, 0.4); border-radius: 16px; border: 1px dashed var(--border-subtle); max-width: 600px; margin: 30px auto;">
-            <div style="font-size: 3rem; margin-bottom: 12px;">🎉 ✅</div>
-            <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">¡Bandeja de Aprobaciones al Día!</h4>
+                        <h4 style="color: #FFF; font-size: 1.25rem; margin-bottom: 8px;">¡Bandeja de Aprobaciones al Día!</h4>
             <p style="color: var(--text-muted); font-size: 0.88rem;">
               No hay publicidades pendientes de aprobación en este momento. Cuando un usuario suba un anuncio a cualquiera de tus televisores, llegará aquí de inmediato para que lo revises.
             </p>
@@ -2612,28 +2722,28 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="approval-card-preview">
             ${mediaHtml}
             <span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.8);color:#FCD34D;padding:3px 8px;border-radius:6px;font-size:0.75rem;font-weight:700;">
-              ⏳ Pendiente de Aprobación
+              Pendiente de Aprobación
             </span>
             <span style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.8);color:#FFF;padding:3px 8px;border-radius:6px;font-size:0.75rem;font-family:var(--font-mono);">
-              ⏱️ ${ad.durationSeconds}s
+              ${ad.durationSeconds}s
             </span>
           </div>
           <div class="approval-card-body">
             <h4 style="color:#FFF;font-size:1.05rem;margin:0;">${ad.title}</h4>
             <div style="font-size:0.83rem;color:var(--text-muted);display:flex;flex-direction:column;gap:5px;">
-              <div>👤 <strong>Anunciante:</strong> ${ad.clientName || 'Cliente'}</div>
-              ${ad.clientPhone ? `<div>📱 <strong>Teléfono:</strong> ${ad.clientPhone}</div>` : ''}
-              <div>📺 <strong>Televisor de destino:</strong> ${ad.deviceName} (${ad.deviceLocation})</div>
-              <div>💵 <strong>Tarifa:</strong> ${ad.deviceTariff}</div>
-              ${ad.validFrom || ad.validTo ? `<div>📅 <strong>Vigencia:</strong> ${ad.validFrom || 'Inmediata'} al ${ad.validTo || 'Indefinida'}</div>` : ''}
+              <div><strong>Anunciante:</strong> ${ad.clientName || 'Cliente'}</div>
+              ${ad.clientPhone ? `<div><strong>Teléfono:</strong> ${ad.clientPhone}</div>` : ''}
+              <div><strong>Televisor de destino:</strong> ${ad.deviceName} (${ad.deviceLocation})</div>
+              <div><strong>Tarifa:</strong> ${ad.deviceTariff}</div>
+              ${ad.validFrom || ad.validTo ? `<div><strong>Vigencia:</strong> ${ad.validFrom || 'Inmediata'} al ${ad.validTo || 'Indefinida'}</div>` : ''}
             </div>
           </div>
           <div class="approval-card-footer">
             <button class="btn btn-danger btn-admin-reject" data-item-id="${ad.id}" data-tv-id="${ad.deviceId}" data-title="${ad.title}" style="padding:7px 14px;font-size:0.82rem;">
-              <span>❌</span> Rechazar
+              Rechazar
             </button>
             <button class="btn btn-primary btn-admin-approve" data-item-id="${ad.id}" data-tv-id="${ad.deviceId}" data-title="${ad.title}" style="padding:7px 16px;font-size:0.82rem;background:#10B981;border-color:#10B981;">
-              <span>✅</span> Aprobar Publicidad
+              Aprobar Publicidad
             </button>
           </div>
         `;
@@ -3276,8 +3386,8 @@ document.addEventListener('DOMContentLoaded', () => {
       chip.innerHTML = `
         <div class="chip-check">${isSelected ? '✓' : ''}</div>
         <div class="chip-info">
-          <span class="chip-name">📺 ${dev.name}</span>
-          <span class="chip-loc">📍 ${dev.location || 'Pantalla TV'}</span>
+          <span class="chip-name">${dev.name}</span>
+          <span class="chip-loc">${dev.location || 'Pantalla TV'}</span>
         </div>
       `;
 
@@ -3336,7 +3446,7 @@ document.addEventListener('DOMContentLoaded', () => {
         globalUploadTvCoverage.textContent = `${globalSelectedDeviceIds.size} de ${pairedDevs.length} Pantallas Seleccionadas${namesText}`;
         globalUploadTvCoverage.style.color = '#93C5FD';
       } else {
-        globalUploadTvCoverage.textContent = '⚠️ Ninguna pantalla seleccionada (elige al menos una)';
+        globalUploadTvCoverage.textContent = 'Ninguna pantalla seleccionada (elige al menos una)';
         globalUploadTvCoverage.style.color = '#FCA5A5';
       }
     }
@@ -3344,11 +3454,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Actualizar texto del botón de subida
     if (btnSubmitGlobalAd && !btnSubmitGlobalAd.disabled) {
       if (isAll) {
-        btnSubmitGlobalAd.innerHTML = `<span>🚀</span> Publicar en Todos los Dispositivos`;
+        btnSubmitGlobalAd.innerHTML = `Publicar en Todos los Dispositivos`;
       } else if (globalSelectedDeviceIds.size > 0) {
-        btnSubmitGlobalAd.innerHTML = `<span>🚀</span> Publicar en ${globalSelectedDeviceIds.size} Dispositivo(s) Seleccionado(s)`;
+        btnSubmitGlobalAd.innerHTML = `Publicar en ${globalSelectedDeviceIds.size} Dispositivo(s) Seleccionado(s)`;
       } else {
-        btnSubmitGlobalAd.innerHTML = `<span>⚠️</span> Selecciona al menos un dispositivo`;
+        btnSubmitGlobalAd.innerHTML = `Selecciona al menos un dispositivo`;
       }
     }
   }
@@ -3516,7 +3626,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (btnSubmitGlobalAd) {
         btnSubmitGlobalAd.disabled = true;
-        btnSubmitGlobalAd.innerHTML = `<span>⏳</span> Transmitiendo con prioridad...`;
+        btnSubmitGlobalAd.innerHTML = `Transmitiendo con prioridad...`;
       }
 
       try {
@@ -3615,8 +3725,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (globalAds.length === 0) {
       globalAdsContainer.innerHTML = `
         <div style="grid-column: 1 / -1; background: var(--bg-card); border: 1px dashed rgba(59, 130, 246, 0.3); border-radius: 14px; padding: 48px 20px; text-align: center;">
-          <div style="font-size: 2.8rem; margin-bottom: 12px;">🌐</div>
-          <h4 style="color: #FFF; font-size: 1.2rem; margin-bottom: 6px;">No hay Publicidades Generales activas</h4>
+                    <h4 style="color: #FFF; font-size: 1.2rem; margin-bottom: 6px;">No hay Publicidades Generales activas</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 520px; margin: 0 auto 16px;">
             Sube un video, foto o GIF en el formulario superior para emitirlo simultáneamente en todos los televisores vinculados con máxima prioridad.
           </p>
@@ -3641,13 +3750,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="global-ad-card-preview">
           ${mediaHtml}
           <span style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); color: #93C5FD; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(59,130,246,0.4);">
-            👑 Admin
+            Admin
           </span>
           <span style="position: absolute; top: 10px; right: 10px; background: rgba(16, 185, 129, 0.85); color: #FFF; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">
-            ⚡ Prioridad #1
+            Prioridad #1
           </span>
           <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.8); color: #FFF; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-family: var(--font-mono);">
-            ⏱️ ${durationSec}s
+            ${durationSec}s
           </span>
         </div>
 
@@ -3655,18 +3764,18 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
             <h4 style="color: #FFF; font-size: 1.05rem; margin: 0; line-height: 1.3;">${ad.title}</h4>
             <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 12px; font-weight: 700; ${isPaused ? 'background: rgba(100,116,139,0.3); color: #94A3B8;' : 'background: rgba(16,185,129,0.2); color: #34D399;'}">
-              ${isPaused ? '⏸️ En Pausa' : '🟢 Al Aire'}
+              ${isPaused ? 'En Pausa' : 'Al Aire'}
             </span>
           </div>
 
           <div style="font-size: 0.82rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px;">
-            <div>📺 Cobertura: <strong style="color: #6EE7B7;">${ad.isAllDevices || ad.activeDevicesCount >= totalPaired ? `Todas las Pantallas (${totalPaired} TVs)` : `${ad.activeDevicesCount} Pantalla(s)${ad.targetDeviceNames && ad.targetDeviceNames.length ? ' (' + ad.targetDeviceNames.join(', ') + ')' : ''}`}</strong></div>
-            <div>⚡ Reproducción: <strong style="color: #FCD34D;">Al inicio del carrusel en cada TV</strong></div>
+            <div>Cobertura: <strong style="color: #6EE7B7;">${ad.isAllDevices || ad.activeDevicesCount >= totalPaired ? `Todas las Pantallas (${totalPaired} TVs)` : `${ad.activeDevicesCount} Pantalla(s)${ad.targetDeviceNames && ad.targetDeviceNames.length ? ' (' + ad.targetDeviceNames.join(', ') + ')' : ''}`}</strong></div>
+            <div>Reproducción: <strong style="color: #FCD34D;">Al inicio del carrusel en cada TV</strong></div>
           </div>
 
           <!-- Modificar Duración Rápida -->
           <div style="margin-top: 4px;">
-            <div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 5px;">⏱️ Duración en cada pantalla:</div>
+            <div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 5px;">Duración en cada pantalla:</div>
             <div class="duration-preset-pills" style="gap: 6px;">
               <button type="button" class="btn-time-pill ${durationSec === 15 ? 'active' : ''} btn-change-global-dur" data-id="${ad.id}" data-dur="15">15 seg</button>
               <button type="button" class="btn-time-pill ${durationSec === 30 ? 'active' : ''} btn-change-global-dur" data-id="${ad.id}" data-dur="30">30 seg</button>
@@ -3676,10 +3785,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="global-ad-actions-row">
             <button class="btn btn-secondary btn-toggle-global-ad" data-id="${ad.id}" data-enabled="${ad.isEnabled !== false}" style="flex: 1; padding: 7px 10px; font-size: 0.8rem; justify-content: center; gap: 6px;">
-              <span>${isPaused ? '▶️' : '⏸️'}</span> ${isPaused ? 'Reanudar Red' : 'Pausar Red'}
+              ${isPaused ? 'Reanudar Red' : 'Pausar Red'}
             </button>
             <button class="btn btn-secondary btn-delete-global-ad" data-id="${ad.id}" data-title="${ad.title}" style="padding: 7px 12px; font-size: 0.8rem; border-color: rgba(239, 68, 68, 0.4); color: #EF4444;" title="Eliminar de todos los televisores">
-              <span>🗑️</span>
+              ${ZM_ICONS.trash}
             </button>
           </div>
         </div>
