@@ -75,7 +75,7 @@ function heroFrame(){
  frame.style.left=L+'px';frame.style.top=T+'px';frame.style.width=Wd+'px';frame.style.height=Hd+'px';frame.style.borderRadius=rad+'px';
  frame.style.boxShadow=e<.99?`0 24px 54px -18px rgba(10,11,14,${(.45*(1-e)).toFixed(3)})`:'none';
  if(tvBezel){const bOp=cl(1-e*1.6);tvBezel.style.opacity=bOp;tvBezel.style.borderWidth=(11*bOp).toFixed(2)+'px';}
- if(heroMascota&&vw>960){const mw=heroMascota.offsetWidth||210,mh=heroMascota.offsetHeight||190;const mLeft=Math.max(12,(L-mw)/2),mTop=Math.max(T+8,T+(Hd-mh)/2);heroMascota.style.left=mLeft+'px';heroMascota.style.top=mTop+'px';heroMascota.style.opacity=cl(1-e*1.8);heroMascota.style.transform=`translateX(${(-e*48).toFixed(1)}px)`;}
+ if(heroMascota&&vw>960){const mw=heroMascota.offsetWidth||380,mh=heroMascota.offsetHeight||340;const mLeft=Math.max(12,(L-mw)/2),mTop=Math.max(T+8,T+(Hd-mh)/2);heroMascota.style.left=mLeft+'px';heroMascota.style.top=mTop+'px';heroMascota.style.opacity=cl(1-e*1.8);heroMascota.style.pointerEvents=e<.25?'auto':'none';heroMascota.style.translate=`${(-e*48).toFixed(1)}px 0`;}
  const b=vh-T-Hd;
  wl.style.clipPath=`inset(${T}px ${vw-L-Wd}px ${b}px ${L}px round ${rad}px)`;
  zs.forEach(z=>z.style.setProperty('--zs',lerp(1.04,1,e)));
