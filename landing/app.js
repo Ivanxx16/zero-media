@@ -58,21 +58,23 @@ $$('[data-img]').forEach(im=>im.src=I[im.dataset.img]);
 $$('.led').forEach(led=>{const L=[...led.children];let k=0;setInterval(()=>{L[k].classList.remove('on');k=(k+1)%L.length;L[k].classList.add('on')},4000)});
 
 /* ---------- hero: apertura del recuadro ---------- */
-const hero=$('#inicio'),frame=$('#frame'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
+const hero=$('#inicio'),frame=$('#frame'),tvBezel=$('#tvBezel'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
 const zs=$$('.bgi .z');
 let P=0;
 function heroFrame(){
  const r=hero.getBoundingClientRect(),dist=hero.offsetHeight-innerHeight;
  const p=cl(-r.top/dist);P=p;
  const vw=innerWidth,vh=innerHeight;
- const b1=w1.offsetTop+w1.offsetHeight,t2=w2.offsetTop,gap=Math.max(10,vh*.014);
- const top0=b1+gap,bot0=vh-t2+gap,h0=Math.max(160,vh-top0-bot0);
+ const b1=w1.offsetTop+w1.offsetHeight,t2=w2.offsetTop,gap=Math.max(8,vh*.01);
+ const top0=b1+gap,bot0=vh-t2+gap,h0=Math.max(180,vh-top0-bot0);
  const AR=1376/768;
- let wid0=Math.min(vw*(vw<=600?.94:.76),h0*AR),hh0=wid0/AR;
+ let wid0=Math.min(vw*(vw<=600?.95:.84),h0*AR),hh0=wid0/AR;
  const L0=(vw-wid0)/2,T0=top0+(h0-hh0)/2;
  const e=ease(cl(p/.5));
  const L=lerp(L0,0,e),T=lerp(T0,0,e),Wd=lerp(wid0,vw,e),Hd=lerp(hh0,vh,e),rad=lerp(14,0,e);
  frame.style.left=L+'px';frame.style.top=T+'px';frame.style.width=Wd+'px';frame.style.height=Hd+'px';frame.style.borderRadius=rad+'px';
+ frame.style.boxShadow=e<.99?`0 24px 54px -18px rgba(10,11,14,${(.45*(1-e)).toFixed(3)})`:'none';
+ if(tvBezel){const bOp=cl(1-e*1.6);tvBezel.style.opacity=bOp;tvBezel.style.borderWidth=(11*bOp).toFixed(2)+'px';}
  const b=vh-T-Hd;
  wl.style.clipPath=`inset(${T}px ${vw-L-Wd}px ${b}px ${L}px round ${rad}px)`;
  zs.forEach(z=>z.style.setProperty('--zs',lerp(1.04,1,e)));
