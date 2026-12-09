@@ -60,30 +60,54 @@ $$('.led').forEach(led=>{const L=[...led.children];let k=0;setInterval(()=>{L[k]
 /* ---------- hero: apertura del recuadro ---------- */
 const hero=$('#inicio'),frame=$('#frame'),tvBezel=$('#tvBezel'),heroMascota=$('#heroMascota'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
 const zs=$$('.bgi .z');
-let P=0;
-function heroFrame(){
- const r=hero.getBoundingClientRect(),dist=hero.offsetHeight-innerHeight;
- const p=cl(-r.top/dist);P=p;
+let P=0,HM={vw:1280,vh:720,heroTop:0,dist:1000,L0:100,T0:100,wid0:900,hh0:500};
+function measureHero(){
  const vw=document.documentElement.clientWidth,vh=innerHeight;
+ const heroTop=hero.getBoundingClientRect().top+scrollY;
+ const dist=Math.max(1,hero.offsetHeight-vh);
  const b1=w1.offsetTop+w1.offsetHeight,t2=w2.offsetTop,gap=Math.max(8,vh*.01);
  const top0=b1+gap,bot0=vh-t2+gap,h0=Math.max(180,vh-top0-bot0);
  const AR=1376/768;
- let wid0=Math.min(vw*(vw<=600?.95:.84),h0*AR),hh0=wid0/AR;
+ const wid0=Math.min(vw*(vw<=600?.95:.84),h0*AR),hh0=wid0/AR;
  const L0=(vw-wid0)/2,T0=top0+(h0-hh0)/2;
+ HM={vw,vh,heroTop,dist,L0,T0,wid0,hh0};
+ if(tvBezel){tvBezel.style.left=L0+'px';tvBezel.style.top=T0+'px';tvBezel.style.width=wid0+'px';tvBezel.style.height=hh0+'px';}
+ if(heroMascota&&vw>960){
+  const mw=heroMascota.offsetWidth||380,mh=heroMascota.offsetHeight||340;
+  heroMascota.style.left=Math.max(12,(L0-mw)/2)+'px';
+  heroMascota.style.top=Math.max(T0+8,T0+(hh0-mh)/2)+'px';
+ }
+}
+function heroFrame(){
+ const {vw,vh,heroTop,dist,L0,T0,wid0,hh0}=HM;
+ const p=cl((scrollY-heroTop)/dist);P=p;
  const e=ease(cl(p/.5));
  const L=lerp(L0,0,e),T=lerp(T0,0,e),Wd=lerp(wid0,vw,e),Hd=lerp(hh0,vh,e),rad=lerp(14,0,e);
- frame.style.left=L+'px';frame.style.top=T+'px';frame.style.width=Wd+'px';frame.style.height=Hd+'px';frame.style.borderRadius=rad+'px';
- frame.style.boxShadow=e<.99?`0 24px 54px -18px rgba(10,11,14,${(.45*(1-e)).toFixed(3)})`:'none';
- if(tvBezel){const bOp=cl(1-e*1.6);tvBezel.style.opacity=bOp;tvBezel.style.borderWidth=(11*bOp).toFixed(2)+'px';}
- if(heroMascota&&vw>960){const mw=heroMascota.offsetWidth||380,mh=heroMascota.offsetHeight||340;const mLeft=Math.max(12,(L-mw)/2),mTop=Math.max(T+8,T+(Hd-mh)/2);const mOp=cl(1-scrollY/40);heroMascota.style.left=mLeft+'px';heroMascota.style.top=mTop+'px';heroMascota.style.opacity=mOp;heroMascota.style.pointerEvents=mOp>.2?'auto':'none';heroMascota.style.translate=`${(-e*48).toFixed(1)}px 0`;}
- const b=vh-T-Hd;
- wl.style.clipPath=`inset(${T}px ${vw-L-Wd}px ${b}px ${L}px round ${rad}px)`;
- zs.forEach(z=>z.style.setProperty('--zs',lerp(1.04,1,e)));
- veil.style.opacity=.75*cl((p-.5)/.15);
+ const b=vh-T-Hd,r=vw-L-Wd;
+ const clip=`inset(${T.toFixed(1)}px ${r.toFixed(1)}px ${b.toFixed(1)}px ${L.toFixed(1)}px round ${rad.toFixed(1)}px)`;
+ frame.style.clipPath=clip;
+ wl.style.clipPath=clip;
+ if(tvBezel){
+  const bOp=cl(1-e*2.2);
+  tvBezel.style.opacity=bOp;
+  if(bOp>0.01){tvBezel.style.transform=`translate3d(0,0,0) scale(${lerp(1,vw/Math.max(1,wid0),e).toFixed(4)})`}
+ }
+ if(heroMascota&&vw>960){
+  const mOp=cl(1-scrollY/40);
+  heroMascota.style.opacity=mOp;
+  heroMascota.style.pointerEvents=mOp>.2?'auto':'none';
+  heroMascota.style.translate=`${(-e*48).toFixed(1)}px 0`;
+ }
+ const sc=lerp(1.04,1,e).toFixed(4);
+ zs.forEach(z=>z.style.setProperty('--zs',sc));
+ veil.style.opacity=(.75*cl((p-.5)/.15)).toFixed(3);
  const o=ease(cl((p-.5)/.2));
- [w1,w1l].forEach(w=>w.style.transform=`translateY(${-o*vh*.02}px)`);[w2,w2l].forEach(w=>w.style.transform=`translateY(${o*vh*.02}px)`);
- cue.style.top=(vh-b-62)+'px';cue.style.opacity=1-cl(p/.1);
- const hc=cl((p-.55)/.12);hcta.style.opacity=hc;hcta.style.transform=`translate(-50%,calc(-50% + ${(1-hc)*16}px))`;hcta.classList.toggle('live',hc>.6);
+ const ty1=(-o*vh*.02).toFixed(1),ty2=(o*vh*.02).toFixed(1);
+ w1.style.transform=`translate3d(0,${ty1}px,0)`;w1l.style.transform=`translate3d(0,${ty1}px,0)`;
+ w2.style.transform=`translate3d(0,${ty2}px,0)`;w2l.style.transform=`translate3d(0,${ty2}px,0)`;
+ cue.style.transform=`translate3d(-50%,${(vh-b-62).toFixed(1)}px,0)`;
+ cue.style.opacity=cl(1-p/.1);
+ const hc=cl((p-.55)/.12);hcta.style.opacity=hc;hcta.style.transform=`translate3d(-50%,calc(-50% + ${((1-hc)*16).toFixed(1)}px),0)`;hcta.classList.toggle('live',hc>.6);
  $('#nav').classList.toggle('ink',p<.3);
 }
 
@@ -446,7 +470,8 @@ function count(el){const n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.s
 /* ---------- loop ---------- */
 let ticking=false;
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{heroFrame();navFrame();ticking=false})},{passive:true});
-addEventListener('resize',()=>{heroFrame();moveSeg();fitPick()});
+addEventListener('resize',()=>{measureHero();heroFrame();moveSeg();fitPick()});
+addEventListener('load',()=>{measureHero();heroFrame()});
 let cfgSeen=false;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){cfgSeen=true;showCards();o.disconnect()}}),{threshold:.3}).observe($('#fmt'));
-renderCat();renderSel();select(0);setPal(0);heroFrame();fitPick();moveSeg();
+renderCat();renderSel();select(0);setPal(0);measureHero();heroFrame();fitPick();moveSeg();
 requestAnimationFrame(()=>document.body.classList.add('loaded'));

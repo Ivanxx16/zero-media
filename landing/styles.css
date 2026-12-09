@@ -64,8 +64,8 @@ button{background:none;border:none;cursor:pointer}
 /* ================= HERO (mecánica de apertura) ================= */
 #inicio{position:relative;height:260vh;height:260svh;background:var(--paper)}
 .hstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
-.frame{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;background:#0b0c10;overflow:hidden;border-radius:14px;container-type:size}
-.tv-bezel{position:absolute;inset:0;z-index:9;pointer-events:none;border-radius:inherit;border:11px solid #111318;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1.5px rgba(130,136,148,.65)}
+.frame{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;background:#0b0c10;overflow:hidden;border-radius:0;container-type:size;will-change:clip-path}
+.tv-bezel{position:absolute;left:0;top:0;z-index:5;pointer-events:none;border-radius:14px;border:11px solid #111318;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1.5px rgba(130,136,148,.65),0 24px 54px -18px rgba(10,11,14,.45);will-change:transform,opacity;transform-origin:center center}
 .tv-bezel::before{content:"";position:absolute;inset:-11px;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 22%,transparent 22.5%);pointer-events:none}
 .tv-bezel span{position:absolute;left:50%;bottom:-7.5px;transform:translateX(-50%);width:22px;height:4px;border-radius:99px;background:#3DDC84;box-shadow:0 0 8px rgba(61,220,132,.85)}
 .hero-mascota{position:absolute;z-index:7;pointer-events:auto;cursor:pointer;width:clamp(300px,32vw,470px);height:auto;filter:drop-shadow(0 12px 24px rgba(10,11,14,.16));will-change:transform,opacity;transform-origin:bottom center;transition:filter .3s ease}
@@ -125,7 +125,7 @@ button{background:none;border:none;cursor:pointer}
 .w2{bottom:1.5vh}
 .w2 span{transition-delay:.08s}
 /* indicador de scroll dentro del recuadro */
-.cue{position:absolute;left:50%;z-index:5;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding-left:.24em;text-align:center;font:600 10px var(--h);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.9);pointer-events:none}
+.cue{position:absolute;left:50%;top:0;z-index:6;transform:translate3d(-50%,0,0);display:flex;flex-direction:column;align-items:center;gap:8px;padding-left:.24em;text-align:center;font:600 10px var(--h);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.9);pointer-events:none;will-change:transform,opacity}
 .cue i{width:1px;height:30px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
 .cue i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:cue 2s var(--e) infinite}
 @keyframes cue{to{top:100%}}
