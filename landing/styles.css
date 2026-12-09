@@ -107,12 +107,12 @@ button{background:none;border:none;cursor:pointer}
 .nm{transition:color .5s var(--e),background-color .5s var(--e)}
 /* las palabras grandes toman los colores de la escena (como en la referencia) */
 .word.lt .clip>span{color:var(--c1)}
-.word{position:absolute;left:0;right:0;z-index:0;text-align:center;font:700 min(14.2vw,21vh,260px)/.8 var(--h);letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;color:var(--ink);pointer-events:none;will-change:transform}
+.word{position:absolute;left:0;right:0;z-index:0;text-align:center;font:700 min(10.5vw,15.5vh,185px)/.82 var(--h);letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;color:var(--ink);pointer-events:none;will-change:transform}
 .word span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--e)}
 .word .clip{display:block;overflow:hidden;padding:.04em 0}
 .loaded .word span{transform:none}
-.w1{top:calc(84px + 1vh)}
-.w2{bottom:3.2vh}
+.w1{top:calc(76px + .5vh)}
+.w2{bottom:2.2vh}
 .w2 span{transition-delay:.08s}
 /* indicador de scroll dentro del recuadro */
 .cue{position:absolute;left:50%;z-index:5;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:600 10px var(--h);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.85);pointer-events:none}

@@ -65,10 +65,10 @@ function heroFrame(){
  const r=hero.getBoundingClientRect(),dist=hero.offsetHeight-innerHeight;
  const p=cl(-r.top/dist);P=p;
  const vw=innerWidth,vh=innerHeight;
- const b1=w1.offsetTop+w1.offsetHeight,t2=w2.offsetTop,gap=Math.max(14,vh*.022);
- const top0=b1+gap,bot0=vh-t2+gap,h0=Math.max(120,vh-top0-bot0);
+ const b1=w1.offsetTop+w1.offsetHeight,t2=w2.offsetTop,gap=Math.max(10,vh*.014);
+ const top0=b1+gap,bot0=vh-t2+gap,h0=Math.max(160,vh-top0-bot0);
  const AR=1376/768;
- let wid0=Math.min(vw*(vw<=600?.9:.62),h0*AR),hh0=wid0/AR;
+ let wid0=Math.min(vw*(vw<=600?.94:.76),h0*AR),hh0=wid0/AR;
  const L0=(vw-wid0)/2,T0=top0+(h0-hh0)/2;
  const e=ease(cl(p/.5));
  const L=lerp(L0,0,e),T=lerp(T0,0,e),Wd=lerp(wid0,vw,e),Hd=lerp(hh0,vh,e),rad=lerp(14,0,e);
