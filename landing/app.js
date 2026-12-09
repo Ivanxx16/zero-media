@@ -60,7 +60,7 @@ $$('.led').forEach(led=>{const L=[...led.children];let k=0;setInterval(()=>{L[k]
 /* ---------- hero: apertura del recuadro ---------- */
 const hero=$('#inicio'),frame=$('#frame'),tvBezel=$('#tvBezel'),heroMascota=$('#heroMascota'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
 const zs=$$('.bgi .z');
-let P=0,HM={vw:1280,vh:720,heroTop:0,dist:1000,L0:100,T0:100,wid0:900,hh0:500};
+let P=0,HM={vw:1280,vh:720,heroTop:0,dist:1000,L0:100,T0:100,wid0:900,hh0:500,cx0:550,cy0:350,sMax:1.5};
 function measureHero(){
  const vw=document.documentElement.clientWidth,vh=innerHeight;
  const heroTop=hero.getBoundingClientRect().top+scrollY;
@@ -70,7 +70,9 @@ function measureHero(){
  const AR=1376/768;
  const wid0=Math.min(vw*(vw<=600?.95:.84),h0*AR),hh0=wid0/AR;
  const L0=(vw-wid0)/2,T0=top0+(h0-hh0)/2;
- HM={vw,vh,heroTop,dist,L0,T0,wid0,hh0};
+ const cx0=L0+wid0/2,cy0=T0+hh0/2,sMax=Math.max(vw/Math.max(1,wid0),vh/Math.max(1,hh0));
+ HM={vw,vh,heroTop,dist,L0,T0,wid0,hh0,cx0,cy0,sMax};
+ frame.style.left=L0+'px';frame.style.top=T0+'px';frame.style.width=wid0+'px';frame.style.height=hh0+'px';frame.style.clipPath='none';
  if(tvBezel){tvBezel.style.left=L0+'px';tvBezel.style.top=T0+'px';tvBezel.style.width=wid0+'px';tvBezel.style.height=hh0+'px';}
  if(heroMascota&&vw>960){
   const mw=heroMascota.offsetWidth||380,mh=heroMascota.offsetHeight||340;
@@ -79,18 +81,19 @@ function measureHero(){
  }
 }
 function heroFrame(){
- const {vw,vh,heroTop,dist,L0,T0,wid0,hh0}=HM;
+ const {vw,vh,heroTop,dist,L0,T0,wid0,hh0,cx0,cy0,sMax}=HM;
  const p=cl((scrollY-heroTop)/dist);P=p;
  const e=ease(cl(p/.5));
- const L=lerp(L0,0,e),T=lerp(T0,0,e),Wd=lerp(wid0,vw,e),Hd=lerp(hh0,vh,e),rad=lerp(14,0,e);
- const b=vh-T-Hd,r=vw-L-Wd;
- const clip=`inset(${T.toFixed(1)}px ${r.toFixed(1)}px ${b.toFixed(1)}px ${L.toFixed(1)}px round ${rad.toFixed(1)}px)`;
- frame.style.clipPath=clip;
- wl.style.clipPath=clip;
+ const s=lerp(1,sMax,e),dx=lerp(0,vw/2-cx0,e),dy=lerp(0,vh/2-cy0,e),rad=lerp(14,0,e);
+ const tf=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+ frame.style.transform=tf;
+ frame.style.borderRadius=(rad/s).toFixed(2)+'px';
+ const Wd=wid0*s,Hd=hh0*s,L=cx0+dx-Wd/2,T=cy0+dy-Hd/2,b=vh-T-Hd,r=vw-L-Wd;
+ wl.style.clipPath=`inset(${Math.max(0,T).toFixed(1)}px ${Math.max(0,r).toFixed(1)}px ${Math.max(0,b).toFixed(1)}px ${Math.max(0,L).toFixed(1)}px round ${rad.toFixed(1)}px)`;
  if(tvBezel){
   const bOp=cl(1-e*2.2);
   tvBezel.style.opacity=bOp;
-  if(bOp>0.01){tvBezel.style.transform=`translate3d(0,0,0) scale(${lerp(1,vw/Math.max(1,wid0),e).toFixed(4)})`}
+  if(bOp>0.01){tvBezel.style.transform=tf;}
  }
  if(heroMascota&&vw>960){
   const mOp=cl(1-scrollY/40);
@@ -98,14 +101,13 @@ function heroFrame(){
   heroMascota.style.pointerEvents=mOp>.2?'auto':'none';
   heroMascota.style.translate=`${(-e*48).toFixed(1)}px 0`;
  }
- const sc=lerp(1.04,1,e).toFixed(4);
- zs.forEach(z=>z.style.setProperty('--zs',sc));
+ zs.forEach(z=>z.style.setProperty('--zs','1'));
  veil.style.opacity=(.75*cl((p-.5)/.15)).toFixed(3);
  const o=ease(cl((p-.5)/.2));
  const ty1=(-o*vh*.02).toFixed(1),ty2=(o*vh*.02).toFixed(1);
  w1.style.transform=`translate3d(0,${ty1}px,0)`;w1l.style.transform=`translate3d(0,${ty1}px,0)`;
  w2.style.transform=`translate3d(0,${ty2}px,0)`;w2l.style.transform=`translate3d(0,${ty2}px,0)`;
- cue.style.transform=`translate3d(-50%,${(vh-b-62).toFixed(1)}px,0)`;
+ cue.style.transform=`translate3d(-50%,${(vh-Math.max(0,b)-62).toFixed(1)}px,0)`;
  cue.style.opacity=cl(1-p/.1);
  const hc=cl((p-.55)/.12);hcta.style.opacity=hc;hcta.style.transform=`translate3d(-50%,calc(-50% + ${((1-hc)*16).toFixed(1)}px),0)`;hcta.classList.toggle('live',hc>.6);
  $('#nav').classList.toggle('ink',p<.3);
