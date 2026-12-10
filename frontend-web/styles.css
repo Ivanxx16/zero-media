@@ -1,5 +1,6 @@
 /* 0Media Digital Signage — Modern Enterprise Admin Panel Stylesheet */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap');
 
 :root {
   /* ================= ZERO MEDIA — INTERFAZ BLANCA CLARA (ESTILO RAMA FELIX) ================= */
@@ -3772,8 +3773,1573 @@ body.welcome-mode .welcome-metric-item .metric-lbl {
 
 
 
+/* =====================================================================
+   ZERO MEDIA — MANUAL DE MARCA (mismo de la landing y la app de TV)
+   Papel #F4F3EF · Tinta #0A0B0E · Naranja #FF8A1F · Inter Tight
+   Aplica a: Pantallas en Vivo (menú, barra superior, vista y modal
+   de vincular). Solo estilos: no cambia funciones.
+   ===================================================================== */
+:root {
+  --zm-paper: #F4F3EF;
+  --zm-ink: #0A0B0E;
+  --zm-white: #FFFFFF;
+  --zm-line: #E1E0DA;
+  --zm-line2: #CFCDC5;
+  --zm-text2: #56544F;
+  --zm-mut: #8B8A84;
+  --zm-acc: #FF8A1F;
+  --zm-acc2: #FFB067;
+  --zm-ok: #1F9D55;
+  --zm-err: #D93A2F;
+  --zm-h: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --zm-e: cubic-bezier(.22, 1, .36, 1);
+}
+
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) { background: var(--zm-paper); color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .signage-backdrop { display: none; }
+
+/* ---------- Menú lateral ---------- */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar {
+  background: var(--zm-white);
+  border-right: 1px solid var(--zm-line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-header {
+  height: 72px;
+  padding: 0 22px;
+  gap: 12px;
+  background: transparent;
+  border-bottom: 1px solid var(--zm-line);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .brand-logo { height: 26px; flex: 0 0 auto; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .brand-text { min-width: 0; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .brand-text h1 {
+  font-family: var(--zm-h);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .brand-text span {
+  display: block;
+  font-family: var(--zm-h);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--zm-mut);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav { padding: 18px 14px; gap: 0; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav .nav-section-label {
+  font-family: var(--zm-h);
+  font-size: 0.66rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  color: var(--zm-mut) !important;
+  padding: 20px 12px 8px !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .nav-item .icon { display: none; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .nav-item {
+  position: relative;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border-left: none;
+  background: transparent;
+  color: var(--zm-text2);
+  font-family: var(--zm-h);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color .3s var(--zm-e), background .3s var(--zm-e);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .nav-item:hover { background: var(--zm-paper); color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .nav-item.active {
+  background: transparent;
+  color: var(--zm-ink);
+  font-weight: 700;
+  border-left: none;
+  box-shadow: none;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--zm-acc);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .badge-counter {
+  background: transparent !important;
+  border: none;
+  color: var(--zm-mut) !important;
+  font-family: var(--zm-h);
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .nav-item.active .badge-counter { color: var(--zm-acc) !important; background: transparent !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-footer { border-top: 1px solid var(--zm-line); background: transparent; padding: 18px 22px; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .user-avatar {
+  background: var(--zm-ink);
+  color: var(--zm-white);
+  font-family: var(--zm-h);
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: none;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .user-info .name { font-family: var(--zm-h); font-weight: 600; color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .user-info .role { color: var(--zm-mut); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .btn-sidebar-logout {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 10px 0 0;
+  justify-content: flex-start;
+  color: var(--zm-text2);
+  font-family: var(--zm-h);
+  font-weight: 600;
+  box-shadow: none;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .btn-sidebar-logout:hover { background: transparent; color: var(--zm-acc); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .btn-sidebar-logout > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-admin-logout > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-revoke-session > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-open-pairing-modal > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-refresh-devices > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-confirm-pairing > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #master-clock > span:first-child,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #user-role-icon { display: none; }
+
+/* ---------- Barra superior: texto plano, sin burbujas ---------- */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar {
+  height: 72px;
+  padding: 0 32px;
+  gap: 20px;
+  background: var(--zm-paper);
+  border-bottom: 1px solid var(--zm-line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar-left { min-width: 0; flex: 1 1 auto; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar-title {
+  display: block;
+  font-family: var(--zm-h);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--zm-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar-right { gap: 4px; flex: 0 0 auto; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar-right > * { white-space: nowrap; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #master-clock,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .system-status-pill {
+  height: auto;
+  padding: 0 16px !important;
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid var(--zm-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  font-family: var(--zm-h) !important;
+  font-size: 0.8rem !important;
+  color: var(--zm-text2) !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #master-clock-time { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .system-status-pill .status-dot { width: 7px; height: 7px; background: var(--zm-ok); box-shadow: none; animation: none; }
+/* "Admin Maestro" ya se muestra abajo en el menú lateral */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #user-profile-badge { display: none !important; }
+
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar .btn,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .btn,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--zm-h);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+  box-shadow: none;
+  transition: background .3s var(--zm-e), color .3s var(--zm-e), border-color .3s var(--zm-e);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar .btn-primary,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .btn-primary,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .btn-primary {
+  background: var(--zm-acc);
+  border: 1px solid var(--zm-acc);
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar .btn-primary:hover,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .btn-primary:hover,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .btn-primary:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: var(--zm-white); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar .btn-secondary,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .btn-secondary,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .btn-secondary {
+  background: transparent;
+  border: 1px solid var(--zm-line2);
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar .btn-secondary:hover,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .btn-secondary:hover,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .btn-secondary:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: var(--zm-white); }
+/* Salir y Desvincular como texto plano */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-admin-logout,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-revoke-session {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 12px !important;
+  font-size: 0.82rem !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-admin-logout { color: var(--zm-text2) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-admin-logout:hover { color: var(--zm-ink) !important; background: transparent !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #btn-open-pairing-modal { margin-left: 8px; }
+
+/* ---------- Pantallas en Vivo ---------- */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .content-area { background: transparent; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "badge actions" "title actions" "sub actions";
+  align-items: end;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 0 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--zm-line);
+  gap: 8px 32px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-header-badge {
+  grid-area: badge;
+  justify-self: start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--zm-acc);
+  font-family: var(--zm-h);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-title {
+  grid-area: title;
+  font-family: var(--zm-h);
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-title-divider { display: none; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-subtitle {
+  grid-area: sub;
+  margin: 0;
+  max-width: 640px;
+  color: var(--zm-text2);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-actions { grid-area: actions; margin: 0; }
+
+/* Estadísticas en una sola franja, sin tarjetas */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stats-grid {
+  gap: 0;
+  margin-bottom: 32px;
+  background: var(--zm-white);
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stat-card,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stats-grid .stat-card:nth-child(n) {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--zm-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 22px 26px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stats-grid .stat-card:first-child { border-left: none; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stat-title {
+  font-family: var(--zm-h);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--zm-mut);
+  margin-bottom: 12px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stat-value {
+  font-family: var(--zm-h);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .stat-subtext { color: var(--zm-mut); font-size: 0.8rem; margin-top: 10px; }
+
+/* Tarjeta de cada televisor */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .devices-grid { gap: 20px; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-card {
+  background: var(--zm-white);
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  transition: border-color .3s var(--zm-e), box-shadow .3s var(--zm-e);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-card:hover { border-color: var(--zm-line2); box-shadow: 0 14px 34px rgba(10, 11, 14, .07); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-card-header { padding: 22px 22px 16px; border-bottom: none; background: transparent; gap: 14px; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-name { font-family: var(--zm-h); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-location { color: var(--zm-mut); font-size: 0.84rem; margin-top: 2px; }
+/* Tarifa, cupos y acceso en texto plano separados por líneas */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-card-title-group > div[style] { gap: 0 !important; margin-top: 10px !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-tariff-badge,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-slots-badge,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-user-badge,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .schedule-pill {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid var(--zm-line2) !important;
+  border-radius: 0 !important;
+  padding: 0 12px !important;
+  margin: 2px 0;
+  line-height: 1.2;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  color: var(--zm-text2) !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-tariff-badge {
+  border-left: none !important;
+  padding-left: 0 !important;
+  color: var(--zm-ink) !important;
+  font-weight: 700 !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-user-badge strong { color: var(--zm-ink); font-weight: 600; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-status-badge,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-status-badge.offline {
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 0 !important;
+  font-family: var(--zm-h);
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-status-badge.online { color: var(--zm-ok); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-status-badge .status-dot { width: 7px; height: 7px; box-shadow: none; animation: none; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-status-badge.online .status-dot { background: var(--zm-ok); }
+
+/* Vista previa: representa la pantalla del TV */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-screen-preview {
+  margin: 0 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--zm-ink);
+  overflow: hidden;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-screen-preview > div:first-child:not(.preview-overlay) { background: var(--zm-ink) !important; color: #8B8F99 !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-screen-preview strong { font-family: var(--zm-h); font-weight: 600; color: #FFF !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .preview-format-tag,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .preview-res-tag {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--zm-h);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: #8B8F99;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .preview-format-tag { color: var(--zm-acc); }
+
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-current-ad {
+  margin: 16px 22px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .current-ad-label { font-family: var(--zm-h); font-weight: 600; color: var(--zm-mut); letter-spacing: .14em; font-size: 0.64rem; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .current-ad-title { color: var(--zm-ink); font-weight: 500; }
+
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-specs-grid {
+  margin: 14px 22px 0;
+  padding: 14px 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--zm-line);
+  border-radius: 0;
+  gap: 10px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .spec-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .spec-label { font-family: var(--zm-h); font-weight: 600; color: var(--zm-mut); letter-spacing: .14em; font-size: 0.62rem; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .spec-val { font-family: var(--zm-h); color: var(--zm-ink); font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-card-footer {
+  padding: 18px 22px 22px;
+  background: transparent;
+  border-top: none;
+  gap: 10px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-card-footer .btn-manage-campaign { height: 40px; padding: 0 22px; white-space: nowrap; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-secondary-btns { gap: 4px; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-secondary-btns .btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--zm-text2);
+  filter: none;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-secondary-btns .btn:hover { background: var(--zm-paper); border-color: var(--zm-line); color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-secondary-btns .btn-danger:hover { color: var(--zm-err); }
+
+/* Estado vacío (sin pantallas) */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .empty-devices-state {
+  background: var(--zm-white) !important;
+  border: 1px dashed var(--zm-line2) !important;
+  border-radius: 16px !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .empty-devices-state h4 { font-family: var(--zm-h); letter-spacing: -0.02em; color: var(--zm-ink) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .empty-devices-state p { color: var(--zm-text2) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .empty-devices-state strong { color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .empty-devices-state .btn { height: 44px !important; padding: 0 26px !important; }
+
+/* ---------- Modal "Vincular Pantalla Android TV" ---------- */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal { background: rgba(10, 11, 14, .45); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-window {
+  background: var(--zm-white);
+  border: 1px solid var(--zm-line);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(10, 11, 14, .18);
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-header { border-bottom: 1px solid var(--zm-line); padding: 18px 24px; background: transparent; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-title { font-family: var(--zm-h); font-weight: 700; letter-spacing: -0.02em; color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-close-btn { border-radius: 999px; background: transparent; border: 1px solid var(--zm-line); color: var(--zm-text2); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-close-btn:hover { border-color: var(--zm-ink); color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-body { padding: 20px 24px !important; gap: 12px !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-body > div:first-child { color: var(--zm-text2) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-body strong { color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .pin-digit {
+  background: var(--zm-paper);
+  border: 1px solid var(--zm-line2);
+  border-radius: 10px;
+  font-family: var(--zm-h);
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .pin-digit:focus { border-color: var(--zm-acc); box-shadow: 0 0 0 3px rgba(255, 138, 31, .2); outline: none; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .form-group { min-width: 0; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .form-label { font-family: var(--zm-h); color: var(--zm-text2); font-weight: 600; font-size: 0.76rem; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .form-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--zm-paper);
+  border: 1px solid var(--zm-line2);
+  border-radius: 10px;
+  color: var(--zm-ink);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .form-input::placeholder { color: var(--zm-mut); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .form-input:focus { border-color: var(--zm-acc); box-shadow: 0 0 0 3px rgba(255, 138, 31, .2); outline: none; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-footer { border-top: 1px solid var(--zm-line); padding: 14px 24px !important; background: transparent; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #pairing-modal .modal-footer .btn { height: 40px; }
+
+/* Barra superior en pantallas medianas */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .main-wrapper { min-width: 0; }
+@media (max-width: 1440px) {
+  body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #master-clock { display: none !important; }
+  body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar { padding: 0 22px; }
+}
+
+/* Ajustes finos */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-title,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-subtitle { justify-self: start; text-align: left; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .brand-text { overflow: hidden; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .brand-text span { overflow: hidden; text-overflow: ellipsis; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .device-user-badge {
+  flex-basis: 100%;
+  border-left: none !important;
+  padding-left: 0 !important;
+  margin-top: 6px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .toast {
+  background: var(--zm-ink);
+  color: #FFF;
+  border: none;
+  border-left: 3px solid var(--zm-acc) !important;
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(10, 11, 14, .25);
+  font-family: var(--zm-h);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .toast > span:first-child { display: none; }
+
+/* =====================================================================
+   NUEVA DISTRIBUCIÓN: perfil arriba con menú "Cerrar Sesión",
+   "Desvincular / Pedir Código" en el menú lateral y
+   "Vincular Pantalla TV" en el encabezado de Pantallas en Vivo
+   ===================================================================== */
+#btn-admin-logout,
+#user-profile-badge { display: none !important; }
+
+.zm-profile-menu { position: relative; margin-left: 6px; }
+.zm-profile-menu .user-profile {
+  cursor: pointer;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  user-select: none;
+  transition: background .2s ease;
+}
+.zm-profile-menu .user-profile:hover,
+.zm-profile-menu.open .user-profile { background: rgba(255, 255, 255, .06); }
+.zm-profile-menu .user-avatar { width: 34px; height: 34px; font-size: 0.78rem; }
+.zm-profile-menu .user-info { line-height: 1.2; }
+.zm-profile-menu .user-info .name { font-size: 0.86rem; white-space: nowrap; }
+.zm-profile-menu .user-info .role { font-size: 0.72rem; white-space: nowrap; }
+.zm-profile-menu .user-profile::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  opacity: .55;
+  transition: transform .2s ease;
+}
+.zm-profile-menu.open .user-profile::after { transform: rotate(-135deg) translateY(-1px); }
+.zm-profile-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 210px;
+  padding: 6px;
+  background: #15171D;
+  border: 1px solid #24272F;
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+  z-index: 200;
+}
+.zm-profile-menu.open .zm-profile-dropdown { display: block; }
+.zm-profile-dropdown .btn-sidebar-logout {
+  margin: 0;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #FF5A4E;
+  font-weight: 600;
+}
+.zm-profile-dropdown .btn-sidebar-logout > span:first-child { display: none; }
+.zm-profile-dropdown .btn-sidebar-logout:hover { background: rgba(255, 90, 78, .10); color: #FF5A4E; }
+
+/* "Desvincular / Pedir Código" como opción del menú lateral */
+.sidebar-nav .nav-revoke-item {
+  width: 100%;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 9px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: #FF5A4E !important;
+  font-size: 0.9rem !important;
+  font-weight: 500;
+  text-align: left;
+  height: auto !important;
+}
+.sidebar-nav .nav-revoke-item > span:first-child { display: none; }
+.sidebar-nav .nav-revoke-item:hover { background: rgba(255, 90, 78, .08) !important; }
+
+/* Vincular Pantalla TV junto a Refrescar Pantallas */
+#view-devices .section-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#view-devices .section-actions #btn-open-pairing-modal > span:first-child { display: none; }
+
+/* Versión clara (manual de marca) */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .zm-profile-menu .user-profile:hover,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .zm-profile-menu.open .user-profile { background: var(--zm-white); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .zm-profile-menu .user-profile { color: var(--zm-ink); }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .zm-profile-dropdown {
+  background: var(--zm-white);
+  border: 1px solid var(--zm-line);
+  box-shadow: 0 18px 44px rgba(10, 11, 14, .12);
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .zm-profile-dropdown .btn-sidebar-logout {
+  height: auto !important;
+  color: var(--zm-err) !important;
+  font-family: var(--zm-h);
+  font-size: 0.86rem;
+  padding: 10px 12px !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .zm-profile-dropdown .btn-sidebar-logout:hover { background: var(--zm-paper) !important; color: var(--zm-err) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav .nav-revoke-item {
+  color: var(--zm-err) !important;
+  font-family: var(--zm-h);
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav .nav-revoke-item:hover { background: var(--zm-paper) !important; color: var(--zm-err) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .section-actions { justify-content: flex-end; align-self: end; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .topbar-right { gap: 4px; }
+.topbar .zm-profile-dropdown .btn-sidebar-logout {
+  border: none !important;
+  border-radius: 8px !important;
+  justify-content: flex-start !important;
+  background: transparent;
+}
+
+/* Desvincular en el mismo color que el resto del menú */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav .nav-revoke-item,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav .nav-revoke-item:hover { color: var(--zm-text2) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav .nav-revoke-item:hover { color: var(--zm-ink) !important; }
+.sidebar-nav .nav-revoke-item { color: var(--text-secondary, #CBD5E1) !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav #btn-revoke-session { color: var(--zm-text2) !important; padding: 9px 12px !important; font-size: 0.92rem !important; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-nav #btn-revoke-session:hover { color: var(--zm-ink) !important; background: var(--zm-paper) !important; text-decoration: none; }
+/* Botón Vincular debajo del mensaje "No hay pantallas vinculadas todavía" */
+.empty-devices-actions { display: flex; justify-content: center; }
+.empty-devices-actions #btn-open-pairing-modal { height: 44px !important; padding: 0 26px !important; font-size: 0.9rem !important; }
+
+/* Sin el indicador "Backend Socket.IO Conectado" en la barra superior */
+.topbar .system-status-pill { display: none !important; }
+
+/* Notificaciones (incluida la de bienvenida al iniciar sesión) */
+.toast,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .toast {
+  min-width: 300px;
+  max-width: 420px;
+  padding: 14px 18px 14px 16px;
+  background: #FFFFFF;
+  color: #0A0B0E;
+  border: 1px solid #E1E0DA !important;
+  border-left: 3px solid #FF8A1F !important;
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(10, 11, 14, .16);
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  gap: 12px;
+  animation: zmToastIn .45s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.toast > span:first-child { display: none; }
+.toast::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1F9D55;
+}
+@keyframes zmToastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo sin fondo */
+.brand-logo { background: transparent; border-radius: 0; }
+
+/* Refrescar Pantallas: solo el ícono, sin borde ni animación */
+#view-devices #btn-refresh-devices.btn-icon-refresh,
+#view-devices #btn-refresh-devices.btn-icon-refresh:hover {
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0A0B0E !important;
+  transform: none !important;
+  transition: none !important;
+  cursor: pointer;
+}
+
+/* Encabezado del menú lateral: texto completo, sin recortes */
+.sidebar-header .brand-text,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-header .brand-text { overflow: visible; min-width: 0; }
+.sidebar-header .brand-text span,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-header .brand-text span {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .sidebar-header { padding: 0 18px; gap: 10px; }
 
 
+/* =====================================================================
+   PROGRAMACIÓN TV — mismo manual de marca que Pantallas en Vivo
+   (solo estilos; los colores por anunciante se mantienen como identificador)
+   ===================================================================== */
+body:has(#view-playlists.active) #view-playlists {
+  --primary: #FF8A1F;
+  --primary-light: #FF8A1F;
+  --primary-hover: #0A0B0E;
+  --primary-subtle: rgba(255, 138, 31, .10);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-surface: #F4F3EF;
+  --bg-input: #F4F3EF;
+  --border-subtle: #E1E0DA;
+  --border-strong: #CFCDC5;
+  --text-main: #0A0B0E;
+  --text-primary: #0A0B0E;
+  --text-secondary: #56544F;
+  --text-muted: #56544F;
+  --text-dim: #8B8A84;
+  color: var(--zm-ink);
+}
+body:has(#view-playlists.active) #view-playlists .btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--zm-h);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow: none;
+  transition: background .3s var(--zm-e), color .3s var(--zm-e), border-color .3s var(--zm-e);
+}
+body:has(#view-playlists.active) #view-playlists .btn-primary { background: var(--zm-acc); border: 1px solid var(--zm-acc); color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .btn-primary:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; }
+body:has(#view-playlists.active) #view-playlists .btn-secondary { background: transparent; border: 1px solid var(--zm-line2); color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .btn-secondary:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; }
+
+/* Encabezado */
+body:has(#view-playlists.active) #view-playlists .section-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "badge actions" "title actions" "sub actions";
+  align-items: end;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 0 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--zm-line);
+  gap: 8px 32px;
+}
+body:has(#view-playlists.active) #view-playlists .section-header-badge {
+  grid-area: badge; justify-self: start;
+  background: transparent; border: none; padding: 0; margin: 0;
+  color: var(--zm-acc);
+  font-family: var(--zm-h); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+}
+body:has(#view-playlists.active) #view-playlists .section-title {
+  grid-area: title; justify-self: start; text-align: left;
+  font-family: var(--zm-h); font-size: clamp(1.8rem, 2.6vw, 2.5rem); font-weight: 700;
+  letter-spacing: -0.035em; line-height: 1.05; color: var(--zm-ink);
+}
+body:has(#view-playlists.active) #view-playlists .section-title-divider { display: none; }
+body:has(#view-playlists.active) #view-playlists .section-subtitle { grid-area: sub; justify-self: start; text-align: left; margin: 0; max-width: 680px; color: var(--zm-text2); font-size: 0.95rem; line-height: 1.6; }
+body:has(#view-playlists.active) #view-playlists .section-actions { grid-area: actions; margin: 0; }
+
+/* Selector de televisor */
+body:has(#view-playlists.active) #view-playlists .tv-selector-panel {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 22px 24px;
+  margin-bottom: 32px;
+}
+body:has(#view-playlists.active) #view-playlists .tv-selector-header { border-bottom: none; padding: 0; margin-bottom: 14px; }
+body:has(#view-playlists.active) #view-playlists .tv-selector-title strong { font-family: var(--zm-h); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .tv-selector-title div[style] { color: var(--zm-mut) !important; }
+body:has(#view-playlists.active) #view-playlists .tv-dropdown {
+  height: 42px;
+  min-width: 320px;
+  background-color: var(--zm-paper);
+  border: 1px solid var(--zm-line2);
+  border-radius: 10px;
+  color: var(--zm-ink);
+  font-family: var(--zm-h);
+  font-weight: 500;
+}
+body:has(#view-playlists.active) #view-playlists .tv-dropdown:focus { border-color: var(--zm-acc); box-shadow: 0 0 0 3px rgba(255, 138, 31, .2); outline: none; }
+body:has(#view-playlists.active) #view-playlists .tv-chips-bar { gap: 8px; padding: 0 0 18px; border-bottom: 1px solid var(--zm-line); margin-bottom: 18px; }
+body:has(#view-playlists.active) #view-playlists .tv-chip {
+  background: transparent;
+  border: 1px solid var(--zm-line2);
+  border-radius: 999px;
+  color: var(--zm-text2);
+  font-family: var(--zm-h);
+  font-weight: 500;
+  padding: 7px 16px;
+  box-shadow: none;
+}
+body:has(#view-playlists.active) #view-playlists .tv-chip:hover { border-color: var(--zm-ink); color: var(--zm-ink); background: transparent; }
+body:has(#view-playlists.active) #view-playlists .tv-chip.active { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; box-shadow: none; }
+body:has(#view-playlists.active) #view-playlists .tv-chip span[style] { font-family: var(--zm-h) !important; }
+
+body:has(#view-playlists.active) #view-playlists .selected-tv-banner {
+  background: transparent;
+  border: none;
+  border-left: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+body:has(#view-playlists.active) #view-playlists .tv-banner-status { color: var(--zm-ok); font-family: var(--zm-h); font-weight: 600; letter-spacing: .14em; font-size: 0.66rem; }
+body:has(#view-playlists.active) #view-playlists .tv-banner-status .status-dot { width: 7px; height: 7px; background: var(--zm-ok); box-shadow: none; animation: none; }
+body:has(#view-playlists.active) #view-playlists #tv-banner-name { font-family: var(--zm-h); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.025em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .tv-banner-meta { font-family: var(--zm-h); color: var(--zm-text2); font-size: 0.86rem; }
+body:has(#view-playlists.active) #view-playlists .tv-banner-meta strong { color: var(--zm-acc) !important; font-family: var(--zm-h) !important; font-weight: 700; letter-spacing: .06em; }
+body:has(#view-playlists.active) #view-playlists .tv-banner-stats { gap: 0; }
+body:has(#view-playlists.active) #view-playlists .stat-mini {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--zm-line);
+  border-radius: 0;
+  padding: 2px 22px;
+  box-shadow: none;
+  text-align: left;
+  align-items: flex-start;
+}
+body:has(#view-playlists.active) #view-playlists .stat-mini-val { font-family: var(--zm-h); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .stat-mini-lbl { font-family: var(--zm-h); color: var(--zm-mut); letter-spacing: .14em; font-size: 0.6rem; font-weight: 600; }
+
+/* Columnas de trabajo */
+body:has(#view-playlists.active) #view-playlists .workspace-card-header { border-bottom: 1px solid var(--zm-line); padding-bottom: 14px; margin-bottom: 18px; }
+body:has(#view-playlists.active) #view-playlists .workspace-card-header h4 { font-family: var(--zm-h); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .badge-live-tv {
+  background: transparent; border: none; padding: 0;
+  color: var(--zm-mut); font-family: var(--zm-h); font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+}
+body:has(#view-playlists.active) #view-playlists #btn-clear-all-tv-ads {
+  height: auto !important;
+  padding: 4px 6px !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--zm-err) !important;
+  font-size: 0.8rem !important;
+}
+body:has(#view-playlists.active) #view-playlists #btn-clear-all-tv-ads:hover { text-decoration: underline; }
+body:has(#view-playlists.active) #view-playlists #tv-items-badge {
+  background: transparent !important; border: none !important; padding: 0 !important;
+  color: var(--zm-mut) !important; font-family: var(--zm-h); font-size: 0.78rem; font-weight: 600 !important;
+}
+
+/* Simulador (la pantalla del TV se mantiene oscura) */
+body:has(#view-playlists.active) #view-playlists .tv-simulator-box {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 18px;
+}
+body:has(#view-playlists.active) #view-playlists .tv-frame { border: none; border-radius: 10px; box-shadow: none; background: var(--zm-ink); overflow: hidden; }
+body:has(#view-playlists.active) #view-playlists .tv-screen-content { background: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .tv-screen-content strong { font-family: var(--zm-h); color: #FFF !important; }
+body:has(#view-playlists.active) #view-playlists .tv-ticker-bar { background: rgba(10, 11, 14, .88); border-top: 1px solid rgba(255, 255, 255, .08); }
+body:has(#view-playlists.active) #view-playlists .ticker-icon { background: var(--zm-acc); color: var(--zm-ink); border-radius: 4px; font-family: var(--zm-h); font-weight: 700; letter-spacing: .08em; }
+body:has(#view-playlists.active) #view-playlists .ticker-text { font-family: var(--zm-h); color: #FFF; }
+body:has(#view-playlists.active) #view-playlists .simulator-controls-row { padding-top: 14px; gap: 10px; }
+body:has(#view-playlists.active) #view-playlists .btn-sim-control {
+  width: 34px; height: 34px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--zm-line2); border-radius: 50%;
+  color: var(--zm-ink); box-shadow: none;
+}
+body:has(#view-playlists.active) #view-playlists .btn-sim-control:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; }
+body:has(#view-playlists.active) #view-playlists .sim-timer-pill { background: transparent; border: none; padding: 0; color: var(--zm-mut); font-family: var(--zm-h); font-size: 0.76rem; }
+body:has(#view-playlists.active) #view-playlists .sim-timer-pill strong { color: var(--zm-ink); }
+
+/* Subida de publicidad */
+body:has(#view-playlists.active) #view-playlists .upload-zone-card {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 22px;
+}
+body:has(#view-playlists.active) #view-playlists .upload-zone-title strong { font-family: var(--zm-h); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .upload-zone-title div[style] { color: var(--zm-mut) !important; }
+body:has(#view-playlists.active) #view-playlists .upload-drop-content {
+  background: var(--zm-paper);
+  border: 1px dashed var(--zm-line2);
+  border-radius: 12px;
+}
+body:has(#view-playlists.active) #view-playlists .upload-drop-content:hover { border-color: var(--zm-acc); }
+body:has(#view-playlists.active) #view-playlists .supported-formats-pills { gap: 0; }
+body:has(#view-playlists.active) #view-playlists .format-pill {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid var(--zm-line2) !important;
+  border-radius: 0 !important;
+  padding: 0 12px !important;
+  color: var(--zm-text2) !important;
+  font-family: var(--zm-h);
+  font-weight: 500;
+  box-shadow: none !important;
+}
+body:has(#view-playlists.active) #view-playlists .supported-formats-pills .format-pill:first-child { border-left: none !important; }
+body:has(#view-playlists.active) #view-playlists .drop-text { color: var(--zm-text2); }
+
+/* Panel de tiempos */
+body:has(#view-playlists.active) #view-playlists .duration-control-panel {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 20px 22px;
+}
+body:has(#view-playlists.active) #view-playlists .duration-panel-top { border-bottom: 1px solid var(--zm-line); }
+body:has(#view-playlists.active) #view-playlists .duration-panel-title { font-family: var(--zm-h); font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .duration-panel-desc { color: var(--zm-mut); }
+body:has(#view-playlists.active) #view-playlists .dur-stat-item { background: transparent; border: none; border-left: 1px solid var(--zm-line); border-radius: 0; padding: 0 14px; }
+body:has(#view-playlists.active) #view-playlists .dur-stat-label { color: var(--zm-mut); font-family: var(--zm-h); }
+body:has(#view-playlists.active) #view-playlists .dur-stat-value { color: var(--zm-ink); font-family: var(--zm-h); font-weight: 700; }
+body:has(#view-playlists.active) #view-playlists .btn-time-pill {
+  background: transparent;
+  border: 1px solid var(--zm-line2);
+  border-radius: 999px;
+  color: var(--zm-ink);
+  font-family: var(--zm-h);
+  font-weight: 600;
+  box-shadow: none;
+}
+body:has(#view-playlists.active) #view-playlists .btn-time-pill:hover:not(:disabled) { border-color: var(--zm-ink); background: transparent; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .btn-time-pill.active { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; box-shadow: none; }
+
+/* Filtro por anunciante */
+body:has(#view-playlists.active) #view-playlists .playlist-client-filters-bar {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--zm-line);
+}
+body:has(#view-playlists.active) #view-playlists .client-filter-title { font-family: var(--zm-h); color: var(--zm-ink); font-weight: 700; }
+body:has(#view-playlists.active) #view-playlists .client-filter-subtitle { color: var(--zm-mut); }
+body:has(#view-playlists.active) #view-playlists .btn-client-filter {
+  background: transparent !important;
+  border: 1px solid var(--zm-line2) !important;
+  border-radius: 999px;
+  color: var(--zm-text2) !important;
+  font-family: var(--zm-h);
+  font-weight: 500;
+  box-shadow: none !important;
+}
+body:has(#view-playlists.active) #view-playlists .btn-client-filter.active { background: var(--zm-ink) !important; border-color: var(--zm-ink) !important; color: #FFF !important; }
+body:has(#view-playlists.active) #view-playlists .client-filter-count { background: transparent !important; color: inherit !important; opacity: .7; font-family: var(--zm-h); }
+body:has(#view-playlists.active) #view-playlists .btn-client-filter:first-child .client-filter-dot { background: var(--zm-acc) !important; }
+
+/* Lista de anuncios */
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list { gap: 12px; }
+body:has(#view-playlists.active) #view-playlists .playlist-item-card {
+  background: #FFF !important;
+  border: 1px solid var(--zm-line) !important;
+  border-left-width: 3px !important;
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 16px 18px;
+}
+body:has(#view-playlists.active) #view-playlists .playlist-item-card:hover { box-shadow: 0 14px 34px rgba(10, 11, 14, .07); transform: none; }
+body:has(#view-playlists.active) #view-playlists .playlist-item-card.is-blocked { opacity: .6; }
+body:has(#view-playlists.active) #view-playlists .item-index-badge { background: transparent; border: none; color: var(--zm-mut); font-family: var(--zm-h); font-weight: 700; }
+body:has(#view-playlists.active) #view-playlists .item-thumb-box { border: none; border-radius: 10px; background: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .item-thumb-tag { background: rgba(10, 11, 14, .82); color: #FFF; border-radius: 4px; font-family: var(--zm-h); letter-spacing: .06em; }
+body:has(#view-playlists.active) #view-playlists .item-title-text { font-family: var(--zm-h); font-weight: 700; letter-spacing: -0.01em; color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .badge-status-pill,
+body:has(#view-playlists.active) #view-playlists .badge-client-owner,
+body:has(#view-playlists.active) #view-playlists .badge-play-count,
+body:has(#view-playlists.active) #view-playlists .badge-contract-dates {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid var(--zm-line2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 0 10px !important;
+  font-family: var(--zm-h);
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  color: var(--zm-text2) !important;
+}
+body:has(#view-playlists.active) #view-playlists .badge-status-pill { font-weight: 600 !important; }
+body:has(#view-playlists.active) #view-playlists .badge-status-pill.active { color: var(--zm-ok) !important; }
+body:has(#view-playlists.active) #view-playlists .badge-status-pill.pending { color: #B86200 !important; }
+body:has(#view-playlists.active) #view-playlists .badge-status-pill.rejected,
+body:has(#view-playlists.active) #view-playlists .badge-contract-dates.expired { color: var(--zm-err) !important; }
+body:has(#view-playlists.active) #view-playlists .badge-status-pill.blocked { color: var(--zm-mut) !important; }
+body:has(#view-playlists.active) #view-playlists .client-color-dot { box-shadow: none !important; }
+body:has(#view-playlists.active) #view-playlists .item-meta-row { color: var(--zm-mut); font-size: 0.78rem; }
+body:has(#view-playlists.active) #view-playlists .item-meta-row .format-pill { border-left: none !important; padding: 0 !important; font-weight: 600; color: var(--zm-ink) !important; }
+body:has(#view-playlists.active) #view-playlists .item-duration-label { color: var(--zm-text2); font-family: var(--zm-h); }
+body:has(#view-playlists.active) #view-playlists .btn-time-pill.mini { padding: 3px 12px; font-size: 0.74rem; }
+body:has(#view-playlists.active) #view-playlists .item-moderation-row { border-top: 1px solid var(--zm-line); }
+body:has(#view-playlists.active) #view-playlists .btn-approve-ad,
+body:has(#view-playlists.active) #view-playlists .btn-reject-ad {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: var(--zm-h);
+  font-weight: 600;
+  font-size: 0.78rem;
+  box-shadow: none;
+}
+body:has(#view-playlists.active) #view-playlists .btn-approve-ad { background: var(--zm-ink); border: 1px solid var(--zm-ink); color: #FFF; }
+body:has(#view-playlists.active) #view-playlists .btn-approve-ad:hover { background: var(--zm-acc); border-color: var(--zm-acc); color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .btn-reject-ad { background: transparent; border: 1px solid var(--zm-line2); color: var(--zm-err); }
+body:has(#view-playlists.active) #view-playlists .btn-reject-ad:hover { border-color: var(--zm-err); background: transparent; }
+body:has(#view-playlists.active) #view-playlists .item-actions-col { gap: 2px; }
+body:has(#view-playlists.active) #view-playlists .btn-icon-action {
+  width: 34px; height: 34px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 50%;
+  color: var(--zm-text2) !important;
+  box-shadow: none !important;
+}
+body:has(#view-playlists.active) #view-playlists .btn-icon-action:hover:not(:disabled) { background: var(--zm-paper) !important; border-color: var(--zm-line) !important; color: var(--zm-ink) !important; }
+body:has(#view-playlists.active) #view-playlists .btn-icon-action.danger:hover:not(:disabled) { color: var(--zm-err) !important; }
+body:has(#view-playlists.active) #view-playlists .btn-icon-action.btn-toggle-block.blocked { color: var(--zm-acc) !important; }
+
+/* Estados vacíos (sin TV / sin anuncios) */
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list > div[style]:not(.playlist-item-card) { background: #FFF !important; border-color: var(--zm-line2) !important; }
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list h5 { color: var(--zm-ink) !important; font-family: var(--zm-h); letter-spacing: -0.02em; }
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list p { color: var(--zm-text2) !important; }
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list p strong { color: var(--zm-ink); }
+body:has(#view-playlists.active) #view-playlists .btn-time-pill.active,
+body:has(#view-playlists.active) #view-playlists .duration-preset-pills .btn-time-pill.active {
+  background: var(--zm-ink) !important;
+  border-color: var(--zm-ink) !important;
+  color: #FFF !important;
+  box-shadow: none !important;
+}
+body:has(#view-playlists.active) #view-playlists .item-thumb-box { border: none !important; box-shadow: none !important; }
+body:has(#view-playlists.active) #view-playlists #simulator-indicators > div { background: var(--zm-line2) !important; width: 8px !important; height: 8px !important; }
+body:has(#view-playlists.active) #view-playlists #simulator-indicators > div[style*="var(--primary)"] { background: var(--zm-acc) !important; }
+/* Etiquetas sobre la vista previa: legibles aunque haya una foto detrás */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .preview-format-tag,
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) #view-devices .preview-res-tag {
+  background: rgba(10, 11, 14, .72);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* =====================================================================
+   AJUSTES: encabezados más compactos y zona de trabajo de Programación TV
+   ===================================================================== */
+/* Encabezado de sección con menos espacio en blanco (ambas vistas) */
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) :is(#view-devices, #view-playlists) > .section-header {
+  padding: 0 0 18px;
+  margin-bottom: 22px;
+  gap: 4px 28px;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) :is(#view-devices, #view-playlists) > .section-header .section-header-badge { font-size: 0.66rem; letter-spacing: 0.16em; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) :is(#view-devices, #view-playlists) > .section-header .section-title {
+  font-size: clamp(1.45rem, 1.9vw, 1.85rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) :is(#view-devices, #view-playlists) > .section-header .section-subtitle { font-size: 0.88rem; line-height: 1.55; max-width: 720px; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) :is(#view-devices, #view-playlists) > .section-header .section-actions { align-self: center; }
+body:has(#view-devices.active, #view-playlists.active, #view-global-ads.active, #view-approvals.active) .content-area { padding-top: 26px; }
+
+/* Zona de trabajo */
+body:has(#view-playlists.active) #view-playlists .tv-selector-panel { margin-bottom: 24px; }
+body:has(#view-playlists.active) #view-playlists .campaign-workspace-grid { gap: 24px; }
+body:has(#view-playlists.active) #view-playlists .workspace-column { gap: 14px; }
+body:has(#view-playlists.active) #view-playlists .workspace-card-header {
+  min-height: 52px;
+  padding: 0 0 12px;
+  margin: 0;
+  align-items: flex-end;
+  gap: 12px;
+}
+body:has(#view-playlists.active) #view-playlists .workspace-card-header h4 { font-size: 1rem; line-height: 1.3; }
+body:has(#view-playlists.active) #view-playlists .workspace-card-header div[style*="font-size: 0.8rem"] { font-size: 0.8rem !important; color: var(--zm-mut) !important; }
+body:has(#view-playlists.active) #view-playlists .badge-live-tv { font-size: 0.74rem; padding-bottom: 2px; }
+
+/* Contador y "Borrar Todas" */
+body:has(#view-playlists.active) #view-playlists .workspace-card-header > div:last-child { gap: 14px !important; }
+body:has(#view-playlists.active) #view-playlists #tv-items-badge { order: -1; font-size: 0.78rem !important; }
+body:has(#view-playlists.active) #view-playlists #btn-clear-all-tv-ads {
+  height: 30px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--zm-line2) !important;
+  border-radius: 999px !important;
+  background: #FFF !important;
+  color: var(--zm-err) !important;
+  font-size: 0.76rem !important;
+  font-weight: 600;
+}
+body:has(#view-playlists.active) #view-playlists #btn-clear-all-tv-ads:hover {
+  text-decoration: none;
+  border-color: var(--zm-err) !important;
+  background: var(--zm-err) !important;
+  color: #FFF !important;
+}
+
+/* Simulador más compacto */
+body:has(#view-playlists.active) #view-playlists .tv-simulator-box { padding: 14px; }
+body:has(#view-playlists.active) #view-playlists .simulator-controls-row { justify-content: flex-start; margin-top: 12px; padding-top: 0; gap: 8px; }
+body:has(#view-playlists.active) #view-playlists .simulator-dots { flex: 0 0 auto; padding: 0 4px; }
+body:has(#view-playlists.active) #view-playlists .sim-timer-pill { margin-left: auto; text-align: right; }
+body:has(#view-playlists.active) #view-playlists .btn-sim-control { width: 30px; height: 30px; }
+
+/* Subida de publicidad más compacta */
+body:has(#view-playlists.active) #view-playlists .upload-zone-card { padding: 18px; }
+body:has(#view-playlists.active) #view-playlists .upload-zone-header { margin-bottom: 12px; }
+body:has(#view-playlists.active) #view-playlists .upload-zone-title strong { font-size: 0.98rem; }
+body:has(#view-playlists.active) #view-playlists .upload-drop-content { padding: 18px 16px; gap: 10px; }
+body:has(#view-playlists.active) #view-playlists .supported-formats-pills { justify-content: center; row-gap: 4px; }
+body:has(#view-playlists.active) #view-playlists .format-pill { font-size: 0.72rem !important; }
+body:has(#view-playlists.active) #view-playlists .drop-text { font-size: 0.82rem; line-height: 1.5; margin: 0; }
+body:has(#view-playlists.active) #view-playlists #btn-trigger-upload-visual { height: 38px; font-size: 0.82rem; }
+
+/* Panel de tiempos más compacto */
+body:has(#view-playlists.active) #view-playlists .duration-control-panel { padding: 16px 20px; }
+body:has(#view-playlists.active) #view-playlists .duration-panel-top { padding-bottom: 12px; margin-bottom: 12px; }
+body:has(#view-playlists.active) #view-playlists .duration-panel-title { font-size: 0.95rem; }
+body:has(#view-playlists.active) #view-playlists .duration-panel-desc { font-size: 0.8rem; }
+body:has(#view-playlists.active) #view-playlists .duration-preset-pills { gap: 8px; }
+body:has(#view-playlists.active) #view-playlists #global-duration-pills .btn-time-pill { height: 32px; padding: 0 16px; font-size: 0.8rem; }
+
+/* Estado vacío de la secuencia más compacto */
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list > div[style]:not(.playlist-item-card) {
+  padding: 36px 24px !important;
+  border-radius: 16px !important;
+  border-style: dashed !important;
+}
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list h5 { font-size: 1.05rem !important; }
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list p { font-size: 0.85rem !important; }
+body:has(#view-playlists.active) #view-playlists .tv-playlist-items-list .btn { height: 40px !important; padding: 0 22px !important; font-size: 0.84rem !important; }
+
+body:has(#view-playlists.active) #view-playlists .supported-formats-pills { gap: 4px 16px; }
+body:has(#view-playlists.active) #view-playlists .supported-formats-pills .format-pill { border-left: none !important; padding: 0 !important; }
+body:has(#view-playlists.active) #view-playlists .drop-text { margin: 4px 0 14px; }
 
 
+/* =====================================================================
+   PUBLICIDAD GENERAL — mismo manual de marca
+   ===================================================================== */
+body:has(#view-global-ads.active) #view-global-ads {
+  --primary: #FF8A1F;
+  --primary-light: #FF8A1F;
+  --primary-subtle: rgba(255, 138, 31, .10);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-surface: #F4F3EF;
+  --border-subtle: #E1E0DA;
+  --border-strong: #CFCDC5;
+  --text-primary: #0A0B0E;
+  --text-secondary: #56544F;
+  --text-muted: #56544F;
+  color: var(--zm-ink);
+}
+body:has(#view-global-ads.active) #view-global-ads .btn {
+  height: 38px; padding: 0 18px; border-radius: 999px;
+  font-family: var(--zm-h); font-size: 0.82rem; font-weight: 600; letter-spacing: .01em;
+  box-shadow: none;
+}
+body:has(#view-global-ads.active) #view-global-ads .btn-primary { background: var(--zm-acc); border: 1px solid var(--zm-acc); color: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .btn-primary:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; }
+body:has(#view-global-ads.active) #view-global-ads .btn-secondary { background: transparent; border: 1px solid var(--zm-line2); color: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .btn-secondary:hover { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; }
 
+/* Encabezados */
+body:has(#view-global-ads.active) #view-global-ads > .section-header,
+body:has(#view-global-ads.active) #view-global-ads .section-header-compact {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "badge actions" "title actions" "sub actions";
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--zm-line);
+  gap: 4px 28px;
+}
+body:has(#view-global-ads.active) #view-global-ads .section-header-compact { margin-top: 34px; margin-bottom: 18px; }
+body:has(#view-global-ads.active) #view-global-ads .section-header-badge {
+  grid-area: badge; justify-self: start;
+  background: transparent; border: none; padding: 0; margin: 0;
+  color: var(--zm-acc); font-family: var(--zm-h); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em;
+}
+body:has(#view-global-ads.active) #view-global-ads > .section-header > div[style] { grid-area: title; justify-content: flex-start !important; gap: 14px !important; }
+body:has(#view-global-ads.active) #view-global-ads .section-title {
+  grid-area: title; justify-self: start; text-align: left;
+  font-family: var(--zm-h); font-size: clamp(1.45rem, 1.9vw, 1.85rem); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.15; color: var(--zm-ink);
+}
+body:has(#view-global-ads.active) #view-global-ads .section-header-compact .section-title { font-size: 1.25rem; }
+body:has(#view-global-ads.active) #view-global-ads .section-header .badge {
+  background: transparent !important; border: none !important; border-left: 1px solid var(--zm-line2) !important;
+  border-radius: 0 !important; padding: 0 0 0 14px !important;
+  color: var(--zm-text2) !important; font-family: var(--zm-h); font-size: 0.76rem !important; font-weight: 600 !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .section-title-divider { display: none; }
+body:has(#view-global-ads.active) #view-global-ads .section-subtitle { grid-area: sub; justify-self: start; text-align: left; margin: 0; max-width: 720px; color: var(--zm-text2); font-size: 0.88rem; line-height: 1.55; }
+body:has(#view-global-ads.active) #view-global-ads .section-subtitle strong { color: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .section-actions { grid-area: actions; margin: 0; }
+
+/* Banner de cobertura */
+body:has(#view-global-ads.active) #view-global-ads .global-ads-stats-banner {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-ads-stats-banner > div:first-child > div > div:first-child { color: var(--zm-acc) !important; font-family: var(--zm-h); font-size: 0.66rem !important; letter-spacing: 0.16em !important; font-weight: 600 !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ads-stats-banner h4 { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 700; letter-spacing: -0.015em; font-size: 1.08rem !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ads-stats-banner p { color: var(--zm-text2) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ads-stats-banner p strong { color: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .global-ads-stats-banner > div:last-child { gap: 0 !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-stat-box {
+  background: transparent; border: none; border-left: 1px solid var(--zm-line); border-radius: 0;
+  padding: 2px 24px; text-align: left; min-width: 0;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-stat-box > div:first-child { color: var(--zm-mut) !important; font-family: var(--zm-h); font-size: 0.62rem !important; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+body:has(#view-global-ads.active) #view-global-ads .global-stat-box > div:last-child { color: var(--zm-ink) !important; font-family: var(--zm-h); font-size: 1.6rem !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+
+/* Formulario de publicación */
+body:has(#view-global-ads.active) #view-global-ads .global-upload-card {
+  background: #FFF !important;
+  border: 1px solid var(--zm-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 22px 24px !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-upload-card > div:first-child { border-bottom-color: var(--zm-line) !important; margin-bottom: 20px !important; padding-bottom: 14px !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-upload-card h4 { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 700 !important; letter-spacing: -0.015em; font-size: 1.02rem !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-upload-card > div:first-child > span {
+  background: transparent !important; border: none !important; padding: 0 !important;
+  color: var(--zm-mut) !important; font-family: var(--zm-h); font-weight: 600 !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .drop-zone-upload {
+  border: 1px dashed var(--zm-line2) !important;
+  background: var(--zm-paper) !important;
+  border-radius: 12px !important;
+  min-height: 220px !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .drop-zone-upload:hover { border-color: var(--zm-acc) !important; }
+body:has(#view-global-ads.active) #view-global-ads #global-upload-prompt strong { color: var(--zm-ink) !important; font-family: var(--zm-h); font-size: 0.98rem !important; }
+body:has(#view-global-ads.active) #view-global-ads #global-upload-prompt div { color: var(--zm-text2) !important; }
+body:has(#view-global-ads.active) #view-global-ads #global-upload-prompt div:last-child { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads #global-upload-prompt::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  background: var(--zm-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='M17 8l-5-5-5 5'/%3E%3Cpath d='M12 3v12'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='M17 8l-5-5-5 5'/%3E%3Cpath d='M12 3v12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body:has(#view-global-ads.active) #view-global-ads #btn-remove-global-preview { background: var(--zm-ink) !important; }
+body:has(#view-global-ads.active) #view-global-ads .form-label { color: var(--zm-text2) !important; font-family: var(--zm-h); font-weight: 600; font-size: 0.78rem; }
+body:has(#view-global-ads.active) #view-global-ads .form-input {
+  background: var(--zm-paper);
+  border: 1px solid var(--zm-line2);
+  border-radius: 10px;
+  color: var(--zm-ink);
+}
+body:has(#view-global-ads.active) #view-global-ads .form-input::placeholder { color: var(--zm-mut); }
+body:has(#view-global-ads.active) #view-global-ads .form-input:focus { border-color: var(--zm-acc); box-shadow: 0 0 0 3px rgba(255, 138, 31, .2); outline: none; }
+body:has(#view-global-ads.active) #view-global-ads .btn-time-pill,
+body:has(#view-global-ads.active) #view-global-ads .duration-preset-pills .btn-time-pill {
+  height: 32px; padding: 0 16px;
+  background: transparent; border: 1px solid var(--zm-line2); border-radius: 999px;
+  color: var(--zm-ink); font-family: var(--zm-h); font-weight: 600; font-size: 0.8rem; box-shadow: none;
+}
+body:has(#view-global-ads.active) #view-global-ads .btn-time-pill:hover { border-color: var(--zm-ink); background: transparent; color: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .btn-time-pill.active,
+body:has(#view-global-ads.active) #view-global-ads .duration-preset-pills .btn-time-pill.active { background: var(--zm-ink) !important; border-color: var(--zm-ink) !important; color: #FFF !important; box-shadow: none !important; }
+body:has(#view-global-ads.active) #view-global-ads .check-all-devices-label {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--zm-ink) !important;
+  font-family: var(--zm-h);
+  font-size: 0.8rem !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .check-all-devices-label input { accent-color: var(--zm-acc) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-devices-selector-bar > div[style] { color: var(--zm-mut) !important; padding: 6px 0 !important; }
+body:has(#view-global-ads.active) #view-global-ads #global-devices-help-text { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip {
+  background: #FFF;
+  border: 1px solid var(--zm-line2);
+  border-radius: 10px;
+  color: var(--zm-text2);
+}
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip:hover { border-color: var(--zm-ink); background: #FFF; }
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip.selected { background: #FFF; border-color: var(--zm-ink); color: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip .chip-check { border-color: var(--zm-line2); border-radius: 50%; }
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip.selected .chip-check { background: var(--zm-ink); border-color: var(--zm-ink); color: #FFF; }
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip .chip-name { font-family: var(--zm-h); }
+body:has(#view-global-ads.active) #view-global-ads .global-device-chip .chip-loc { color: var(--zm-mut); }
+
+/* Resumen (Identidad, Cobertura, Prioridad) */
+body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23, 42, 0.7)"] {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--zm-line) !important;
+  border-bottom: 1px solid var(--zm-line) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 !important;
+}
+body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23, 42, 0.7)"] > div { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23, 42, 0.7)"] strong { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 600; }
+body:has(#view-global-ads.active) #view-global-ads #btn-submit-global-ad { height: 44px !important; padding: 0 22px !important; font-size: 0.88rem !important; }
+
+/* Publicidades en emisión */
+body:has(#view-global-ads.active) #view-global-ads .global-ads-grid { gap: 18px; margin-top: 0; }
+body:has(#view-global-ads.active) #view-global-ads .global-ads-grid > div[style] {
+  background: #FFF !important;
+  border: 1px dashed var(--zm-line2) !important;
+  border-radius: 16px !important;
+  padding: 36px 24px !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-ads-grid > div[style] h4 { color: var(--zm-ink) !important; font-family: var(--zm-h); letter-spacing: -0.02em; font-size: 1.05rem !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ads-grid > div[style] p { color: var(--zm-text2) !important; font-size: 0.85rem !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card:hover { border-color: var(--zm-line2); box-shadow: 0 14px 34px rgba(10, 11, 14, .07); }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-preview { background: var(--zm-ink); }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-preview > span {
+  background: rgba(10, 11, 14, .78) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  color: #FFF !important;
+  font-family: var(--zm-h) !important;
+  font-size: 0.66rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  padding: 3px 8px !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-preview > span:nth-of-type(2) { background: var(--zm-acc) !important; color: var(--zm-ink) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body h4 { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 700; letter-spacing: -0.015em; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body > div:first-child > span {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-family: var(--zm-h);
+  font-size: 0.76rem !important;
+  white-space: nowrap;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body > div:first-child > span:not([style*="100,116,139"]) { color: var(--zm-ok) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body > div:first-child > span[style*="100,116,139"] { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body > div:nth-child(2) { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body > div:nth-child(2) strong { color: var(--zm-ink) !important; font-weight: 600; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-card-body div[style*="font-size: 0.74rem"] { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-actions-row .btn { height: 36px !important; }
+body:has(#view-global-ads.active) #view-global-ads .global-ad-actions-row .btn-delete-global-ad {
+  width: 36px; padding: 0 !important;
+  border-color: var(--zm-line2) !important;
+  color: var(--zm-text2) !important;
+}
+body:has(#view-global-ads.active) #view-global-ads .global-ad-actions-row .btn-delete-global-ad:hover { border-color: var(--zm-err) !important; background: transparent !important; color: var(--zm-err) !important; }
+
+/* Actualizar Red: solo el ícono, sin borde ni animación */
+#view-global-ads #btn-refresh-global-ads.btn-icon-refresh,
+#view-global-ads #btn-refresh-global-ads.btn-icon-refresh:hover {
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0A0B0E !important;
+  transform: none !important;
+  transition: none !important;
+  cursor: pointer;
+}
+
+/* Ventana de confirmación (Desvincular / Pedir Código) */
+.zm-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 11, 14, .45);
+  animation: zmFadeIn .2s ease;
+}
+.zm-confirm {
+  width: 100%;
+  max-width: 440px;
+  padding: 26px 26px 22px;
+  background: #FFFFFF;
+  border: 1px solid #E1E0DA;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(10, 11, 14, .22);
+  color: #0A0B0E;
+  font-family: 'Inter', system-ui, sans-serif;
+  animation: zmToastIn .3s cubic-bezier(.22, 1, .36, 1);
+}
+.zm-confirm h4 {
+  margin: 0 0 10px;
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0A0B0E;
+}
+.zm-confirm p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: #56544F; }
+.zm-confirm p strong { color: #0A0B0E; }
+.zm-confirm .zm-confirm-note { margin-top: 10px; font-size: 0.8rem; color: #8B8A84; }
+.zm-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.zm-confirm-actions button {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.zm-confirm-cancel { background: transparent; border: 1px solid #CFCDC5; color: #0A0B0E; }
+.zm-confirm-cancel:hover { border-color: #0A0B0E; }
+.zm-confirm-ok { background: #D93A2F; border: 1px solid #D93A2F; color: #FFFFFF; }
+.zm-confirm-ok:hover { background: #0A0B0E; border-color: #0A0B0E; }
+.zm-confirm-actions button:focus-visible { outline: 2px solid #FF8A1F; outline-offset: 2px; }
+@keyframes zmFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* =====================================================================
+   APROBACIONES — mismo manual de marca
+   ===================================================================== */
+body:has(#view-approvals.active) #view-approvals {
+  --primary: #FF8A1F;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E1E0DA;
+  --text-muted: #56544F;
+  color: var(--zm-ink);
+}
+body:has(#view-approvals.active) #view-approvals > .section-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "badge actions" "title actions" "sub actions";
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--zm-line);
+  gap: 4px 28px;
+}
+body:has(#view-approvals.active) #view-approvals .section-header-badge {
+  grid-area: badge; justify-self: start;
+  background: transparent; border: none; padding: 0; margin: 0;
+  color: var(--zm-acc); font-family: var(--zm-h); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em;
+}
+body:has(#view-approvals.active) #view-approvals .section-title {
+  grid-area: title; justify-self: start; text-align: left;
+  font-family: var(--zm-h); font-size: clamp(1.45rem, 1.9vw, 1.85rem); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.15; color: var(--zm-ink);
+}
+body:has(#view-approvals.active) #view-approvals .section-title-divider { display: none; }
+body:has(#view-approvals.active) #view-approvals .section-subtitle { grid-area: sub; justify-self: start; text-align: left; margin: 0; max-width: 720px; color: var(--zm-text2); font-size: 0.88rem; line-height: 1.55; }
+body:has(#view-approvals.active) #view-approvals .section-actions { grid-area: actions; margin: 0; }
+body:has(#view-approvals.active) #view-approvals #btn-refresh-approvals.btn-icon-refresh,
+body:has(#view-approvals.active) #view-approvals #btn-refresh-approvals.btn-icon-refresh:hover {
+  width: 40px; height: 40px; padding: 0 !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  color: var(--zm-ink) !important; transform: none !important; transition: none !important; cursor: pointer;
+}
+
+/* Bandeja vacía */
+body:has(#view-approvals.active) #view-approvals .approvals-grid > div[style] {
+  background: #FFF !important;
+  border: 1px dashed var(--zm-line2) !important;
+  border-radius: 16px !important;
+  padding: 36px 28px !important;
+  margin: 10px auto !important;
+}
+body:has(#view-approvals.active) #view-approvals .approvals-grid > div[style] h4 { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 700; letter-spacing: -0.02em; font-size: 1.1rem !important; }
+body:has(#view-approvals.active) #view-approvals .approvals-grid > div[style] p { color: var(--zm-text2) !important; font-size: 0.86rem !important; line-height: 1.6; }
+body:has(#view-approvals.active) #view-approvals .approvals-grid > div[style]::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--zm-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 22px no-repeat;
+}
+
+/* Tarjetas de solicitudes */
+body:has(#view-approvals.active) #view-approvals .approvals-grid { gap: 18px; }
+body:has(#view-approvals.active) #view-approvals .approval-card {
+  background: #FFF;
+  border: 1px solid var(--zm-line);
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: hidden;
+}
+body:has(#view-approvals.active) #view-approvals .approval-card:hover { border-color: var(--zm-line2); box-shadow: 0 14px 34px rgba(10, 11, 14, .07); }
+body:has(#view-approvals.active) #view-approvals .approval-card-preview { background: var(--zm-ink); }
+body:has(#view-approvals.active) #view-approvals .approval-card-preview > span {
+  background: rgba(10, 11, 14, .78) !important;
+  color: #FFF !important;
+  border-radius: 4px !important;
+  font-family: var(--zm-h) !important;
+  font-size: 0.66rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  padding: 3px 8px !important;
+}
+body:has(#view-approvals.active) #view-approvals .approval-card-preview > span:first-of-type { background: var(--zm-acc) !important; color: var(--zm-ink) !important; }
+body:has(#view-approvals.active) #view-approvals .approval-card-body { gap: 12px; }
+body:has(#view-approvals.active) #view-approvals .approval-card-body h4 { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 700; letter-spacing: -0.015em; }
+body:has(#view-approvals.active) #view-approvals .approval-card-body > div { color: var(--zm-text2) !important; }
+body:has(#view-approvals.active) #view-approvals .approval-card-body strong { color: var(--zm-mut); font-weight: 500; }
+body:has(#view-approvals.active) #view-approvals .approval-card-footer { border-top: 1px solid var(--zm-line); background: transparent; gap: 10px; }
+body:has(#view-approvals.active) #view-approvals .approval-card-footer .btn {
+  height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 999px;
+  font-family: var(--zm-h);
+  font-size: 0.82rem !important;
+  font-weight: 600;
+  box-shadow: none;
+}
+body:has(#view-approvals.active) #view-approvals .approval-card-footer .btn-admin-reject { background: transparent !important; border: 1px solid var(--zm-line2) !important; color: var(--zm-err) !important; }
+body:has(#view-approvals.active) #view-approvals .approval-card-footer .btn-admin-reject:hover { border-color: var(--zm-err) !important; }
+body:has(#view-approvals.active) #view-approvals .approval-card-footer .btn-admin-approve { background: var(--zm-acc) !important; border: 1px solid var(--zm-acc) !important; color: var(--zm-ink) !important; }
+body:has(#view-approvals.active) #view-approvals .approval-card-footer .btn-admin-approve:hover { background: var(--zm-ink) !important; border-color: var(--zm-ink) !important; color: #FFF !important; }
