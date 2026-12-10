@@ -464,7 +464,7 @@ fun PlayerPowerStandbyScreen(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
-                text = if (state.isManual) "🌙 Pantalla en suspensión manual" else "🌙 Pantalla en reposo programado (${state.turnOffTime} a ${state.turnOnTime})",
+                text = if (state.isManual) "Pantalla en suspensión manual" else "Pantalla en reposo programado (${state.turnOffTime} a ${state.turnOnTime})",
                 color = Color.White.copy(alpha = 0.22f),
                 fontSize = 13.sp,
                 fontFamily = FontFamily.SansSerif,

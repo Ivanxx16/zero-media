@@ -3,21 +3,21 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"content="width=device-width, initial-scale=1.0">
   <title>Zero Media — Tu mejor alternativa para hacer Publicidad</title>
   <meta name="description"
-    content="Centro de control maestro para gestión de pantallas Android TV y programación de campañas publicitarias independientes con videos, fotos y GIFs para 0Media Digital Signage.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="assets/logo.png?v=2">
+ content="Centro de control maestro para gestión de pantallas Android TV y programación de campañas publicitarias independientes con videos, fotos y GIFs para 0Media Digital Signage.">
+  <link rel="preconnect"href="https://fonts.googleapis.com">
+  <link rel="preconnect"href="https://fonts.gstatic.com"crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"rel="stylesheet">
+  <link rel="stylesheet"href="styles.css">
+  <link rel="icon"type="image/png"href="assets/logo.png?v=2">
 </head>
 
 <body class="welcome-mode">
 
   <!-- ================= FONDO GLOBAL DIGITAL SIGNAGE (DARK STUDIO + PIXEL GRID) ================= -->
-  <div class="signage-backdrop" aria-hidden="true">
+  <div class="signage-backdrop"aria-hidden="true">
     <div class="signage-glow-accent"></div>
     <div class="signage-pixel-grid"></div>
     <div class="signage-grid-lines"></div>
@@ -26,7 +26,7 @@
   <!-- ================= SIDEBAR NAVIGATION (SOLO 2 OPCIONES) ================= -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <img src="assets/logo.png?v=2" alt="0Media Logo" class="brand-logo" id="sidebar-logo">
+      <img src="assets/logo.png?v=2"alt="0Media Logo"class="brand-logo"id="sidebar-logo">
       <div class="brand-text">
         <h1>0Media Hub</h1>
         <span>Digital Signage Ops</span>
@@ -35,71 +35,64 @@
 
     <nav class="sidebar-nav">
       <!-- VISTA PRINCIPAL DE BIENVENIDA -->
-      <a class="nav-item active" href="#welcome" data-view="welcome" id="nav-welcome">
-        <span class="icon">🏠</span>
+      <a class="nav-item active"href="#welcome"data-view="welcome"id="nav-welcome">
         <span>Inicio Zero Media</span>
       </a>
 
       <!-- OPCIONES DE ADMINISTRADOR -->
-      <div id="admin-nav-group" style="display: none;">
-        <div class="nav-section-label" style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Emisión & Hardware</div>
-        <a class="nav-item" href="#devices" data-view="devices" id="nav-devices">
-          <span class="icon">🖥️</span>
+      <div id="admin-nav-group"style="display: none;">
+        <div class="nav-section-label"style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Emisión & Hardware</div>
+        <a class="nav-item"href="#devices"data-view="devices"id="nav-devices">
           <span>Pantallas en Vivo</span>
-          <span class="badge-counter" id="badge-screen-count">0</span>
+          <span class="badge-counter"id="badge-screen-count">0</span>
         </a>
 
-        <div class="nav-section-label" style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Parrilla & DOOH</div>
-        <a class="nav-item" href="#playlists" data-view="playlists" id="nav-playlists">
-          <span class="icon">🎬</span>
+        <div class="nav-section-label"style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Parrilla & DOOH</div>
+        <a class="nav-item"href="#playlists"data-view="playlists"id="nav-playlists">
           <span>Programación TV</span>
-          <span class="badge-counter" id="badge-campaign-count">0</span>
+          <span class="badge-counter"id="badge-campaign-count">0</span>
         </a>
 
-        <a class="nav-item" href="#global-ads" data-view="global-ads" id="nav-global-ads">
-          <span class="icon">🌐</span>
+        <a class="nav-item"href="#global-ads"data-view="global-ads"id="nav-global-ads">
           <span>Publicidad General</span>
-          <span class="badge-counter" id="badge-global-ads-count"
-            style="background: #FF8A1F; color: #0A0B0E; font-weight: 800; display: none;">0</span>
+          <span class="badge-counter"id="badge-global-ads-count"
+ style="background: #FF8A1F; color: #0A0B0E; font-weight: 800; display: none;">0</span>
         </a>
 
-        <div class="nav-section-label" style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Moderación</div>
-        <a class="nav-item" href="#approvals" data-view="approvals" id="nav-approvals">
-          <span class="icon">⏳</span>
+        <div class="nav-section-label"style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Moderación</div>
+        <a class="nav-item"href="#approvals"data-view="approvals"id="nav-approvals">
           <span>Aprobaciones</span>
-          <span class="badge-counter" id="badge-pending-count"
-            style="background: #F59E0B; color: #000; font-weight: 800; display: none;">0</span>
+          <span class="badge-counter"id="badge-pending-count"
+ style="background: #F59E0B; color: #000; font-weight: 800; display: none;">0</span>
         </a>
 
-        <a class="nav-item" href="#quotes" data-view="quotes" id="nav-quotes">
-          <span class="icon">📩</span>
+        <a class="nav-item"href="#quotes"data-view="quotes"id="nav-quotes">
           <span>Cotizaciones</span>
-          <span class="badge-counter" id="badge-quotes-count"
-            style="background: #10B981; color: #000; font-weight: 800; display: none;">0</span>
+          <span class="badge-counter"id="badge-quotes-count"
+ style="background: #10B981; color: #000; font-weight: 800; display: none;">0</span>
         </a>
       </div>
 
       <!-- OPCIONES DE USUARIO ANUNCIANTE -->
-      <div id="user-nav-group" style="display: none;">
-        <div class="nav-section-label" style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Portal Comercial</div>
-        <a class="nav-item" href="#user-portal" data-view="user-portal" id="nav-user-portal">
-          <span class="icon">📢</span>
+      <div id="user-nav-group"style="display: none;">
+        <div class="nav-section-label"style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 14px 4px 14px;">Portal Comercial</div>
+        <a class="nav-item"href="#user-portal"data-view="user-portal"id="nav-user-portal">
           <span>Mi Pantalla y Publicidad</span>
         </a>
       </div>
     </nav>
 
-    <div class="sidebar-footer" id="sidebar-footer">
-      <div class="user-profile" id="sidebar-user-profile">
-        <div class="user-avatar" id="sidebar-user-avatar">ZM</div>
+    <div class="sidebar-footer"id="sidebar-footer">
+      <div class="user-profile"id="sidebar-user-profile">
+        <div class="user-avatar"id="sidebar-user-avatar">ZM</div>
         <div class="user-info">
-          <div class="name" id="sidebar-user-name">Zero Media</div>
-          <div class="role" id="sidebar-user-role">Publicidad Digital</div>
+          <div class="name"id="sidebar-user-name">Zero Media</div>
+          <div class="role"id="sidebar-user-role">Publicidad Digital</div>
         </div>
       </div>
-      <button class="btn btn-secondary btn-sidebar-logout btn-logout-action" id="btn-sidebar-logout"
-        title="Cerrar sesión" style="display: none;">
-        <span>🚪</span> Cerrar Sesión
+      <button class="btn btn-secondary btn-sidebar-logout btn-logout-action"id="btn-sidebar-logout"
+ title="Cerrar sesión"style="display: none;">
+ Cerrar Sesión
       </button>
     </div>
   </aside>
@@ -109,14 +102,14 @@
     <!-- TOPBAR -->
     <header class="topbar">
       <div class="topbar-left">
-        <h2 class="topbar-title" id="page-title">Bienvenidos a Zero Media — Tu mejor alternativa para hacer Publicidad</h2>
+        <h2 class="topbar-title"id="page-title">Bienvenidos a Zero Media — Tu mejor alternativa para hacer Publicidad</h2>
       </div>
 
       <div class="topbar-right">
         <!-- Reloj Maestro de Emisión DOOH -->
-        <div class="master-clock" id="master-clock"
-          style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: var(--radius-sm); font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-secondary);">
-          <span style="color: var(--primary-light);">⏱️</span>
+        <div class="master-clock"id="master-clock"
+ style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: var(--radius-sm); font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-secondary);">
+          <span style="color: var(--primary-light);"></span>
           <span id="master-clock-time">--:--:--</span>
         </div>
 
@@ -126,26 +119,26 @@
         </div>
 
         <!-- Perfil del Usuario Activo -->
-        <div class="user-profile-badge" id="user-profile-badge"
-          style="display: flex; align-items: center; gap: 8px; padding: 5px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: var(--radius-sm); font-size: 0.8rem; color: #0A0B0E;">
-          <span id="user-role-icon">👋</span>
+        <div class="user-profile-badge"id="user-profile-badge"
+ style="display: flex; align-items: center; gap: 8px; padding: 5px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: var(--radius-sm); font-size: 0.8rem; color: #0A0B0E;">
+          <span id="user-role-icon"></span>
           <strong id="user-display-name">Visitante</strong>
         </div>
 
         <!-- Botón de Cerrar Sesión -->
-        <button class="btn btn-secondary btn-logout-action" id="btn-admin-logout" title="Cerrar Sesión"
-          style="border-color: rgba(148, 163, 184, 0.3); padding: 6px 10px; font-size: 0.8rem; display: none;">
-          <span>🚪</span> Salir
+        <button class="btn btn-secondary btn-logout-action"id="btn-admin-logout"title="Cerrar Sesión"
+ style="border-color: rgba(148, 163, 184, 0.3); padding: 6px 10px; font-size: 0.8rem; display: none;">
+ Salir
         </button>
 
-        <button class="btn btn-secondary" id="btn-revoke-session"
-          title="Cerrar vinculación de pantalla para volver a pedir código o escanear QR"
-          style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444; display: none;">
-          <span>🔒</span> Desvincular / Pedir Código
+        <button class="btn btn-secondary"id="btn-revoke-session"
+ title="Cerrar vinculación de pantalla para volver a pedir código o escanear QR"
+ style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444; display: none;">
+ Desvincular / Pedir Código
         </button>
 
-        <button class="btn btn-primary" id="btn-open-pairing-modal" style="display: none;">
-          <span>➕</span> Vincular Pantalla TV
+        <button class="btn btn-primary"id="btn-open-pairing-modal"style="display: none;">
+ Vincular Pantalla TV
         </button>
       </div>
     </header>
@@ -154,28 +147,28 @@
     <main class="content-area">
 
       <!-- ================= VISTA 0: BIENVENIDOS A ZERO MEDIA ================= -->
-      <section class="view-section active" id="view-welcome">
+      <section class="view-section active"id="view-welcome">
 
         <div class="welcome-hero-container">
 
           <div class="welcome-header">
-            <div class="title-glow-aura" aria-hidden="true"></div>
+            <div class="title-glow-aura"aria-hidden="true"></div>
             <div class="welcome-badge">
               <span class="welcome-badge-dot"></span>
               <span>Red Inteligente de Publicidad Digital DOOH</span>
             </div>
 
             <h1 class="welcome-main-title">
-              Bienvenidos a <span class="gradient-text">Zero Media</span>
+ Bienvenidos a <span class="gradient-text">Zero Media</span>
             </h1>
 
             <p class="welcome-tagline">
-              Tu mejor alternativa para hacer Publicidad
+ Tu mejor alternativa para hacer Publicidad
             </p>
 
             <p class="welcome-description">
-              Impulsa tu negocio con pantallas comerciales de alta visibilidad. Elige tu televisor, publica tus anuncios
-              y llega a miles de personas en tiempo real.
+ Impulsa tu negocio con pantallas comerciales de alta visibilidad. Elige tu televisor, publica tus anuncios
+ y llega a miles de personas en tiempo real.
             </p>
           </div>
 
@@ -184,12 +177,12 @@
             <!-- TARJETA 1: ENTRAR COMO ADMINISTRADOR -->
             <div class="welcome-access-card card-admin">
               <div class="welcome-card-body">
-                <div class="welcome-card-icon">👑</div>
+                <div class="welcome-card-icon"></div>
                 <span class="welcome-card-badge admin-badge">Control Maestro</span>
                 <h3 class="welcome-card-title">Administrador</h3>
                 <p class="welcome-card-desc">
-                  Acceso exclusivo para vincular pantallas Android TV, fijar tarifas comerciales por ubicación y
-                  moderar/aprobar publicidades de clientes.
+ Acceso exclusivo para vincular pantallas Android TV, fijar tarifas comerciales por ubicación y
+ moderar/aprobar publicidades de clientes.
                 </p>
                 <ul class="welcome-card-features">
                   <li><span>✓</span> Vincular televisores físicos con código PIN</li>
@@ -197,20 +190,20 @@
                   <li><span>✓</span> Bandeja de aprobación de anuncios entrantes</li>
                 </ul>
               </div>
-              <button class="btn btn-primary welcome-action-btn btn-admin-action" id="btn-welcome-admin">
-                <span>👑</span> Entrar como Administrador
+              <button class="btn btn-primary welcome-action-btn btn-admin-action"id="btn-welcome-admin">
+ Entrar como Administrador
               </button>
             </div>
 
             <!-- TARJETA 2: ENTRAR COMO USUARIO -->
             <div class="welcome-access-card card-user">
               <div class="welcome-card-body">
-                <div class="welcome-card-icon">📺</div>
+                <div class="welcome-card-icon"></div>
                 <span class="welcome-card-badge user-badge">Publicidad para Clientes</span>
                 <h3 class="welcome-card-title">Usuario Anunciante</h3>
                 <p class="welcome-card-desc">
-                  Publica tus fotos, videos o GIFs en cualquier televisor de nuestra red comercial. Crea tu cuenta 100%
-                  web sin instalar ninguna aplicación.
+ Publica tus fotos, videos o GIFs en cualquier televisor de nuestra red comercial. Crea tu cuenta 100%
+ web sin instalar ninguna aplicación.
                 </p>
                 <ul class="welcome-card-features">
                   <li><span>✓</span> Catálogo de pantallas con tarifas y cupos</li>
@@ -218,8 +211,8 @@
                   <li><span>✓</span> Contador de emisiones y métricas en vivo</li>
                 </ul>
               </div>
-              <button class="btn welcome-action-btn btn-user-action" id="btn-welcome-user">
-                <span>🎬</span> Entrar como Usuario
+              <button class="btn welcome-action-btn btn-user-action"id="btn-welcome-user">
+ Entrar como Usuario
               </button>
             </div>
           </div>
@@ -247,18 +240,18 @@
       </section>
 
       <!-- ================= VISTA 1: PANTALLAS EN VIVO ================= -->
-      <section class="view-section" id="view-devices">
+      <section class="view-section"id="view-devices">
         <!-- Section Header Principal Centrado -->
         <div class="section-header">
           <span class="section-header-badge">Monitoreo & Telemetría en Vivo</span>
           <h3 class="section-title">Dispositivos y Pantallas Conectadas</h3>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Monitorea en tiempo real la emisión publicitaria, el estado de salud, temperatura y conectividad de cada televisor en la red.
+ Monitorea en tiempo real la emisión publicitaria, el estado de salud, temperatura y conectividad de cada televisor en la red.
           </p>
           <div class="section-actions">
-            <button class="btn btn-secondary btn-icon-refresh" id="btn-refresh-devices" title="Refrescar pantallas" aria-label="Refrescar pantallas">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <button class="btn btn-secondary btn-icon-refresh"id="btn-refresh-devices"title="Refrescar pantallas"aria-label="Refrescar pantallas">
+              <svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
           </div>
         </div>
@@ -267,19 +260,19 @@
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-title">Pantallas Conectadas</div>
-            <div class="stat-value" id="stat-total-screens">3</div>
+            <div class="stat-value"id="stat-total-screens">3</div>
             <div class="stat-subtext">Android TV / Google TV</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-title">Transmisión Activa</div>
-            <div class="stat-value" id="stat-online-screens">3</div>
+            <div class="stat-value"id="stat-online-screens">3</div>
             <div class="stat-subtext">En reproducción continua</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-title">Publicidades Totales</div>
-            <div class="stat-value" id="stat-total-ads">9 Anuncios</div>
+            <div class="stat-value"id="stat-total-ads">9 Anuncios</div>
             <div class="stat-subtext">Videos, Fotos y GIFs</div>
           </div>
 
@@ -291,65 +284,65 @@
         </div>
 
         <!-- Devices Grid -->
-        <div class="devices-grid" id="devices-container">
+        <div class="devices-grid"id="devices-container">
           <!-- Generado dinámicamente por JavaScript -->
         </div>
       </section>
 
       <!-- ================= VISTA 2: APROBACIONES PENDIENTES (ADMIN EXCLUSIVO) ================= -->
-      <section class="view-section" id="view-approvals">
+      <section class="view-section"id="view-approvals">
         <div class="section-header header-amber">
           <span class="section-header-badge badge-amber">Moderación y Control de Calidad</span>
           <h3 class="section-title">Bandeja de Aprobación de Publicidades</h3>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Revisa, previsualiza y autoriza las solicitudes de publicidad enviadas por usuarios anunciantes. Al aprobar un anuncio, este entrará en rotación activa al instante.
+ Revisa, previsualiza y autoriza las solicitudes de publicidad enviadas por usuarios anunciantes. Al aprobar un anuncio, este entrará en rotación activa al instante.
           </p>
           <div class="section-actions">
-            <button class="btn btn-secondary btn-icon-refresh" id="btn-refresh-approvals" title="Refrescar aprobaciones" aria-label="Refrescar aprobaciones">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <button class="btn btn-secondary btn-icon-refresh"id="btn-refresh-approvals"title="Refrescar aprobaciones"aria-label="Refrescar aprobaciones">
+              <svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
           </div>
         </div>
 
-        <div class="approvals-grid" id="pending-approvals-container">
+        <div class="approvals-grid"id="pending-approvals-container">
           <!-- Generado dinámicamente por JavaScript -->
         </div>
       </section>
 
       <!-- ================= VISTA 2.5: COTIZACIONES DESDE LA LANDING ================= -->
-      <section class="view-section" id="view-quotes">
+      <section class="view-section"id="view-quotes">
         <div class="section-header header-emerald">
-          <span class="section-header-badge badge-emerald">📩 Leads Comerciales Web</span>
+          <span class="section-header-badge badge-emerald"> Leads Comerciales Web</span>
           <h3 class="section-title">Solicitudes de Cotización</h3>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Revisa los requerimientos enviados desde el formulario de la landing page, los formatos seleccionados y su estado de seguimiento.
+ Revisa los requerimientos enviados desde el formulario de la landing page, los formatos seleccionados y su estado de seguimiento.
           </p>
           <div class="section-actions">
-            <button class="btn btn-secondary" id="btn-refresh-quotes">
-              <span>🔄</span> Actualizar Cotizaciones
+            <button class="btn btn-secondary"id="btn-refresh-quotes">
+ Actualizar Cotizaciones
             </button>
           </div>
         </div>
 
-        <div class="approvals-grid" id="quotes-container">
+        <div class="approvals-grid"id="quotes-container">
           <!-- Generado dinámicamente por JavaScript -->
         </div>
       </section>
 
       <!-- ================= VISTA 3: LISTA DE CAMPAÑAS ================= -->
-      <section class="view-section" id="view-playlists">
+      <section class="view-section"id="view-playlists">
         <div class="section-header header-indigo">
           <span class="section-header-badge badge-indigo">Parrilla y Gestión Multimedia</span>
           <h3 class="section-title">Programación de Publicidad por Televisor</h3>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Selecciona cualquier pantalla vinculada para administrar su secuencia de videos, fotos y GIFs de forma individual, configurar duraciones y horarios de encendido y apagado.
+ Selecciona cualquier pantalla vinculada para administrar su secuencia de videos, fotos y GIFs de forma individual, configurar duraciones y horarios de encendido y apagado.
           </p>
           <div class="section-actions">
-            <button class="btn btn-primary" id="btn-sync-all">
-              Sincronizar Todos los Televisores
+            <button class="btn btn-primary"id="btn-sync-all">
+ Sincronizar Todos los Televisores
             </button>
           </div>
         </div>
@@ -361,31 +354,31 @@
               <div>
                 <strong>Seleccionar Televisor Vinculado:</strong>
                 <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: normal;">Elige el televisor cuya
-                  publicidad deseas administrar:</div>
+ publicidad deseas administrar:</div>
               </div>
             </div>
 
             <div class="tv-selector-controls">
-              <select id="campaign-tv-select" class="form-input tv-dropdown">
+              <select id="campaign-tv-select"class="form-input tv-dropdown">
                 <!-- Rellenado dinámicamente con los televisores vinculados -->
               </select>
             </div>
           </div>
 
           <!-- Quick TV Chips Bar -->
-          <div class="tv-chips-bar" id="tv-chips-container">
+          <div class="tv-chips-bar"id="tv-chips-container">
             <!-- Chips interactivos de televisores vinculados -->
           </div>
 
           <!-- Selected TV Overview Card -->
-          <div class="selected-tv-banner" id="selected-tv-banner">
+          <div class="selected-tv-banner"id="selected-tv-banner">
             <div class="tv-banner-left">
               <div class="tv-banner-status">
                 <span class="status-dot"></span>
                 <span id="tv-banner-status-text">TRANSMITIENDO EN VIVO</span>
               </div>
-              <h4 id="tv-banner-name">Samsung 65' UHD — Sala de Espera</h4>
-              <div class="tv-banner-meta" id="tv-banner-meta">
+              <h4 id="tv-banner-name">Samsung 65'UHD — Sala de Espera</h4>
+              <div class="tv-banner-meta"id="tv-banner-meta">
                 <span>Sede Principal, Piso 1</span>
                 <span>• IP: 192.168.1.105</span>
                 <span>• Resolución: 3840x2160 (4K)</span>
@@ -395,16 +388,16 @@
             <div class="tv-banner-right">
               <div class="tv-banner-stats">
                 <div class="stat-mini">
-                  <span class="stat-mini-val" id="tv-banner-ad-count">3</span>
+                  <span class="stat-mini-val"id="tv-banner-ad-count">3</span>
                   <span class="stat-mini-lbl">Anuncios en Bucle</span>
                 </div>
                 <div class="stat-mini">
-                  <span class="stat-mini-val" id="tv-banner-cycle-time">42s</span>
+                  <span class="stat-mini-val"id="tv-banner-cycle-time">42s</span>
                   <span class="stat-mini-lbl">Ciclo Total</span>
                 </div>
               </div>
-              <button class="btn btn-primary" id="btn-push-to-selected-tv">
-                Publicar y Sincronizar en este TV
+              <button class="btn btn-primary"id="btn-push-to-selected-tv">
+ Publicar y Sincronizar en este TV
               </button>
             </div>
           </div>
@@ -417,65 +410,65 @@
           <div class="workspace-column">
             <div class="workspace-card-header">
               <h4>Previsualización en Vivo de este Televisor</h4>
-              <span class="badge-live-tv" id="simulator-tv-tag">TV: Recepción</span>
+              <span class="badge-live-tv"id="simulator-tv-tag">TV: Recepción</span>
             </div>
 
             <!-- TV FRAME SIMULATOR -->
             <div class="tv-simulator-box">
               <div class="tv-frame">
-                <div class="tv-screen-content" id="simulator-media-container">
+                <div class="tv-screen-content"id="simulator-media-container">
                   <!-- Rendered dynamically (video, image or gif) -->
                 </div>
 
                 <!-- Ticker overlay at bottom of simulator -->
-                <div class="tv-ticker-bar" id="simulator-ticker">
+                <div class="tv-ticker-bar"id="simulator-ticker">
                   <span class="ticker-icon">EN VIVO</span>
-                  <span class="ticker-text" id="simulator-ticker-text">0Media Digital Signage — Programación Exclusiva
-                    de esta Pantalla</span>
+                  <span class="ticker-text"id="simulator-ticker-text">0Media Digital Signage — Programación Exclusiva
+ de esta Pantalla</span>
                 </div>
               </div>
 
               <!-- Simulator Controls Row -->
               <div class="simulator-controls-row">
-                <button class="btn-sim-control" id="btn-sim-prev" title="Anterior" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-                <div class="simulator-dots" id="simulator-indicators">
+                <button class="btn-sim-control"id="btn-sim-prev"title="Anterior"aria-label="Anterior"><svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <div class="simulator-dots"id="simulator-indicators">
                   <!-- Dots interactivos -->
                 </div>
-                <button class="btn-sim-control" id="btn-sim-next" title="Siguiente" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-                <span class="sim-timer-pill" id="sim-timer-pill">Diapositiva: 1 / 3</span>
+                <button class="btn-sim-control"id="btn-sim-next"title="Siguiente"aria-label="Siguiente"><svg width="16"height="16"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                <span class="sim-timer-pill"id="sim-timer-pill">Diapositiva: 1 / 3</span>
               </div>
             </div>
 
             <!-- ZONA DE SUBIDA MULTIMEDIA INDEPENDIENTE PARA ESTE TV -->
-            <div class="upload-zone-card" id="drop-zone-upload">
+            <div class="upload-zone-card"id="drop-zone-upload">
               <div class="upload-zone-header">
                 <div class="upload-zone-title">
                   <div>
                     <strong>Añadir Publicidad a este Televisor</strong>
                     <div style="font-size: 0.78rem; color: var(--text-muted);">Sube videos, fotos o GIFs que se
-                      proyectarán solo en esta pantalla:</div>
+ proyectarán solo en esta pantalla:</div>
                   </div>
                 </div>
               </div>
 
-              <div class="upload-drop-content" style="position: relative; overflow: hidden; cursor: pointer;">
+              <div class="upload-drop-content"style="position: relative; overflow: hidden; cursor: pointer;">
                 <!-- TRANSPARENT FULL-OVERLAY NATIVE FILE INPUT: 100% RELIABLE DIRECT CLICK WITH MULTIPLE SUPPORT -->
-                <input type="file" id="media-file-input" accept="image/*,video/*,.png,.jpg,.jpeg,.webp,.gif,.mp4,.webm"
-                  multiple
-                  style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 50;">
+                <input type="file"id="media-file-input"accept="image/*,video/*,.png,.jpg,.jpeg,.webp,.gif,.mp4,.webm"
+ multiple
+ style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 50;">
 
-                <div class="supported-formats-pills" style="pointer-events: none;">
+                <div class="supported-formats-pills"style="pointer-events: none;">
                   <span class="format-pill format-video">Videos: MP4, WebM</span>
                   <span class="format-pill format-image">Fotos: JPG, PNG, WebP (4K)</span>
                   <span class="format-pill format-gif">Animaciones: GIF</span>
                 </div>
 
-                <p class="drop-text" style="pointer-events: none;">Arrastra tus archivos aquí o haz clic para
-                  seleccionar 1 o varios videos y fotos a la vez para el carrusel</p>
+                <p class="drop-text"style="pointer-events: none;">Arrastra tus archivos aquí o haz clic para
+ seleccionar 1 o varios videos y fotos a la vez para el carrusel</p>
 
-                <div class="btn btn-primary" id="btn-trigger-upload-visual"
-                  style="pointer-events: none; display: inline-flex; align-items: center; gap: 8px;">
-                  Seleccionar Videos o Fotos (Uno o Varios)
+                <div class="btn btn-primary"id="btn-trigger-upload-visual"
+ style="pointer-events: none; display: inline-flex; align-items: center; gap: 8px;">
+ Seleccionar Videos o Fotos (Uno o Varios)
                 </div>
               </div>
             </div>
@@ -483,41 +476,41 @@
 
           <!-- COLUMNA DERECHA: SECUENCIA DE PUBLICIDAD ASIGNADA A ESTE TV -->
           <div class="workspace-column">
-            <div class="workspace-card-header" style="flex-wrap: wrap; gap: 8px;">
+            <div class="workspace-card-header"style="flex-wrap: wrap; gap: 8px;">
               <div>
                 <h4>Secuencia de Reproducción Asignada</h4>
                 <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
-                  Reordena, previsualiza o elimina los anuncios específicos de este televisor.
+ Reordena, previsualiza o elimina los anuncios específicos de este televisor.
                 </div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <button class="btn btn-secondary" id="btn-clear-all-tv-ads"
-                  style="font-size: 0.78rem; padding: 5px 10px; border-color: rgba(239,68,68,0.4); color: #EF4444;"
-                  title="Quitar todas las publicidades anteriores">
-                  Borrar Todas
+                <button class="btn btn-secondary"id="btn-clear-all-tv-ads"
+ style="font-size: 0.78rem; padding: 5px 10px; border-color: rgba(239,68,68,0.4); color: #EF4444;"
+ title="Quitar todas las publicidades anteriores">
+ Borrar Todas
                 </button>
-                <span class="badge-counter" id="tv-items-badge">0 Anuncios</span>
+                <span class="badge-counter"id="tv-items-badge">0 Anuncios</span>
               </div>
             </div>
 
             <!-- PANEL DE CONTROL Y AJUSTE DE TIEMPOS DE PUBLICIDAD -->
-            <div class="duration-control-panel" id="duration-control-panel">
+            <div class="duration-control-panel"id="duration-control-panel">
               <div class="duration-panel-top">
                 <div class="duration-panel-title-wrap">
                   <div>
                     <h5 class="duration-panel-title">Tiempos y Duración de la Publicidad</h5>
                     <p class="duration-panel-desc">Ajusta cuántos segundos permanece cada video, foto o GIF en la
-                      pantalla</p>
+ pantalla</p>
                   </div>
                 </div>
                 <div class="duration-stats-strip">
                   <div class="dur-stat-item">
                     <span class="dur-stat-label">Ciclo Total:</span>
-                    <strong class="dur-stat-value" id="stat-cycle-seconds">0s</strong>
+                    <strong class="dur-stat-value"id="stat-cycle-seconds">0s</strong>
                   </div>
                   <div class="dur-stat-item">
                     <span class="dur-stat-label">Promedio:</span>
-                    <strong class="dur-stat-value" id="stat-avg-seconds">0s</strong>
+                    <strong class="dur-stat-value"id="stat-avg-seconds">0s</strong>
                   </div>
                 </div>
               </div>
@@ -525,28 +518,28 @@
               <!-- CONTROLES RÁPIDOS: SOLO LAS OPCIONES SOLICITADAS -->
               <div class="duration-panel-actions">
                 <div class="duration-presets-row">
-                  <div class="duration-preset-pills" id="global-duration-pills">
-                    <button type="button" class="btn-time-pill" data-seconds="15">15 seg</button>
-                    <button type="button" class="btn-time-pill" data-seconds="30">30 seg</button>
-                    <button type="button" class="btn-time-pill" data-seconds="60">1 min</button>
+                  <div class="duration-preset-pills"id="global-duration-pills">
+                    <button type="button"class="btn-time-pill"data-seconds="15">15 seg</button>
+                    <button type="button"class="btn-time-pill"data-seconds="30">30 seg</button>
+                    <button type="button"class="btn-time-pill"data-seconds="60">1 min</button>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- TIRA DE AGRUPACIÓN Y FILTRADO POR USUARIO (COLORES PARTICULARES) -->
-            <div class="playlist-client-filters-bar" id="playlist-client-filters" style="display: none;">
+            <div class="playlist-client-filters-bar"id="playlist-client-filters"style="display: none;">
               <div class="client-filter-header">
                 <span class="client-filter-title">Anunciantes en esta Pantalla (Agrupados por Color):</span>
                 <span class="client-filter-subtitle">Haz clic para filtrar y ver las publicidades de cada usuario</span>
               </div>
-              <div class="client-filter-pills" id="client-filter-pills">
+              <div class="client-filter-pills"id="client-filter-pills">
                 <!-- Píldoras de colores por cliente -->
               </div>
             </div>
 
             <!-- List of Ads Assigned to Selected TV -->
-            <div class="tv-playlist-items-list" id="tv-playlist-items-container">
+            <div class="tv-playlist-items-list"id="tv-playlist-items-container">
               <!-- Rendered by JavaScript dynamically -->
             </div>
           </div>
@@ -555,63 +548,63 @@
       </section>
 
       <!-- ================= VISTA 4: PANEL DE USUARIO ANUNCIANTE (PONER PUBLICIDAD) ================= -->
-      <section class="view-section" id="view-user-portal">
+      <section class="view-section"id="view-user-portal">
         <!-- Banner de carrito importado desde la Landing (zm_cart) -->
-        <div id="user-cart-import-banner" style="display: none; margin-bottom: 18px;"></div>
+        <div id="user-cart-import-banner"style="display: none; margin-bottom: 18px;"></div>
 
         <!-- Switcher de pantallas si el usuario está vinculado a más de una -->
-        <div class="user-portal-tv-switcher" id="user-portal-tv-switcher" style="display: none;"></div>
+        <div class="user-portal-tv-switcher"id="user-portal-tv-switcher"style="display: none;"></div>
 
         <!-- Banner del Televisor asignado -->
-        <div class="user-portal-banner" id="user-portal-banner">
+        <div class="user-portal-banner"id="user-portal-banner">
           <div class="user-portal-tv-info">
             <span
-              style="font-size: 0.8rem; color: #C2410C; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">📺
-              Pantalla Asignada para Publicitar</span>
+ style="font-size: 0.8rem; color: #C2410C; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+ Pantalla Asignada para Publicitar</span>
             <h2 id="user-portal-tv-name">Cargando Televisor...</h2>
-            <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 3px;" id="user-portal-tv-location">📍
-              Ubicación</div>
-            <div class="user-portal-tv-badges" style="margin-top: 10px;">
-              <span class="device-tariff-badge" id="user-portal-tv-tariff">💵 Tarifa: --</span>
-              <span class="device-slots-badge" id="user-portal-tv-slots">📊 Cupos: --</span>
-              <span class="status-badge status-online">🟢 Transmitiendo al Aire</span>
+            <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 3px;"id="user-portal-tv-location">
+ Ubicación</div>
+            <div class="user-portal-tv-badges"style="margin-top: 10px;">
+              <span class="device-tariff-badge"id="user-portal-tv-tariff"> Tarifa: --</span>
+              <span class="device-slots-badge"id="user-portal-tv-slots"> Cupos: --</span>
+              <span class="status-badge status-online"> Transmitiendo al Aire</span>
             </div>
           </div>
 
           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <button class="btn btn-secondary" id="btn-user-open-catalog"
-              style="padding: 12px 18px; font-size: 0.92rem; gap: 8px;">
-              <span>🔗</span> Quiero vincularme a un dispositivo
+            <button class="btn btn-secondary"id="btn-user-open-catalog"
+ style="padding: 12px 18px; font-size: 0.92rem; gap: 8px;">
+ Quiero vincularme a un dispositivo
             </button>
-            <button class="btn btn-primary" id="btn-user-open-upload"
-              style="padding: 10px 20px; font-size: 0.92rem; gap: 8px;">
-              <span>➕</span> Subir Nueva Publicidad
+            <button class="btn btn-primary"id="btn-user-open-upload"
+ style="padding: 10px 20px; font-size: 0.92rem; gap: 8px;">
+ Subir Nueva Publicidad
             </button>
           </div>
         </div>
 
         <!-- SECCIÓN: MIS PUBLICIDADES EN ESTE TELEVISOR -->
         <div class="section-header header-emerald">
-          <span class="section-header-badge badge-emerald">📊 Emisión Comercial en Vivo</span>
+          <span class="section-header-badge badge-emerald"> Emisión Comercial en Vivo</span>
           <h3 class="section-title">Mis Publicidades en esta Pantalla</h3>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Supervisa el estado de tus fotos, videos y animaciones asignados a este televisor y verifica el conteo de emisiones en vivo.
+ Supervisa el estado de tus fotos, videos y animaciones asignados a este televisor y verifica el conteo de emisiones en vivo.
           </p>
           <div class="section-actions">
-            <button class="btn btn-secondary" id="btn-refresh-user-ads">
-              <span>🔄</span> Actualizar Estado
+            <button class="btn btn-secondary"id="btn-refresh-user-ads">
+ Actualizar Estado
             </button>
           </div>
         </div>
 
-        <div class="user-ads-grid" id="user-portal-ads-container">
+        <div class="user-ads-grid"id="user-portal-ads-container">
           <!-- Rellenado dinámicamente con las publicidades del usuario -->
         </div>
       </section>
 
       <!-- ================= VISTA 5: PUBLICIDAD GENERAL (SOLO ADMIN) ================= -->
-      <section class="view-section" id="view-global-ads">
+      <section class="view-section"id="view-global-ads">
         <!-- Section Header Principal Centrado -->
         <div class="section-header">
           <span class="section-header-badge">Transmisión Global Simultánea</span>
@@ -620,11 +613,11 @@
           </div>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Sube y administra publicidad institucional, avisos o campañas que se transmitirán <strong>automáticamente en TODOS los televisores vinculados</strong> en la red de 0Media con máxima prioridad.
+ Sube y administra publicidad institucional, avisos o campañas que se transmitirán <strong>automáticamente en TODOS los televisores vinculados</strong> en la red de 0Media con máxima prioridad.
           </p>
           <div class="section-actions">
-            <button class="btn btn-secondary btn-icon-refresh" id="btn-refresh-global-ads" title="Actualizar red" aria-label="Actualizar red">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <button class="btn btn-secondary btn-icon-refresh"id="btn-refresh-global-ads"title="Actualizar red"aria-label="Actualizar red">
+              <svg width="18"height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
           </div>
         </div>
@@ -634,129 +627,129 @@
           <div style="display: flex; align-items: center; gap: 18px;">
             <div>
               <div
-                style="font-size: 0.78rem; color: #C2410C; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">
-                Emisión Simultánea Global
+ style="font-size: 0.78rem; color: #C2410C; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">
+ Emisión Simultánea Global
               </div>
               <h4 style="font-size: 1.15rem; color: #0A0B0E; margin: 3px 0 4px 0;">
-                Difusión en Toda la Red de Pantallas
+ Difusión en Toda la Red de Pantallas
               </h4>
               <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">
-                Estas publicidades entran en la <strong>primera posición (#1)</strong> de cada pantalla, identificadas
-                oficialmente como <strong>Administrador (0Media)</strong>.
+ Estas publicidades entran en la <strong>primera posición (#1)</strong> de cada pantalla, identificadas
+ oficialmente como <strong>Administrador (0Media)</strong>.
               </p>
             </div>
           </div>
           <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
             <div class="global-stat-box">
               <div style="font-size: 0.75rem; color: var(--text-muted);">Pantallas Conectadas</div>
-              <div style="font-size: 1.45rem; font-weight: 800; color: #60A5FA;" id="global-ads-screen-count">0</div>
+              <div style="font-size: 1.45rem; font-weight: 800; color: #60A5FA;"id="global-ads-screen-count">0</div>
             </div>
             <div class="global-stat-box">
               <div style="font-size: 0.75rem; color: var(--text-muted);">Publicidades Generales</div>
-              <div style="font-size: 1.45rem; font-weight: 800; color: #34D399;" id="global-ads-total-count">0</div>
+              <div style="font-size: 1.45rem; font-weight: 800; color: #34D399;"id="global-ads-total-count">0</div>
             </div>
           </div>
         </div>
 
         <!-- Tarjeta de Subida de Publicidad General -->
         <div class="global-upload-card"
-          style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+ style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
           <div
-            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+ style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <div>
                 <h4 style="color: #0A0B0E; font-size: 1rem; margin: 0; font-weight: 600;">Publicar en Todas las Pantallas</h4>
                 <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">El archivo se transmitirá a
-                  cada televisor conectado con prioridad máxima</div>
+ cada televisor conectado con prioridad máxima</div>
               </div>
             </div>
             <span
-              style="font-size: 0.75rem; background: var(--primary-subtle); color: #C2410C; border: 1px solid rgba(255, 138, 31, 0.45); padding: 3px 10px; border-radius: var(--radius-sm); font-weight: 700;">
-              Emisor: Admin
+ style="font-size: 0.75rem; background: var(--primary-subtle); color: #C2410C; border: 1px solid rgba(255, 138, 31, 0.45); padding: 3px 10px; border-radius: var(--radius-sm); font-weight: 700;">
+ Emisor: Admin
             </span>
           </div>
 
           <form id="form-upload-global-ad">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;" class="global-upload-grid">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"class="global-upload-grid">
               <!-- Dropzone / Selector de archivo -->
               <div>
-                <input type="file" id="global-media-file-input" accept="image/*,video/mp4,video/webm,image/gif"
-                  style="display: none;">
-                <div class="drop-zone-upload" id="global-drop-zone-upload"
-                  style="min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 2px dashed rgba(59, 130, 246, 0.4); border-radius: 12px; background: rgba(15, 23, 42, 0.5); padding: 18px; text-align: center; transition: all 0.2s;">
+                <input type="file"id="global-media-file-input"accept="image/*,video/mp4,video/webm,image/gif"
+ style="display: none;">
+                <div class="drop-zone-upload"id="global-drop-zone-upload"
+ style="min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 2px dashed rgba(59, 130, 246, 0.4); border-radius: 12px; background: rgba(15, 23, 42, 0.5); padding: 18px; text-align: center; transition: all 0.2s;">
                   <div id="global-upload-prompt">
                     <strong style="color: #0A0B0E; font-size: 0.92rem;">Arrastra aquí tu foto, video o GIF</strong>
                     <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">O haz clic para explorar
-                      en tu computadora</div>
+ en tu computadora</div>
                     <div style="font-size: 0.72rem; color: #C2410C; margin-top: 8px;">Soporta JPG, PNG, MP4 (1080p/4K) y
-                      GIF animado</div>
+ GIF animado</div>
                   </div>
                   <!-- Preview interna cuando se selecciona -->
                   <div id="global-upload-preview"
-                    style="display: none; width: 100%; height: 180px; position: relative;">
+ style="display: none; width: 100%; height: 180px; position: relative;">
                     <img id="global-preview-img"
-                      style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: none;"
-                      alt="Preview">
+ style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: none;"
+ alt="Preview">
                     <video id="global-preview-vid"
-                      style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: none;" muted
-                      loop></video>
-                    <button type="button" id="btn-remove-global-preview"
-                      style="position: absolute; top: 6px; right: 6px; background: rgba(239, 68, 68, 0.85); color: #FFF; border: none; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"
-                      title="Cambiar archivo">&times;</button>
+ style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: none;"muted
+ loop></video>
+                    <button type="button"id="btn-remove-global-preview"
+ style="position: absolute; top: 6px; right: 6px; background: rgba(239, 68, 68, 0.85); color: #FFF; border: none; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"
+ title="Cambiar archivo">&times;</button>
                   </div>
                 </div>
               </div>
 
               <!-- Metadatos de la Publicidad -->
               <div style="display: flex; flex-direction: column; gap: 14px;">
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label class="form-label" for="input-global-ad-title">Título de la Publicidad General:</label>
-                  <input type="text" id="input-global-ad-title" class="form-input"
-                    placeholder="Ej. Campaña 0Media Verano 2026" required>
+                <div class="form-group"style="margin-bottom: 0;">
+                  <label class="form-label"for="input-global-ad-title">Título de la Publicidad General:</label>
+                  <input type="text"id="input-global-ad-title"class="form-input"
+ placeholder="Ej. Campaña 0Media Verano 2026"required>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group"style="margin-bottom: 0;">
                   <label class="form-label">Duración en Pantalla:</label>
-                  <input type="hidden" id="input-global-ad-duration" value="15">
-                  <div class="duration-preset-pills" id="global-duration-presets" style="margin-top: 4px;">
-                    <button type="button" class="btn-time-pill active" data-dur="15">15 seg</button>
-                    <button type="button" class="btn-time-pill" data-dur="30">30 seg</button>
-                    <button type="button" class="btn-time-pill" data-dur="60">1 min</button>
+                  <input type="hidden"id="input-global-ad-duration"value="15">
+                  <div class="duration-preset-pills"id="global-duration-presets"style="margin-top: 4px;">
+                    <button type="button"class="btn-time-pill active"data-dur="15">15 seg</button>
+                    <button type="button"class="btn-time-pill"data-dur="30">30 seg</button>
+                    <button type="button"class="btn-time-pill"data-dur="60">1 min</button>
                   </div>
                 </div>
 
                 <!-- SELECCIÓN DE DISPOSITIVOS DE DESTINO -->
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group"style="margin-bottom: 0;">
                   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
-                    <label class="form-label" style="margin-bottom: 0; display: flex; align-items: center; gap: 6px;">
-                      Dispositivos de Destino:
+                    <label class="form-label"style="margin-bottom: 0; display: flex; align-items: center; gap: 6px;">
+ Dispositivos de Destino:
                     </label>
-                    <label class="check-all-devices-label" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.8rem; color: #C2410C; font-weight: 600; background: rgba(59, 130, 246, 0.12); padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.3); user-select: none; transition: all 0.2s;">
-                      <input type="checkbox" id="check-all-devices-global" checked style="accent-color: #3B82F6; width: 16px; height: 16px; cursor: pointer;">
+                    <label class="check-all-devices-label"style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.8rem; color: #C2410C; font-weight: 600; background: rgba(59, 130, 246, 0.12); padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.3); user-select: none; transition: all 0.2s;">
+                      <input type="checkbox"id="check-all-devices-global"checked style="accent-color: #3B82F6; width: 16px; height: 16px; cursor: pointer;">
                       <span>En todos los dispositivos</span>
                     </label>
                   </div>
                   
                   <!-- Barra horizontal deslizable con chips de selección de dispositivos -->
-                  <div class="global-devices-selector-bar" id="global-devices-selector-bar">
+                  <div class="global-devices-selector-bar"id="global-devices-selector-bar">
                     <!-- Rellenado dinámicamente con los televisores vinculados -->
                   </div>
-                  <div id="global-devices-help-text" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
-                    Casilla marcada: se emitirá en todos los televisores. Desmárcala para elegir pantallas específicas en la barra.
+                  <div id="global-devices-help-text"style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+ Casilla marcada: se emitirá en todos los televisores. Desmárcala para elegir pantallas específicas en la barra.
                   </div>
                 </div>
 
                 <!-- Resumen de Emisión Prioritaria -->
                 <div
-                  style="background: #F4F3EF; border: 1.5px solid #B8B5AD; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem;">
+ style="background: #F4F3EF; border: 1.5px solid #B8B5AD; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem;">
                   <div style="display: flex; justify-content: space-between; color: #1F2127;">
                     <span>Identidad:</span>
                     <strong style="color: #C2410C;">Administrador (0Media)</strong>
                   </div>
                   <div style="display: flex; justify-content: space-between; color: #1F2127;">
                     <span>Cobertura:</span>
-                    <strong style="color: #047857;" id="global-upload-tv-coverage">Todas las Pantallas
-                      Vinculadas</strong>
+                    <strong style="color: #047857;"id="global-upload-tv-coverage">Todas las Pantallas
+ Vinculadas</strong>
                   </div>
                   <div style="display: flex; justify-content: space-between; color: #1F2127;">
                     <span>Prioridad:</span>
@@ -764,9 +757,9 @@
                   </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary" id="btn-submit-global-ad"
-                  style="padding: 10px 18px; font-size: 0.92rem; justify-content: center; gap: 8px; margin-top: 4px;">
-                  Publicar en Todas las Pantallas
+                <button type="submit"class="btn btn-primary"id="btn-submit-global-ad"
+ style="padding: 10px 18px; font-size: 0.92rem; justify-content: center; gap: 8px; margin-top: 4px;">
+ Publicar en Todas las Pantallas
                 </button>
               </div>
             </div>
@@ -779,11 +772,11 @@
           <h3 class="section-title">Publicidades Generales en Emisión</h3>
           <div class="section-title-divider"></div>
           <p class="section-subtitle">
-            Estas publicidades se están reproduciendo activamente en la posición prioritaria #1 de todos los televisores vinculados. Puedes modificar su duración o retirarlas en cualquier momento.
+ Estas publicidades se están reproduciendo activamente en la posición prioritaria #1 de todos los televisores vinculados. Puedes modificar su duración o retirarlas en cualquier momento.
           </p>
         </div>
 
-        <div class="global-ads-grid" id="global-ads-container">
+        <div class="global-ads-grid"id="global-ads-container">
           <!-- Rellenado dinámicamente con JavaScript -->
         </div>
       </section>
@@ -792,105 +785,105 @@
   </div>
 
   <!-- ================= MODAL: CATÁLOGO DE DISPOSITIVOS DISPONIBLES (PARA USUARIOS) ================= -->
-  <div class="modal-backdrop" id="available-devices-modal">
-    <div class="modal-window" style="max-width: 680px;">
+  <div class="modal-backdrop"id="available-devices-modal">
+    <div class="modal-window"style="max-width: 680px;">
       <div class="modal-header">
-        <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
-          <span>📺</span> Pantallas Disponibles para Publicitar
+        <h3 class="modal-title"style="display: flex; align-items: center; gap: 8px;">
+ Pantallas Disponibles para Publicitar
         </h3>
-        <button type="button" class="modal-close-btn" id="btn-close-available-devices-modal"
-          title="Cerrar">&times;</button>
+        <button type="button"class="modal-close-btn"id="btn-close-available-devices-modal"
+ title="Cerrar">&times;</button>
       </div>
 
-      <div class="modal-body" style="gap: 14px; max-height: 70vh; overflow-y: auto;">
+      <div class="modal-body"style="gap: 14px; max-height: 70vh; overflow-y: auto;">
         <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-          Explora los televisores activos en la red con sus especificaciones, tarifas y cupos comerciales. Vincúlate a
-          las pantallas donde desees mostrar tu publicidad:
+ Explora los televisores activos en la red con sus especificaciones, tarifas y cupos comerciales. Vincúlate a
+ las pantallas donde desees mostrar tu publicidad:
         </p>
 
-        <div id="available-devices-list" style="display: flex; flex-direction: column; gap: 12px;">
+        <div id="available-devices-list"style="display: flex; flex-direction: column; gap: 12px;">
           <!-- Generado dinámicamente con especificaciones de cada TV -->
         </div>
       </div>
 
-      <div class="modal-footer" style="justify-content: space-between;">
+      <div class="modal-footer"style="justify-content: space-between;">
         <span style="font-size: 0.78rem; color: var(--text-muted);">Sin APK • Acceso 100% web desde tu navegador</span>
-        <button type="button" class="btn btn-secondary" id="btn-cancel-available-devices">Cerrar</button>
+        <button type="button"class="btn btn-secondary"id="btn-cancel-available-devices">Cerrar</button>
       </div>
     </div>
   </div>
 
   <!-- ================= MODAL: VINCULAR NUEVO TELEVISOR ================= -->
-  <div class="modal-backdrop" id="pairing-modal">
-    <div class="modal-window" style="max-width: 480px;">
+  <div class="modal-backdrop"id="pairing-modal">
+    <div class="modal-window"style="max-width: 480px;">
       <div class="modal-header">
         <h3 class="modal-title">Vincular Pantalla Android TV</h3>
-        <button type="button" class="modal-close-btn" id="btn-close-modal" title="Cerrar">&times;</button>
+        <button type="button"class="modal-close-btn"id="btn-close-modal"title="Cerrar">&times;</button>
       </div>
 
       <form id="form-pair-device">
-        <div class="modal-body" style="padding: 14px 18px; gap: 10px;">
+        <div class="modal-body"style="padding: 14px 18px; gap: 10px;">
           <div style="font-size: 0.82rem; color: var(--text-muted); text-align: center;">
-            Ingresa el <strong>código de 6 caracteres</strong> que muestra la app en tu televisor:
+ Ingresa el <strong>código de 6 caracteres</strong> que muestra la app en tu televisor:
           </div>
 
           <!-- 6-DIGIT PIN INPUTS (COMPACTO) -->
-          <div class="pin-input-container" style="margin: 2px 0 6px;">
-            <input type="text" maxlength="1" class="pin-digit" id="pin-0" autofocus>
-            <input type="text" maxlength="1" class="pin-digit" id="pin-1">
-            <input type="text" maxlength="1" class="pin-digit" id="pin-2">
-            <input type="text" maxlength="1" class="pin-digit" id="pin-3">
-            <input type="text" maxlength="1" class="pin-digit" id="pin-4">
-            <input type="text" maxlength="1" class="pin-digit" id="pin-5">
+          <div class="pin-input-container"style="margin: 2px 0 6px;">
+            <input type="text"maxlength="1"class="pin-digit"id="pin-0"autofocus>
+            <input type="text"maxlength="1"class="pin-digit"id="pin-1">
+            <input type="text"maxlength="1"class="pin-digit"id="pin-2">
+            <input type="text"maxlength="1"class="pin-digit"id="pin-3">
+            <input type="text"maxlength="1"class="pin-digit"id="pin-4">
+            <input type="text"maxlength="1"class="pin-digit"id="pin-5">
           </div>
 
           <!-- DATOS DE LA PANTALLA EN 2 COLUMNAS -->
-          <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group-grid"style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div class="form-group">
-              <label class="form-label" for="input-device-name">Nombre:</label>
-              <input type="text" id="input-device-name" class="form-input" placeholder="Ej. TV Pasillo PB" required
-                value="Mi Pantalla TV">
+              <label class="form-label"for="input-device-name">Nombre:</label>
+              <input type="text"id="input-device-name"class="form-input"placeholder="Ej. TV Pasillo PB"required
+ value="Mi Pantalla TV">
             </div>
             <div class="form-group">
-              <label class="form-label" for="input-device-location">Ubicación:</label>
-              <input type="text" id="input-device-location" class="form-input" placeholder="Ej. Planta Baja" required
-                value="Sala Principal">
+              <label class="form-label"for="input-device-location">Ubicación:</label>
+              <input type="text"id="input-device-location"class="form-input"placeholder="Ej. Planta Baja"required
+ value="Sala Principal">
             </div>
           </div>
 
           <!-- DATOS COMERCIALES DOOH EN 2 COLUMNAS -->
-          <div class="form-group-grid" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px;">
+          <div class="form-group-grid"style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px;">
             <div class="form-group">
-              <label class="form-label" for="input-device-tariff">Tarifa Comercial:</label>
-              <input type="text" id="input-device-tariff" class="form-input" placeholder="Ej. $50.00 / mes"
-                value="$50.00 / mes">
+              <label class="form-label"for="input-device-tariff">Tarifa Comercial:</label>
+              <input type="text"id="input-device-tariff"class="form-input"placeholder="Ej. $50.00 / mes"
+ value="$50.00 / mes">
             </div>
             <div class="form-group">
-              <label class="form-label" for="input-device-max-slots">Cupo Máximo:</label>
-              <input type="number" id="input-device-max-slots" class="form-input" min="1" max="50" value="10">
+              <label class="form-label"for="input-device-max-slots">Cupo Máximo:</label>
+              <input type="number"id="input-device-max-slots"class="form-input"min="1"max="50"value="10">
             </div>
           </div>
 
           <!-- CREDENCIALES DE ACCESO DEL USUARIO PARA ESTE TV -->
           <div class="form-group-grid"
-            style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;">
+ style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;">
             <div class="form-group">
-              <label class="form-label" for="input-device-user">Usuario de este TV (opcional):</label>
-              <input type="text" id="input-device-user" class="form-input" placeholder="ej. cliente_pizzeria"
-                autocomplete="off">
+              <label class="form-label"for="input-device-user">Usuario de este TV (opcional):</label>
+              <input type="text"id="input-device-user"class="form-input"placeholder="ej. cliente_pizzeria"
+ autocomplete="off">
             </div>
             <div class="form-group">
-              <label class="form-label" for="input-device-pass">Contraseña de acceso:</label>
-              <input type="password" id="input-device-pass" class="form-input" placeholder="••••••••"
-                autocomplete="new-password">
+              <label class="form-label"for="input-device-pass">Contraseña de acceso:</label>
+              <input type="password"id="input-device-pass"class="form-input"placeholder="••••••••"
+ autocomplete="new-password">
             </div>
           </div>
         </div>
 
-        <div class="modal-footer" style="padding: 10px 18px;">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btn-confirm-pairing">
-            <span>🔗</span> Autorizar y Vincular Dispositivo
+        <div class="modal-footer"style="padding: 10px 18px;">
+          <button type="button"class="btn btn-secondary"id="btn-cancel-modal">Cancelar</button>
+          <button type="submit"class="btn btn-primary"id="btn-confirm-pairing">
+ Autorizar y Vincular Dispositivo
           </button>
         </div>
       </form>
@@ -898,87 +891,87 @@
   </div>
 
   <!-- ================= MODAL: CONFIGURAR ANUNCIO SUBIDO ================= -->
-  <div class="modal-backdrop" id="upload-config-modal">
+  <div class="modal-backdrop"id="upload-config-modal">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title" id="upload-modal-title">Configurar Nueva Publicidad</h3>
-        <button class="modal-close-btn" id="btn-close-upload-modal">&times;</button>
+        <h3 class="modal-title"id="upload-modal-title">Configurar Nueva Publicidad</h3>
+        <button class="modal-close-btn"id="btn-close-upload-modal">&times;</button>
       </div>
 
       <form id="form-confirm-upload">
         <div class="modal-body">
           <!-- Preview container -->
-          <div class="upload-preview-frame" id="upload-preview-container">
+          <div class="upload-preview-frame"id="upload-preview-container">
             <!-- Filled dynamically with video or img -->
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="input-ad-title">Título o Nombre de la Publicidad:</label>
-            <input type="text" id="input-ad-title" class="form-input"
-              placeholder="Ej. Promoción 2x1 Viernes de Cervezas" required>
+            <label class="form-label"for="input-ad-title">Título o Nombre de la Publicidad:</label>
+            <input type="text"id="input-ad-title"class="form-input"
+ placeholder="Ej. Promoción 2x1 Viernes de Cervezas"required>
           </div>
 
           <div class="form-group-grid">
             <div class="form-group">
-              <label class="form-label" for="input-ad-type">Tipo de Contenido Detectado:</label>
-              <input type="text" id="input-ad-type" class="form-input" readonly
-                style="color: var(--primary-cyan); font-weight: 700;">
+              <label class="form-label"for="input-ad-type">Tipo de Contenido Detectado:</label>
+              <input type="text"id="input-ad-type"class="form-input"readonly
+ style="color: var(--primary-cyan); font-weight: 700;">
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="input-ad-duration">Duración en Pantalla:</label>
-              <input type="hidden" id="input-ad-duration" value="15">
-              <div class="duration-preset-pills" id="upload-duration-presets" style="margin-top: 6px;">
-                <button type="button" class="btn-time-pill active" data-dur="15">15 seg</button>
-                <button type="button" class="btn-time-pill" data-dur="30">30 seg</button>
-                <button type="button" class="btn-time-pill" data-dur="60">1 min</button>
+              <label class="form-label"for="input-ad-duration">Duración en Pantalla:</label>
+              <input type="hidden"id="input-ad-duration"value="15">
+              <div class="duration-preset-pills"id="upload-duration-presets"style="margin-top: 6px;">
+                <button type="button"class="btn-time-pill active"data-dur="15">15 seg</button>
+                <button type="button"class="btn-time-pill"data-dur="30">30 seg</button>
+                <button type="button"class="btn-time-pill"data-dur="60">1 min</button>
               </div>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="select-target-tv-modal">Televisor de Destino y Ubicación:</label>
-            <select id="select-target-tv-modal" class="form-input">
+            <label class="form-label"for="select-target-tv-modal">Televisor de Destino y Ubicación:</label>
+            <select id="select-target-tv-modal"class="form-input">
               <!-- Filled with linked TVs -->
             </select>
           </div>
 
           <!-- DATOS COMERCIALES DEL ANUNCIANTE Y CONTRATO -->
-          <div class="form-group-grid" style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px;">
+          <div class="form-group-grid"style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px;">
             <div class="form-group">
-              <label class="form-label" for="input-ad-client-name">👤 ¿A quién pertenece? (Cliente / Empresa):</label>
-              <input type="text" id="input-ad-client-name" class="form-input" placeholder="Ej. Pizzería Don Juan"
-                required>
+              <label class="form-label"for="input-ad-client-name"> ¿A quién pertenece? (Cliente / Empresa):</label>
+              <input type="text"id="input-ad-client-name"class="form-input"placeholder="Ej. Pizzería Don Juan"
+ required>
             </div>
             <div class="form-group">
-              <label class="form-label" for="input-ad-client-phone">📱 Teléfono / Contacto:</label>
-              <input type="text" id="input-ad-client-phone" class="form-input" placeholder="Ej. +593 999 999 999">
+              <label class="form-label"for="input-ad-client-phone"> Teléfono / Contacto:</label>
+              <input type="text"id="input-ad-client-phone"class="form-input"placeholder="Ej. +593 999 999 999">
             </div>
           </div>
 
           <!-- FECHAS DE VIGENCIA DEL CONTRATO PUBLICITARIO -->
-          <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group-grid"style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div class="form-group">
-              <label class="form-label" for="input-ad-valid-from">📅 Fecha de Inicio del Contrato:</label>
-              <input type="date" id="input-ad-valid-from" class="form-input">
+              <label class="form-label"for="input-ad-valid-from"> Fecha de Inicio del Contrato:</label>
+              <input type="date"id="input-ad-valid-from"class="form-input">
             </div>
             <div class="form-group">
-              <label class="form-label" for="input-ad-valid-to">📅 Fecha de Fin (Vencimiento):</label>
-              <input type="date" id="input-ad-valid-to" class="form-input">
+              <label class="form-label"for="input-ad-valid-to"> Fecha de Fin (Vencimiento):</label>
+              <input type="date"id="input-ad-valid-to"class="form-input">
             </div>
           </div>
 
           <div id="upload-client-notice"
-            style="display: none; padding: 10px 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; font-size: 0.8rem; color: #B45309;">
-            ℹ️ <strong>Revisión Previa:</strong> Como anunciante, tu publicidad pasará por revisión administrativa. Una
-            vez aprobada por la administración, comenzará a proyectarse de inmediato en la pantalla seleccionada.
+ style="display: none; padding: 10px 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; font-size: 0.8rem; color: #B45309;">
+            ℹ <strong>Revisión Previa:</strong> Como anunciante, tu publicidad pasará por revisión administrativa. Una
+ vez aprobada por la administración, comenzará a proyectarse de inmediato en la pantalla seleccionada.
           </div>
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-upload-modal">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btn-save-ad-to-tv">
-            <span>➕</span> Añadir Publicidad al Televisor
+          <button type="button"class="btn btn-secondary"id="btn-cancel-upload-modal">Cancelar</button>
+          <button type="submit"class="btn btn-primary"id="btn-save-ad-to-tv">
+ Añadir Publicidad al Televisor
           </button>
         </div>
       </form>
@@ -986,58 +979,58 @@
   </div>
 
   <!-- ================= MODAL: MODIFICAR TIEMPO DE DURACIÓN ================= -->
-  <div class="modal-backdrop" id="duration-modal">
-    <div class="modal-window" style="max-width: 500px;">
+  <div class="modal-backdrop"id="duration-modal">
+    <div class="modal-window"style="max-width: 500px;">
       <div class="modal-header">
-        <h3 class="modal-title">⏱️ Modificar Duración de Publicidad</h3>
-        <button class="modal-close-btn" id="btn-close-duration-modal">&times;</button>
+        <h3 class="modal-title"> Modificar Duración de Publicidad</h3>
+        <button class="modal-close-btn"id="btn-close-duration-modal">&times;</button>
       </div>
 
       <form id="form-edit-duration">
         <div class="modal-body">
-          <input type="hidden" id="edit-duration-item-id">
+          <input type="hidden"id="edit-duration-item-id">
 
           <!-- Mini preview of selected ad -->
           <div class="duration-item-preview-card">
-            <div class="duration-item-preview-thumb" id="duration-modal-thumb"></div>
+            <div class="duration-item-preview-thumb"id="duration-modal-thumb"></div>
             <div class="duration-item-preview-details">
               <strong id="duration-modal-title"
-                style="color: #0A0B0E; font-size: 0.95rem; display: block; margin-bottom: 3px;">Título de Anuncio</strong>
-              <div style="font-size: 0.78rem; color: var(--text-muted);" id="duration-modal-meta">FOTO • Televisor</div>
+ style="color: #0A0B0E; font-size: 0.95rem; display: block; margin-bottom: 3px;">Título de Anuncio</strong>
+              <div style="font-size: 0.78rem; color: var(--text-muted);"id="duration-modal-meta">FOTO • Televisor</div>
             </div>
           </div>
 
           <!-- Interactive duration selector: ONLY 7 requested options -->
-          <div class="duration-edit-box" style="text-align: center;">
+          <div class="duration-edit-box"style="text-align: center;">
             <label class="form-label"
-              style="text-align: center; font-size: 0.88rem; margin-bottom: 14px; display: block;">
-              Selecciona el tiempo de visualización:
+ style="text-align: center; font-size: 0.88rem; margin-bottom: 14px; display: block;">
+ Selecciona el tiempo de visualización:
             </label>
-            <input type="hidden" id="input-single-duration" value="15">
+            <input type="hidden"id="input-single-duration"value="15">
 
-            <div class="duration-preset-pills" id="modal-duration-pills" style="justify-content: center; gap: 8px;">
-              <button type="button" class="btn-time-pill" data-sec="15">15 seg</button>
-              <button type="button" class="btn-time-pill" data-sec="30">30 seg</button>
-              <button type="button" class="btn-time-pill" data-sec="60">1 min</button>
+            <div class="duration-preset-pills"id="modal-duration-pills"style="justify-content: center; gap: 8px;">
+              <button type="button"class="btn-time-pill"data-sec="15">15 seg</button>
+              <button type="button"class="btn-time-pill"data-sec="30">30 seg</button>
+              <button type="button"class="btn-time-pill"data-sec="60">1 min</button>
             </div>
           </div>
 
           <div
-            style="margin-top: 16px; padding: 12px 14px; background: #F4F3EF; border: 1px solid var(--border-subtle); border-radius: 8px;">
+ style="margin-top: 16px; padding: 12px 14px; background: #F4F3EF; border: 1px solid var(--border-subtle); border-radius: 8px;">
             <label
-              style="display: flex; align-items: center; gap: 9px; font-size: 0.82rem; color: var(--text-main); cursor: pointer; user-select: none;">
-              <input type="checkbox" id="check-apply-duration-all"
-                style="accent-color: #2563EB; width: 17px; height: 17px; cursor: pointer;">
+ style="display: flex; align-items: center; gap: 9px; font-size: 0.82rem; color: var(--text-main); cursor: pointer; user-select: none;">
+              <input type="checkbox"id="check-apply-duration-all"
+ style="accent-color: #2563EB; width: 17px; height: 17px; cursor: pointer;">
               <span>Aplicar también esta misma duración a <strong>todos los demás anuncios</strong> de este
-                televisor</span>
+ televisor</span>
             </label>
           </div>
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-duration-modal">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btn-save-duration">
-            <span>💾</span> Guardar Duración en TV
+          <button type="button"class="btn btn-secondary"id="btn-cancel-duration-modal">Cancelar</button>
+          <button type="submit"class="btn btn-primary"id="btn-save-duration">
+ Guardar Duración en TV
           </button>
         </div>
       </form>
@@ -1045,18 +1038,18 @@
   </div>
 
   <!-- ================= MODAL: VISOR DE PREVISUALIZACIÓN MULTIMEDIA ================= -->
-  <div class="modal-backdrop" id="preview-modal">
+  <div class="modal-backdrop"id="preview-modal">
     <div class="modal-window modal-window-large">
       <div class="modal-header">
-        <h3 class="modal-title" id="preview-modal-title">Previsualización de Publicidad</h3>
-        <button class="modal-close-btn" id="btn-close-preview-modal">&times;</button>
+        <h3 class="modal-title"id="preview-modal-title">Previsualización de Publicidad</h3>
+        <button class="modal-close-btn"id="btn-close-preview-modal">&times;</button>
       </div>
-      <div class="modal-body" style="padding: 16px;">
-        <div class="full-media-viewer" id="full-media-viewer">
+      <div class="modal-body"style="padding: 16px;">
+        <div class="full-media-viewer"id="full-media-viewer">
           <!-- Full image or video dynamically loaded -->
         </div>
-        <div class="preview-meta-row" id="preview-meta-row"
-          style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+        <div class="preview-meta-row"id="preview-meta-row"
+ style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
           <!-- Details -->
         </div>
       </div>
@@ -1064,32 +1057,30 @@
   </div>
 
   <!-- ================= MODAL: INICIO DE SESIÓN — 2 OPCIONES: ADMINISTRADOR O USUARIO ================= -->
-  <div class="modal-backdrop felix-auth-modal" id="login-modal" style="z-index: 99999;">
+  <div class="modal-backdrop felix-auth-modal"id="login-modal"style="z-index: 99999;">
     <div class="felix-auth-brand">
-      <a href="/" class="felix-logo"><i aria-hidden="true"></i>Zero Media</a>
+      <a href="/"class="felix-logo"><i aria-hidden="true"></i>Zero Media</a>
     </div>
     <div class="modal-window felix-auth-box">
       <div class="modal-header felix-auth-header">
         <h3 class="modal-title">Acceso al Sistema</h3>
-        <button type="button" class="modal-close-btn" id="btn-close-login-modal" title="Cerrar">&times;</button>
+        <button type="button"class="modal-close-btn"id="btn-close-login-modal"title="Cerrar">&times;</button>
       </div>
 
-      <div class="modal-body" style="gap: 14px;">
+      <div class="modal-body"style="gap: 14px;">
         <!-- SELECTOR DE 2 OPCIONES -->
         <div class="login-role-tabs">
-          <button type="button" class="login-tab-btn active" id="tab-login-admin" data-mode="admin">
-            <span class="tab-icon">👑</span>
+          <button type="button"class="login-tab-btn active"id="tab-login-admin"data-mode="admin">
             <span class="tab-title">Administrador</span>
             <span class="tab-subtitle">Control total y moderación</span>
           </button>
-          <button type="button" class="login-tab-btn" id="tab-login-user" data-mode="user">
-            <span class="tab-icon">📺</span>
+          <button type="button"class="login-tab-btn"id="tab-login-user"data-mode="user">
             <span class="tab-title">Usuario Anunciante</span>
             <span class="tab-subtitle">Poner publicidad en un TV</span>
           </button>
         </div>
 
-        <div id="login-error-alert" class="felix-auth-error" style="display: none;">
+        <div id="login-error-alert"class="felix-auth-error"style="display: none;">
           <!-- Error message -->
         </div>
 
@@ -1097,36 +1088,36 @@
         <form id="form-admin-login">
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <p class="felix-auth-desc">
-              Ingresa como Administrador para vincular pantallas, fijar tarifas y aprobar o rechazar anuncios.
+ Ingresa como Administrador para vincular pantallas, fijar tarifas y aprobar o rechazar anuncios.
             </p>
 
-            <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-              <label class="form-label" for="login-username">Usuario Administrador</label>
-              <input type="text" id="login-username" class="form-input" placeholder="admin" value="admin" required
-                autocomplete="username">
+            <div class="form-group"style="display: flex; flex-direction: column; gap: 6px;">
+              <label class="form-label"for="login-username">Usuario Administrador</label>
+              <input type="text"id="login-username"class="form-input"placeholder="admin"value="admin"required
+ autocomplete="username">
             </div>
 
-            <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-              <label class="form-label" for="login-password">Contraseña</label>
-              <input type="password" id="login-password" class="form-input" placeholder="••••••••" value="admin"
-                autocomplete="current-password">
+            <div class="form-group"style="display: flex; flex-direction: column; gap: 6px;">
+              <label class="form-label"for="login-password">Contraseña</label>
+              <input type="password"id="login-password"class="form-input"placeholder="••••••••"value="admin"
+ autocomplete="current-password">
             </div>
 
-            <button type="submit" class="btn felix-btn-primary" id="btn-submit-admin-login">
-              Entrar al Panel de Administrador
+            <button type="submit"class="btn felix-btn-primary"id="btn-submit-admin-login">
+ Entrar al Panel de Administrador
             </button>
           </div>
         </form>
 
         <!-- SECCIÓN 2: USUARIO ANUNCIANTE (INICIAR SESIÓN O CREAR CUENTA) -->
-        <div id="section-user-auth" style="display: none; flex-direction: column;">
+        <div id="section-user-auth"style="display: none; flex-direction: column;">
           <!-- SUB-PESTAÑAS: INICIAR SESIÓN / CREAR CUENTA -->
           <div class="user-auth-subtabs">
-            <button type="button" class="user-subtab-btn active" id="subtab-user-login">
-              <span>🔑</span> Iniciar Sesión
+            <button type="button"class="user-subtab-btn active"id="subtab-user-login">
+ Iniciar Sesión
             </button>
-            <button type="button" class="user-subtab-btn" id="subtab-user-register">
-              <span>✨</span> Crear Cuenta (Web)
+            <button type="button"class="user-subtab-btn"id="subtab-user-register">
+ Crear Cuenta (Web)
             </button>
           </div>
 
@@ -1134,111 +1125,111 @@
           <form id="form-user-login">
             <div style="display: flex; flex-direction: column; gap: 12px;">
               <p class="felix-auth-desc">
-                Ingresa con tu usuario y contraseña de anunciante para gestionar tus publicidades.
+ Ingresa con tu usuario y contraseña de anunciante para gestionar tus publicidades.
               </p>
 
-              <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-                <label class="form-label" for="login-client-username">Nombre de Usuario o Correo</label>
-                <input type="text" id="login-client-username" class="form-input" placeholder="ej. pizzerianapoles"
-                  required autocomplete="username">
+              <div class="form-group"style="display: flex; flex-direction: column; gap: 6px;">
+                <label class="form-label"for="login-client-username">Nombre de Usuario o Correo</label>
+                <input type="text"id="login-client-username"class="form-input"placeholder="ej. pizzerianapoles"
+ required autocomplete="username">
               </div>
 
-              <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-                <label class="form-label" for="login-client-password">Contraseña</label>
-                <input type="password" id="login-client-password" class="form-input" placeholder="••••••••" required
-                  autocomplete="current-password">
+              <div class="form-group"style="display: flex; flex-direction: column; gap: 6px;">
+                <label class="form-label"for="login-client-password">Contraseña</label>
+                <input type="password"id="login-client-password"class="form-input"placeholder="••••••••"required
+ autocomplete="current-password">
               </div>
 
               <!-- OPCIÓN DE ACCESO DIRECTO A PANTALLA ESPECÍFICA (LEGACY COMPATIBLE) -->
-              <div id="login-tv-select-wrap" style="display: none; flex-direction: column; gap: 6px;">
-                <label class="form-label" for="login-tv-select">Televisor asignado</label>
-                <select id="login-tv-select" class="form-input">
+              <div id="login-tv-select-wrap"style="display: none; flex-direction: column; gap: 6px;">
+                <label class="form-label"for="login-tv-select">Televisor asignado</label>
+                <select id="login-tv-select"class="form-input">
                   <option value="">Cargando pantallas disponibles...</option>
                 </select>
               </div>
 
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
-                <button type="button" id="btn-toggle-tv-direct-login" class="felix-link-btn">
-                  Acceder directo por TV
+                <button type="button"id="btn-toggle-tv-direct-login"class="felix-link-btn">
+ Acceder directo por TV
                 </button>
-                <button type="button" id="btn-switch-to-register" class="felix-link-btn strong">
+                <button type="button"id="btn-switch-to-register"class="felix-link-btn strong">
                   ¿No tienes cuenta? Regístrate gratis
                 </button>
               </div>
 
-              <button type="submit" class="btn felix-btn-primary" id="btn-submit-user-login">
-                Iniciar Sesión en Mi Panel
+              <button type="submit"class="btn felix-btn-primary"id="btn-submit-user-login">
+ Iniciar Sesión en Mi Panel
               </button>
             </div>
           </form>
 
           <!-- SUB-FORMULARIO B: CREAR CUENTA DE ANUNCIANTE (SIN APK) -->
-          <form id="form-user-register" style="display: none;">
+          <form id="form-user-register"style="display: none;">
             <div style="display: flex; flex-direction: column; gap: 10px;">
               <div class="felix-info-pill">
-                💡 <strong>Acceso 100% Web:</strong> Crea tu cuenta, elige la pantalla y sube tus anuncios directamente desde tu navegador.
+                 <strong>Acceso 100% Web:</strong> Crea tu cuenta, elige la pantalla y sube tus anuncios directamente desde tu navegador.
               </div>
 
-              <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" for="reg-company">Empresa / Negocio</label>
-                  <input type="text" id="reg-company" class="form-input" placeholder="ej. Pizzería Nápoles" required>
+              <div class="form-group-grid"style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div class="form-group"style="display: flex; flex-direction: column; gap: 4px;">
+                  <label class="form-label"for="reg-company">Empresa / Negocio</label>
+                  <input type="text"id="reg-company"class="form-input"placeholder="ej. Pizzería Nápoles"required>
                 </div>
-                <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" for="reg-phone">Teléfono / WhatsApp</label>
-                  <input type="tel" id="reg-phone" class="form-input" placeholder="ej. 0991234567" required>
+                <div class="form-group"style="display: flex; flex-direction: column; gap: 4px;">
+                  <label class="form-label"for="reg-phone">Teléfono / WhatsApp</label>
+                  <input type="tel"id="reg-phone"class="form-input"placeholder="ej. 0991234567"required>
                 </div>
               </div>
 
-              <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" for="reg-username">Nombre de Usuario</label>
-                  <input type="text" id="reg-username" class="form-input" placeholder="ej. napoles" required
-                    autocomplete="username">
+              <div class="form-group-grid"style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div class="form-group"style="display: flex; flex-direction: column; gap: 4px;">
+                  <label class="form-label"for="reg-username">Nombre de Usuario</label>
+                  <input type="text"id="reg-username"class="form-input"placeholder="ej. napoles"required
+ autocomplete="username">
                 </div>
-                <div class="form-group" style="display: flex; flex-direction: column; gap: 4px;">
-                  <label class="form-label" for="reg-password">Contraseña</label>
-                  <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required
-                    autocomplete="new-password">
+                <div class="form-group"style="display: flex; flex-direction: column; gap: 4px;">
+                  <label class="form-label"for="reg-password">Contraseña</label>
+                  <input type="password"id="reg-password"class="form-input"placeholder="••••••••"required
+ autocomplete="new-password">
                 </div>
               </div>
 
               <!-- SELECTOR DE PANTALLA DISPONIBLE Y CARACTERÍSTICAS -->
-              <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
-                <label class="form-label" for="reg-tv-select">Selecciona el televisor donde deseas publicitar</label>
-                <select id="reg-tv-select" class="form-input">
+              <div class="form-group"style="display: flex; flex-direction: column; gap: 5px;">
+                <label class="form-label"for="reg-tv-select">Selecciona el televisor donde deseas publicitar</label>
+                <select id="reg-tv-select"class="form-input">
                   <option value="">Cargando pantallas disponibles...</option>
                 </select>
               </div>
 
               <!-- PREVISUALIZACIÓN DE ESPECIFICACIONES DE LA PANTALLA SELECCIONADA -->
-              <div id="reg-tv-specs-preview" class="device-spec-preview-card" style="display: none;">
+              <div id="reg-tv-specs-preview"class="device-spec-preview-card"style="display: none;">
                 <div class="spec-row">
-                  <span>📍 Ubicación:</span>
+                  <span> Ubicación:</span>
                   <strong id="reg-spec-location">--</strong>
                 </div>
                 <div class="spec-row">
-                  <span>💵 Tarifa comercial:</span>
-                  <strong id="reg-spec-tariff" style="color: #059669;">--</strong>
+                  <span> Tarifa comercial:</span>
+                  <strong id="reg-spec-tariff"style="color: #059669;">--</strong>
                 </div>
                 <div class="spec-row">
-                  <span>📊 Cupos disponibles:</span>
-                  <strong id="reg-spec-slots" style="color: #1d4ed8;">--</strong>
+                  <span> Cupos disponibles:</span>
+                  <strong id="reg-spec-slots"style="color: #1d4ed8;">--</strong>
                 </div>
                 <div class="spec-row">
-                  <span>🖥️ Resolución / Soporte:</span>
+                  <span> Resolución / Soporte:</span>
                   <strong id="reg-spec-resolution">1920x1080 (Fotos, Videos y GIFs)</strong>
                 </div>
               </div>
 
               <div style="display: flex; justify-content: flex-end;">
-                <button type="button" id="btn-switch-to-login" class="felix-link-btn">
+                <button type="button"id="btn-switch-to-login"class="felix-link-btn">
                   ¿Ya tienes cuenta? Inicia sesión aquí
                 </button>
               </div>
 
-              <button type="submit" class="btn felix-btn-primary" id="btn-submit-user-register">
-                Crear Cuenta y Empezar a Publicitar
+              <button type="submit"class="btn felix-btn-primary"id="btn-submit-user-register">
+ Crear Cuenta y Empezar a Publicitar
               </button>
             </div>
           </form>
@@ -1246,100 +1237,100 @@
       </div>
 
       <div class="modal-footer felix-auth-footer">
-        <a href="/" class="felix-back-home">← Volver a Zero Media</a>
+        <a href="/"class="felix-back-home">← Volver a Zero Media</a>
         <span>© 2026 0Media</span>
       </div>
     </div>
   </div>
 
   <!-- ================= MODAL: CONFIGURACIÓN Y TARIFA DE PANTALLA ================= -->
-  <div class="modal-backdrop" id="device-settings-modal">
-    <div class="modal-window" style="max-width: 500px;">
+  <div class="modal-backdrop"id="device-settings-modal">
+    <div class="modal-window"style="max-width: 500px;">
       <div class="modal-header">
-        <h3 class="modal-title">⚙️ Tarifa y Configuración de Pantalla</h3>
-        <button class="modal-close-btn" id="btn-close-device-settings-modal">&times;</button>
+        <h3 class="modal-title"> Tarifa y Configuración de Pantalla</h3>
+        <button class="modal-close-btn"id="btn-close-device-settings-modal">&times;</button>
       </div>
       <form id="form-device-settings">
         <div class="modal-body">
-          <input type="hidden" id="edit-device-settings-id">
+          <input type="hidden"id="edit-device-settings-id">
           <div class="form-group">
-            <label class="form-label" for="edit-device-name">Nombre del Televisor / Pantalla:</label>
-            <input type="text" id="edit-device-name" class="form-input" required>
+            <label class="form-label"for="edit-device-name">Nombre del Televisor / Pantalla:</label>
+            <input type="text"id="edit-device-name"class="form-input"required>
           </div>
           <div class="form-group">
-            <label class="form-label" for="edit-device-location">Ubicación Física:</label>
-            <input type="text" id="edit-device-location" class="form-input" required>
+            <label class="form-label"for="edit-device-location">Ubicación Física:</label>
+            <input type="text"id="edit-device-location"class="form-input"required>
           </div>
-          <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group-grid"style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div class="form-group">
-              <label class="form-label" for="edit-device-tariff">💵 Tarifa Publicitaria:</label>
-              <input type="text" id="edit-device-tariff" class="form-input" placeholder="Ej. $50.00 / mes">
+              <label class="form-label"for="edit-device-tariff"> Tarifa Publicitaria:</label>
+              <input type="text"id="edit-device-tariff"class="form-input"placeholder="Ej. $50.00 / mes">
             </div>
             <div class="form-group">
-              <label class="form-label" for="edit-device-max-slots">📊 Cupo Máximo de Anuncios:</label>
-              <input type="number" id="edit-device-max-slots" class="form-input" min="1" max="50">
+              <label class="form-label"for="edit-device-max-slots"> Cupo Máximo de Anuncios:</label>
+              <input type="number"id="edit-device-max-slots"class="form-input"min="1"max="50">
             </div>
           </div>
 
           <!-- CREDENCIALES DE ACCESO DEL CLIENTE PARA ESTE TV -->
           <div class="form-group-grid"
-            style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px;">
+ style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px;">
             <div class="form-group">
-              <label class="form-label" for="edit-device-user">👤 Usuario de este TV:</label>
-              <input type="text" id="edit-device-user" class="form-input" placeholder="ej. cliente_pizzeria"
-                autocomplete="off">
+              <label class="form-label"for="edit-device-user"> Usuario de este TV:</label>
+              <input type="text"id="edit-device-user"class="form-input"placeholder="ej. cliente_pizzeria"
+ autocomplete="off">
             </div>
             <div class="form-group">
-              <label class="form-label" for="edit-device-pass">🔑 Clave (dejar vacío para mantener):</label>
-              <input type="password" id="edit-device-pass" class="form-input" placeholder="••••••••"
-                autocomplete="new-password">
+              <label class="form-label"for="edit-device-pass"> Clave (dejar vacío para mantener):</label>
+              <input type="password"id="edit-device-pass"class="form-input"placeholder="••••••••"
+ autocomplete="new-password">
             </div>
           </div>
 
           <!-- HORARIO AUTOMÁTICO DE ENCENDIDO Y APAGADO (AHORRO ENERGÉTICO) -->
-          <div class="operating-hours-container" style="margin-top: 14px; padding: 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 10px;">
+          <div class="operating-hours-container"style="margin-top: 14px; padding: 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 10px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-              <label class="form-label" style="margin-bottom: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #C2410C;">
-                <span>⏰</span> Horario Automático de Operación
+              <label class="form-label"style="margin-bottom: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #C2410C;">
+ Horario Automático de Operación
               </label>
-              <label class="toggle-switch-label" style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.8rem; color: #E2E8F0;">
-                <input type="checkbox" id="edit-operating-hours-enabled" style="accent-color: #3B82F6; width: 16px; height: 16px; cursor: pointer;">
+              <label class="toggle-switch-label"style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.8rem; color: #E2E8F0;">
+                <input type="checkbox"id="edit-operating-hours-enabled"style="accent-color: #3B82F6; width: 16px; height: 16px; cursor: pointer;">
                 <span>Activar</span>
               </label>
             </div>
-            <div id="operating-hours-fields" style="transition: opacity 0.2s ease;">
-              <div class="form-group-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <div class="form-group" style="margin-bottom: 8px;">
-                  <label class="form-label" for="edit-turn-on-time" style="font-size: 0.78rem;">☀️ Hora de Encendido (Apertura):</label>
-                  <input type="time" id="edit-turn-on-time" class="form-input" value="08:00">
+            <div id="operating-hours-fields"style="transition: opacity 0.2s ease;">
+              <div class="form-group-grid"style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="form-group"style="margin-bottom: 8px;">
+                  <label class="form-label"for="edit-turn-on-time"style="font-size: 0.78rem;"> Hora de Encendido (Apertura):</label>
+                  <input type="time"id="edit-turn-on-time"class="form-input"value="08:00">
                 </div>
-                <div class="form-group" style="margin-bottom: 8px;">
-                  <label class="form-label" for="edit-turn-off-time" style="font-size: 0.78rem;">🌙 Hora de Reposo (Cierre):</label>
-                  <input type="time" id="edit-turn-off-time" class="form-input" value="22:00">
+                <div class="form-group"style="margin-bottom: 8px;">
+                  <label class="form-label"for="edit-turn-off-time"style="font-size: 0.78rem;"> Hora de Reposo (Cierre):</label>
+                  <input type="time"id="edit-turn-off-time"class="form-input"value="22:00">
                 </div>
               </div>
               <div style="margin-top: 6px;">
-                <label class="form-label" style="font-size: 0.78rem; margin-bottom: 6px;">📅 Días de Emisión:</label>
-                <div class="days-selector-chips" id="edit-schedule-days" style="display: flex; gap: 4px; flex-wrap: wrap;">
-                  <button type="button" class="day-chip active" data-day="1">Lun</button>
-                  <button type="button" class="day-chip active" data-day="2">Mar</button>
-                  <button type="button" class="day-chip active" data-day="3">Mié</button>
-                  <button type="button" class="day-chip active" data-day="4">Jue</button>
-                  <button type="button" class="day-chip active" data-day="5">Vie</button>
-                  <button type="button" class="day-chip active" data-day="6">Sáb</button>
-                  <button type="button" class="day-chip active" data-day="7">Dom</button>
+                <label class="form-label"style="font-size: 0.78rem; margin-bottom: 6px;"> Días de Emisión:</label>
+                <div class="days-selector-chips"id="edit-schedule-days"style="display: flex; gap: 4px; flex-wrap: wrap;">
+                  <button type="button"class="day-chip active"data-day="1">Lun</button>
+                  <button type="button"class="day-chip active"data-day="2">Mar</button>
+                  <button type="button"class="day-chip active"data-day="3">Mié</button>
+                  <button type="button"class="day-chip active"data-day="4">Jue</button>
+                  <button type="button"class="day-chip active"data-day="5">Vie</button>
+                  <button type="button"class="day-chip active"data-day="6">Sáb</button>
+                  <button type="button"class="day-chip active"data-day="7">Dom</button>
                 </div>
               </div>
               <p style="font-size: 0.72rem; color: #2E3038; margin-top: 8px; margin-bottom: 0;">
-                💡 <em>Al cerrar, la pantalla se suspende por completo (pantalla en negro absoluto, LEDs y decodificador apagados, consumo &lt;0.5W y cero calentamiento). En la mañana se enciende sola.</em>
+                 <em>Al cerrar, la pantalla se suspende por completo (pantalla en negro absoluto, LEDs y decodificador apagados, consumo &lt;0.5W y cero calentamiento). En la mañana se enciende sola.</em>
               </p>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-device-settings">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btn-save-device-settings">
-            <span>💾</span> Guardar Configuración
+          <button type="button"class="btn btn-secondary"id="btn-cancel-device-settings">Cancelar</button>
+          <button type="submit"class="btn btn-primary"id="btn-save-device-settings">
+ Guardar Configuración
           </button>
         </div>
       </form>
@@ -1347,7 +1338,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div class="toast-container" id="toast-container"></div>
+  <div class="toast-container"id="toast-container"></div>
 
   <script src="app.js?v=2.6"></script>
 </body>

@@ -367,7 +367,7 @@ fun AwaitingAuthorizationContent(
                         .padding(vertical = 4.dp)
                 ) {
                     Text(
-                        text = "💡 En el panel web: Pantallas > Vincular e ingrese este código o escanee el QR.",
+                        text = "En el panel web: Pantallas > Vincular e ingrese este código o escanee el QR.",
                         color = ZmText2,
                         fontSize = 11.sp
                     )
@@ -389,7 +389,7 @@ fun AwaitingAuthorizationContent(
             // Remote / Touch Action Buttons
             Column(verticalArrangement = Arrangement.spacedBy(if (isCompact) 6.dp else 8.dp)) {
                 TvButton(
-                    text = if (isCompact) "▶️ Ver Anuncios" else "▶️ Iniciar y Ver Anuncios",
+                    text = if (isCompact) "Ver Anuncios" else "Iniciar y Ver Anuncios",
                     onClick = onStartDemo,
                     isCompact = isCompact,
                     modifier = Modifier.fillMaxWidth()
