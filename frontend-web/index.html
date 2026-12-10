@@ -79,6 +79,10 @@
         <a class="nav-item"href="#user-portal"data-view="user-portal"id="nav-user-portal">
           <span>Mi Pantalla y Publicidad</span>
         </a>
+        <a class="nav-item"href="#user-cart"data-view="user-cart"id="nav-user-cart">
+          <span>Mi carrito</span>
+          <span class="badge-counter"id="badge-user-cart"style="display: none;">0</span>
+        </a>
       </div>
     </nav>
 
@@ -116,6 +120,14 @@
         <div class="system-status-pill">
           <span class="status-dot"></span>
           <span id="gateway-status-text">Backend Socket.IO Conectado</span>
+        </div>
+
+        <!-- Carrito traído desde la landing (solo anunciante) -->
+        <div class="tb-cart-wrap"id="tb-cart-wrap"style="display:none;">
+          <button type="button"class="tb-cart"id="tb-cart-btn"aria-label="Mi carrito"aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+            <i id="tb-cart-n">0</i>
+          </button>
         </div>
 
         <!-- Perfil del Usuario Activo -->
@@ -312,21 +324,22 @@
 
       <!-- ================= VISTA 2.5: COTIZACIONES DESDE LA LANDING ================= -->
       <section class="view-section"id="view-quotes">
-        <div class="section-header header-emerald">
-          <span class="section-header-badge badge-emerald"> Leads Comerciales Web</span>
-          <h3 class="section-title">Solicitudes de Cotización</h3>
-          <div class="section-title-divider"></div>
-          <p class="section-subtitle">
- Revisa los requerimientos enviados desde el formulario de la landing page, los formatos seleccionados y su estado de seguimiento.
-          </p>
-          <div class="section-actions">
-            <button class="btn btn-secondary"id="btn-refresh-quotes">
- Actualizar Cotizaciones
-            </button>
+        <div class="qhead">
+          <div class="qhead-t">
+            <span class="qeyebrow">Leads desde la landing</span>
+            <h3 class="qtitle">Solicitudes de cotización</h3>
+            <p class="qsub">Lo que piden los clientes desde la web: datos de contacto, formatos y pantallas que les interesan.</p>
           </div>
+          <button class="btn btn-secondary qrefresh"id="btn-refresh-quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>Actualizar</button>
+        </div>
+        <div class="qstats">
+          <div class="qstat"><span>Total</span><b id="qs-total">0</b></div>
+          <div class="qstat"><span>Pendientes</span><b id="qs-pending">0</b></div>
+          <div class="qstat"><span>Contactadas</span><b id="qs-contacted">0</b></div>
+          <div class="qstat"><span>Cerradas</span><b id="qs-closed">0</b></div>
         </div>
 
-        <div class="approvals-grid"id="quotes-container">
+        <div class="qlist"id="quotes-container">
           <!-- Generado dinámicamente por JavaScript -->
         </div>
       </section>
@@ -556,51 +569,41 @@
         <div class="user-portal-tv-switcher"id="user-portal-tv-switcher"style="display: none;"></div>
 
         <!-- Banner del Televisor asignado -->
-        <div class="user-portal-banner"id="user-portal-banner">
+        <div class="user-portal-banner upb"id="user-portal-banner">
           <div class="user-portal-tv-info">
-            <span
- style="font-size: 0.8rem; color: #C2410C; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
- Pantalla Asignada para Publicitar</span>
-            <h2 id="user-portal-tv-name">Cargando Televisor...</h2>
-            <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 3px;"id="user-portal-tv-location">
- Ubicación</div>
-            <div class="user-portal-tv-badges"style="margin-top: 10px;">
-              <span class="device-tariff-badge"id="user-portal-tv-tariff"> Tarifa: --</span>
-              <span class="device-slots-badge"id="user-portal-tv-slots"> Cupos: --</span>
-              <span class="status-badge status-online"> Transmitiendo al Aire</span>
+            <span class="qeyebrow">Tu pantalla</span>
+            <h2 id="user-portal-tv-name">Cargando televisor...</h2>
+            <div class="upb-loc"id="user-portal-tv-location">Ubicación</div>
+            <div class="user-portal-tv-badges upb-chips"id="user-portal-tv-chips">
+              <span class="upb-chip"id="user-portal-tv-tariff">Tarifa: --</span>
+              <span class="upb-chip"id="user-portal-tv-slots">Cupos: --</span>
+              <span class="upb-chip live"id="user-portal-tv-status">Al aire</span>
             </div>
           </div>
-
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <button class="btn btn-secondary"id="btn-user-open-catalog"
- style="padding: 12px 18px; font-size: 0.92rem; gap: 8px;">
- Quiero vincularme a un dispositivo
-            </button>
-            <button class="btn btn-primary"id="btn-user-open-upload"
- style="padding: 10px 20px; font-size: 0.92rem; gap: 8px;">
- Subir Nueva Publicidad
-            </button>
+          <div class="upb-act">
+            <button class="btn btn-secondary"id="btn-user-open-catalog">Vincularme a otra pantalla</button>
+            <button class="btn btn-primary"id="btn-user-open-upload">Subir publicidad</button>
           </div>
         </div>
 
         <!-- SECCIÓN: MIS PUBLICIDADES EN ESTE TELEVISOR -->
-        <div class="section-header header-emerald">
-          <span class="section-header-badge badge-emerald"> Emisión Comercial en Vivo</span>
-          <h3 class="section-title">Mis Publicidades en esta Pantalla</h3>
-          <div class="section-title-divider"></div>
-          <p class="section-subtitle">
- Supervisa el estado de tus fotos, videos y animaciones asignados a este televisor y verifica el conteo de emisiones en vivo.
-          </p>
-          <div class="section-actions">
-            <button class="btn btn-secondary"id="btn-refresh-user-ads">
- Actualizar Estado
-            </button>
+        <div class="qhead uphead">
+          <div class="qhead-t">
+            <span class="qeyebrow">Tus anuncios</span>
+            <h3 class="qtitle">Mis publicidades</h3>
+            <p class="qsub">Fotos, videos y GIFs que subiste a esta pantalla, con su estado y cuántas veces han salido al aire.</p>
           </div>
+          <button class="btn btn-secondary qrefresh"id="btn-refresh-user-ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>Actualizar</button>
         </div>
 
         <div class="user-ads-grid"id="user-portal-ads-container">
           <!-- Rellenado dinámicamente con las publicidades del usuario -->
         </div>
+      </section>
+
+      <!-- ================= VISTA: MI CARRITO (ANUNCIANTE) ================= -->
+      <section class="view-section"id="view-user-cart">
+        <div class="ucart"id="user-cart-view"></div>
       </section>
 
       <!-- ================= VISTA 5: PUBLICIDAD GENERAL (SOLO ADMIN) ================= -->
