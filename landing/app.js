@@ -75,9 +75,14 @@ function measureHero(){
  frame.style.left=L0+'px';frame.style.top=T0+'px';frame.style.width=wid0+'px';frame.style.height=hh0+'px';frame.style.clipPath='none';
  if(tvBezel){tvBezel.style.left=L0+'px';tvBezel.style.top=T0+'px';tvBezel.style.width=wid0+'px';tvBezel.style.height=hh0+'px';}
  if(heroMascota&&vw>960){
-  const mw=heroMascota.offsetWidth||380,mh=heroMascota.offsetHeight||340;
-  heroMascota.style.left=Math.max(12,(L0-mw)/2)+'px';
-  heroMascota.style.top=Math.max(T0+8,T0+(hh0-mh)/2)+'px';
+  // Mascota abajo a la izquierda, sin tapar la pantalla
+  heroMascota.style.width='';
+  const mw=Math.min(heroMascota.offsetWidth||330,Math.max(140,L0-24));
+  heroMascota.style.width=mw+'px';
+  const mh=heroMascota.offsetHeight||Math.round(mw*.9);
+  // Burbuja arriba a la derecha de la pantalla, con la cola apuntando a la TV
+  heroMascota.style.left=(vw-L0+Math.max(8,(L0-mw)/2))+'px';
+  heroMascota.style.top=Math.max(88,T0-mh*.28)+'px';
  }
 }
 function heroFrame(){
@@ -99,7 +104,7 @@ function heroFrame(){
   const mOp=cl(1-scrollY/40);
   heroMascota.style.opacity=mOp;
   heroMascota.style.pointerEvents=mOp>.2?'auto':'none';
-  heroMascota.style.translate=`${(-e*48).toFixed(1)}px 0`;
+  heroMascota.style.translate=`${(e*48).toFixed(1)}px 0`;
  }
  zs.forEach(z=>z.style.setProperty('--zs','1'));
  veil.style.opacity=(.75*cl((p-.5)/.15)).toFixed(3);
@@ -231,6 +236,10 @@ gsteps.forEach(b=>b.querySelector('i').addEventListener('animationend',()=>gshow
 $('#gsteps').addEventListener('click',e=>{const b=e.target.closest('.gstep');if(b)gshow(+b.dataset.k)});
 $('#gview').addEventListener('mouseenter',()=>{gpaused=true;gsteps[gk].querySelector('i').classList.add('paused');TT.forEach(clearTimeout);TT=[];$$('.cur').forEach(c=>c.style.opacity=0);$$('.pin').forEach(p=>p.classList.add('in'))});
 $('#gview').addEventListener('mouseleave',()=>{gpaused=false;gsteps[gk].querySelector('i').classList.remove('paused')});
+// Desde el carrito: ir al mapa (paso 01) y dejarlo quieto en esa pantalla
+function verMapa(pk){gseen=true;gpaused=true;gshow(0);TT.forEach(clearTimeout);TT=[];gsteps[0].querySelector('i').classList.add('paused');
+ $$('.cur').forEach(c=>c.style.opacity=0);$$('.pin').forEach(p=>p.classList.add('in'));if(pk){showTV(pk)}
+ const g=$('.guide');scrollTo({top:g.getBoundingClientRect().top+scrollY-Math.max(20,(innerHeight-g.offsetHeight)/2),behavior:'smooth'})}
 new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!gseen){gseen=true;gshow(0)}}),{threshold:.35}).observe($('#gview'));
 
 /* ---------- elige tus pantallas ---------- */
@@ -333,7 +342,7 @@ $('#svc').innerHTML=SERVICES.map(s=>`<button type="button" class="chip" data-v="
 $('#svc').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)c.classList.toggle('on')});
 function autoSvc(){const need=new Set(cart.map(id=>findItem(id).s));$$('#svc .chip').forEach(c=>{if(need.has(c.dataset.v))c.classList.add('on')})}
 function renderSel(){const el=$('#sel');
- el.innerHTML=cart.length?cart.map(id=>{const it=findItem(id),once=ONCE.has(id),w=wk(id),t=THUMB[id];return `<div class="ci"><span class="ci-im">${t?pic(id):'<i></i>'}</span><span class="ci-t"><b>${it.n.replace('Pantalla ','')}</b><small>${id.startsWith('p-')?'Pantalla LED':it.s} · ${once?'pago único':w+(w>1?' semanas':' semana')}</small></span><span class="ci-p">${money(lineTotal(id))}</span><button type="button" aria-label="Quitar ${it.n}" data-rm="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`}).join('')+`<div class="ci-sum"><span>Subtotal (${cart.length} ${cart.length>1?'espacios':'espacio'})</span><b>${money(cart.reduce((a,id)=>a+lineTotal(id),0))}</b></div><button type="button" class="ci-cart" data-opencart>Ver mi carrito</button>`:`<span class="empty">Aún no agregas formatos. Elige pantallas o formatos y aparecen aquí.<a href="#campana" data-go="cfg">Armar mi pantalla →</a></span>`;
+ el.innerHTML=cart.length?cart.map(id=>{const it=findItem(id),once=ONCE.has(id),w=wk(id),t=THUMB[id];return `<div class="ci"><span class="ci-im">${t?pic(id):'<i></i>'}</span><span class="ci-t"><b>${it.n.replace('Pantalla ','')}</b><small>${id.startsWith('p-')?'Pantalla LED':it.s}${once?(w>1?' · '+w+' unidades':''):' · '+w+(w>1?' semanas':' semana')}</small></span><span class="ci-p">${money(lineTotal(id))}</span><button type="button" aria-label="Quitar ${it.n}" data-rm="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`}).join('')+`<div class="ci-sum"><span>Subtotal (${cart.length} ${cart.length>1?'espacios':'espacio'})</span><b>${money(cart.reduce((a,id)=>a+lineTotal(id),0))}</b></div><button type="button" class="ci-cart" data-opencart>Ver mi carrito</button>`:`<span class="empty">Aún no agregas formatos. Elige pantallas o formatos y aparecen aquí.<a href="#campana" data-go="cfg">Armar mi pantalla →</a></span>`;
  el.querySelectorAll('[data-go]').forEach(bindGo)}
 $('#sel').addEventListener('click',e=>{if(e.target.closest('[data-opencart]')){openCart();return}const b=e.target.closest('[data-rm]');if(!b)return;cart=cart.filter(x=>x!==b.dataset.rm);sync();$$(`[data-add="${b.dataset.rm}"]`).forEach(x=>{x.classList.remove('on');x.innerHTML=btnTxt(false)})});
 function valid(){let ok=true;$$('#form [required]').forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));i.closest('.f').classList.toggle('err',bad);if(bad)ok=false});return ok}
@@ -351,7 +360,7 @@ const TOP=['p-centro','p-puerta','p-mall','p-lourdes','p-terminal','p-univ'];
 const W={};const wk=id=>W[id]||1;
 const money=v=>'US$'+(+v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',plusI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',minusI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>';
-function lineTotal(id){return (PRICE[id]||0)*(ONCE.has(id)?1:wk(id))}
+function lineTotal(id){return (PRICE[id]||0)*wk(id)}
 function nScreens(){return cart.filter(id=>id.startsWith('p-')).length}
 let _shown=new Set();
 const RT={video:'RETAIL','p-puerta':'PUERTAV','p-univ':'UNIVTH'},RF={'p-puerta':1},RP={'p-univ':'50% 28%','p-puerta':'50% 64%','p-centro':'50% 45%','p-mall':'50% 40%'};
@@ -359,22 +368,22 @@ const pic=id=>`<img src="${I[RT[id]||THUMB[id]]}" alt="" style="object-position:
 function drawCart(){const _rl=$('#recoList'),_sl=_rl?_rl.scrollLeft:0;const has=cart.length>0;$('#cEmpty').style.display=has?'none':'';$('#cFull').style.display=has?'':'none';$('#sumBox').classList.toggle('off',!has);$('#pgN').textContent=cart.length;$('#pgT').textContent=money(cart.reduce((a,id)=>a+lineTotal(id),0));
  $('#cRows').innerHTML=cart.map(id=>{const it=findItem(id),t=THUMB[id],m=META[id],once=ONCE.has(id),w=wk(id);
   return `<div class="crow${_shown.has(id)?'':' nw'}" data-id="${id}"><div class="im">${t?pic(id):''}</div><div><h4>${it.n}</h4>${availTag(id)}
-   <div class="meta">${m?`<b>Zona:</b> ${m[0]} · <b>Audiencia:</b> ${m[1]} · <b>Pantalla:</b> ${m[2]}`:`<b>Tipo:</b> ${it.s}${once?' · pago único':''}`}</div>
-   <div class="act">${once?`<span class="qty" style="border-color:#d9d6ce"><span>Pago único</span></span>`:`<span class="qty"><button type="button" data-dec aria-label="${w>1?'Una semana menos':'Eliminar'}">${w>1?minusI:trash}</button><span title="Semanas" aria-label="${w} ${w>1?'semanas':'semana'}">${w}</span><button type="button" data-inc aria-label="Una semana más">${plusI}</button></span>`}
-   <span class="sep"></span><button type="button" class="lk" data-later>Guardar para más tarde</button>${id.startsWith('p-')?`<a href="#" data-map>Ver en el mapa</a>`:''}</div></div>
-   <div class="pr">${money(lineTotal(id))}<small>${once?'':money(PRICE[id])+' / semana'}</small></div></div>`}).join('');
+   <div class="meta">${m?`<b>Zona:</b> ${m[0]} · <b>Audiencia:</b> ${m[1]} · <b>Pantalla:</b> ${m[2]}`:`<b>Tipo:</b> ${it.s}`}</div>
+   <div class="act"><span class="qty"><button type="button" data-dec aria-label="${w>1?(once?'Uno menos':'Una semana menos'):'Eliminar'}">${w>1?minusI:trash}</button><span title="${once?'Cantidad':'Semanas'}" aria-label="${w} ${once?(w>1?'unidades':'unidad'):(w>1?'semanas':'semana')}">${w}</span><button type="button" data-inc aria-label="${once?'Uno más':'Una semana más'}">${plusI}</button></span>${w>1?`<button type="button" class="qdel" data-del aria-label="Eliminar del carrito" title="Eliminar">${trash}</button>`:''}
+   <span class="lks">${id.startsWith('p-')?`<a href="#" data-map>Ver en el mapa</a><span class="sep"></span>`:''}<button type="button" class="lk" data-later>Guardar para más tarde</button></span></div></div>
+   <div class="pr">${money(lineTotal(id))}<small>${once?(w>1?money(PRICE[id])+' c/u':''):money(PRICE[id])+' / semana'}</small></div></div>`}).join('');
  const sub=cart.reduce((a,id)=>a+lineTotal(id),0),n=nScreens(),d=n>=3?sub*.1:0,lbl=`Subtotal (${cart.length} ${cart.length>1?'espacios':'espacio'}):`;
  $('#cSub2').innerHTML=`${lbl} <b>${money(sub-d)}</b>`;
- $('#sTot').innerHTML=`${lbl} <b>${money(sub-d)}</b>${d?`<br><small style="font-size:13px;color:#167a42">Incluye 10% de descuento por circuito (${money(d)})*</small>`:''}`;
+ $('#sTot').innerHTML=`${lbl} <b>${money(sub-d)}</b>`;
  $('#pBar').style.width=Math.min(100,n/3*100)+'%';
- $('#pInfo').innerHTML=n>=3?'¡Listo! Tu circuito tiene <b>10% de descuento*</b>.':`Agrega <em>${3-n} ${3-n>1?'pantallas':'pantalla'}</em> más para obtener <b>10% de descuento</b> por circuito*. <a href="#" class="tlink sm" data-back data-to="pantallas" style="margin:0">Ver pantallas</a>`;
+ $('#pInfo').style.display=n>=3?'none':'';$('#pInfo').innerHTML=n>=3?'':`Agrega <em>${3-n} ${3-n>1?'pantallas':'pantalla'}</em> más para obtener <b>10% de descuento</b> por circuito*. <a href="#" class="tlink sm" data-back data-to="pantallas" style="margin:0">Ver pantallas</a>`;
  $('.pgwrap').classList.toggle('empty',!has);
  $('#recoT').textContent=has?'Quienes contrataron estas pantallas también agregaron':'Las pantallas más contratadas';
  $('#sumEmpty').style.display=has?'none':'';
  const RECO=[...TOP,'led-ext','led-int','circuito','diseno','motion','video'];
 const _card=(id,i)=>{const it=findItem(id),inC=inCart(id),once=ONCE.has(id);
   const badge=i===0?'<span class="rk">#1 más contratada</span>':(i===1?'<span class="rk alt">Alta demanda</span>':'<span class="rk none" aria-hidden="true">·</span>');
-  return `<div class="rc"><div class="im"><img src="${I[RT[id]||THUMB[id]]}" alt="" loading="lazy" style="object-position:${RP[id]||'50% 50%'};object-fit:${RF[id]?'contain':'cover'}"></div><a href="#" class="rn" data-addtop="${id}">${it.n.replace('Pantalla ','')}</a><span class="z">${META[id]?META[id][0]+' · '+META[id][1]:it.s}</span>${badge}<span class="p">${money(PRICE[id])} <small>${once?'pago único*':'/ semana*'}</small></span>${inC?`<span class="added">✓ En tu carrito</span>`:''}<button type="button" class="by" data-addtop="${id}">${inC?(once?'Agregado':'Agregar otra semana'):'Agregar al carrito'}</button></div>`};
+  return `<div class="rc"><div class="im"><img src="${I[RT[id]||THUMB[id]]}" alt="" loading="lazy" style="object-position:${RP[id]||'50% 50%'};object-fit:${RF[id]?'contain':'cover'}"></div><a href="#" class="rn" data-addtop="${id}">${it.n.replace('Pantalla ','')}</a><span class="z">${META[id]?META[id][0]+' · '+META[id][1]:it.s}</span>${badge}<span class="p">${money(PRICE[id])} <small>${once?'pago único*':'/ semana*'}</small></span>${inC?`<span class="added">✓ En tu carrito</span>`:''}<button type="button" class="by" data-addtop="${id}">${inC?(once?'Agregar uno más':'Agregar otra semana'):'Agregar al carrito'}</button></div>`};
  $('#recoList').innerHTML=[...RECO.map(_card),...RECO.map((id,i)=>_card(id,i).replace('class="rc"','class="rc" aria-hidden="true"'))].join('');
  _shown=new Set(cart);if(_rl){_rl.scrollLeft=_sl;RA.x=RA.x===null?null:_sl}
  recoPage()}
@@ -382,6 +391,8 @@ function recoPage(){const t=$('#recoList');if(!t)return;const half=t.scrollWidth
 function bump(id){const q=document.querySelector(`.crow[data-id="${id}"] .qty span`);if(q){q.classList.add('bump');setTimeout(()=>q.classList.remove('bump'),250)}}
 function showPg(id){$$('.pg').forEach(p=>{const on=p.id===id;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on)});document.body.classList.toggle('lock',!!id);if(id)$('#'+id).scrollTop=0;cartUI()}
 function openCart(){drawCart();showPg('cartPg');setTimeout(recoPage,60)}
+// Recordar el carrito en la URL para que al recargar siga abierto
+{const _sp=showPg;showPg=function(id){_sp(id);try{const want=id==='cartPg'?'#carrito':'';if(location.hash!==want)history.replaceState(null,'',location.pathname+location.search+want)}catch(e){}}}
 const recoStep=d=>{const t=$('#recoList'),c=t.querySelector('.rc');if(!c)return;const st=c.getBoundingClientRect().width+18,half=t.scrollWidth/2;if(d<0&&t.scrollLeft<st)t.scrollLeft+=half;RA.hold=Date.now()+1600;t.scrollBy({left:d*st,behavior:'smooth'})};
 $('#recoL').addEventListener('click',()=>recoStep(-1));
 $('#recoR').addEventListener('click',()=>recoStep(1));
@@ -404,17 +415,52 @@ $('#cartBtn').addEventListener('click',openCart);$('#cfabBtn').addEventListener(
 $('#toastGo').addEventListener('click',()=>{$('#toast').classList.remove('on');openCart()});
 $('#cartPg').addEventListener('click',e=>{const row=e.target.closest('.crow'),id=row&&row.dataset.id;
  if(e.target.closest('[data-inc]')){W[id]=Math.min(52,wk(id)+1);drawCart();cartUI();bump(id);return}
+ if(e.target.closest('[data-del]')){cart=cart.filter(x=>x!==id);delete W[id];resetBtns(id);sync();toast(`${findItem(id).n} eliminada del carrito`);drawCart();cartUI();return}
  if(e.target.closest('[data-dec]')){if(wk(id)>1){W[id]=wk(id)-1;drawCart();cartUI();bump(id);return}else{cart=cart.filter(x=>x!==id);resetBtns(id);sync();toast(`${findItem(id).n} eliminada del carrito`)}drawCart();cartUI();return}
  if(e.target.closest('[data-del]')){cart=cart.filter(x=>x!==id);delete W[id];resetBtns(id);sync();drawCart();return}
  if(e.target.closest('[data-later]')){cart=cart.filter(x=>x!==id);resetBtns(id);sync();drawCart();toast('Guardado para más tarde');return}
- if(e.target.closest('[data-map]')){e.preventDefault();showPg(null);setTimeout(()=>{$('#pantallas').scrollIntoView({behavior:'smooth'});select(Object.keys(PIN2ID).indexOf(Object.keys(PIN2ID).find(k=>PIN2ID[k]===id)))},300);return}
- const t=e.target.closest('[data-addtop]');if(t){e.preventDefault();const tid=t.dataset.addtop;if(inCart(tid)){if(!ONCE.has(tid))W[tid]=wk(tid)+1}else{cart.push(tid);sync();toast(`${findItem(tid).n} agregada al carrito`)}drawCart();cartUI();return}
+ if(e.target.closest('[data-map]')){e.preventDefault();showPg(null);verMapa(Object.keys(PIN2ID).find(k=>PIN2ID[k]===id));return}
+ const t=e.target.closest('[data-addtop]');if(t){e.preventDefault();const tid=t.dataset.addtop;if(inCart(tid)){W[tid]=Math.min(52,wk(tid)+1)}else{cart.push(tid);sync();toast(`${findItem(tid).n} agregada al carrito`)}drawCart();cartUI();return}
  const b=e.target.closest('[data-back]');if(b){e.preventDefault();showPg(null);if(b.dataset.home!==undefined)scrollTo({top:0,behavior:'instant'});if(b.dataset.to)setTimeout(()=>$('#'+b.dataset.to).scrollIntoView({behavior:'smooth'}),300);return}
- const lb=e.target.closest('[data-login]');if(lb||e.target.closest('#toPay')){e.preventDefault();try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}if(authUser&&!lb){location.href='/app';return}location.href=lb&&/Reg/.test(lb.textContent)?'/app#register-user':'/app#login-user'}});
-/* ---------- cuentas reales: redirige al login/registro unificado en /app ---------- */
+ const lb=e.target.closest('[data-login]');if(lb||e.target.closest('#toPay')){if(authUser&&!lb){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}location.href='/app';return}$('#loginPg').classList.remove('nav');const toReg=lb&&/Reg/.test(lb.textContent);if(toReg)lgSetRole('user');lgStep(toReg?'reg':'id');lgOpen()}});
+/* Login como ventana encima de lo que esté abierto (landing o carrito), sin cambiar de vista */
+function lgOpen(){const L=$('#loginPg');L.classList.add('on');L.setAttribute('aria-hidden',false);document.body.classList.add('lock');L.scrollTop=0}
+function lgClose(){const L=$('#loginPg');L.classList.remove('on');L.setAttribute('aria-hidden',true);if(!document.querySelector('.pg.on'))document.body.classList.remove('lock')}
+$('#loginPg').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){e.preventDefault();lgClose()}});
+/* Clic fuera de la ventana de login o tecla Esc: cerrarla */
+$('#loginPg').addEventListener('click',e=>{if(e.target===$('#loginPg')||e.target.classList.contains('lgin'))lgClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#loginPg').classList.contains('on')){e.stopImmediatePropagation();lgClose()}});
+$('#lgBack').addEventListener('click',openCart);
+/* ---------- cuentas reales: usa los mismos endpoints y token que el panel /app ---------- */
 const TOKEN_KEY='0media_auth_token';let authUser=null;
+// Tipo de acceso elegido en el login: 'admin' o 'user' (anunciante)
+let lgRole='user';
+const lgSetRole=r=>{lgRole=r==='admin'?'admin':'user';$('.lgbox').dataset.role=lgRole;$$('.lgrole').forEach(b=>{const on=b.dataset.rolePick===lgRole;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})};
+$('#loginPg').addEventListener('click',e=>{const p=e.target.closest('[data-role-pick]');if(p){e.preventDefault();lgSetRole(p.dataset.rolePick)}});
+const lgStep=st=>{$('.lgbox').dataset.step=st;$$('.lgbox .lgerr').forEach(x=>{x.textContent='';x.classList.remove('show')});setTimeout(()=>{const f={id:'#lgId',pw:'#lgPw',reg:'#rgName'}[st];$(f)&&$(f).focus()},50)};
+const lgErr=(sel,msg)=>{const e=$(sel);e.textContent=msg;e.classList.add('show')};
 async function api(path,body){const h={'Content-Type':'application/json'},t=localStorage.getItem(TOKEN_KEY);if(t)h.Authorization='Bearer '+t;
  const r=await fetch(path,{method:body?'POST':'GET',headers:h,credentials:'same-origin',body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch(e){}return {ok:r.ok,status:r.status,data:d}}
+function goPanel(user){try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(e){}toast(`¡Bienvenido${user&&(user.name||user.username)?', '+(user.name||user.username):''}!`);setTimeout(()=>{location.href='/app'},700)}
+async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){return 'No pudimos conectar con el servidor. Intenta de nuevo.'}finally{btn.disabled=false}}
+$('#lgGo').addEventListener('click',()=>{const v=$('#lgId').value.trim();if(v.length<3){lgErr('#lgErr','Escribe tu correo o usuario.');return}$('#lgWho').textContent=v;$('#lgSignIn').click()});
+$('#lgId').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgPw').focus()});
+$('#lgPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgGo').click()});
+$('#lgSignIn').addEventListener('click',async()=>{const pw=$('#lgPw').value;if(!pw){lgErr('#lgPwErr','Escribe tu contraseña.');return}
+ const fail=await busy($('#lgSignIn'),async()=>{const r=await api('/api/v1/auth/login',{username:$('#lgId').value.trim(),password:pw});
+  if(r.data.success&&r.data.token){const esAdmin=r.data.user&&r.data.user.role==='ADMIN';
+   if(lgRole==='admin'&&!esAdmin){lgErr('#lgPwErr','Esta cuenta no es de administrador. Elige «Usuario anunciante».');return}
+   if(lgRole==='user'&&esAdmin){lgErr('#lgPwErr','Esta es una cuenta de administrador. Elige «Administrador».');return}
+   localStorage.setItem(TOKEN_KEY,r.data.token);authUser=r.data.user;goPanel(r.data.user)}else lgErr('#lgPwErr',r.data.error||'Usuario o contraseña incorrectos.')});
+ if(fail)lgErr('#lgPwErr',fail)});
+$('#rgGo').addEventListener('click',async()=>{const name=$('#rgName').value.trim(),email=$('#rgEmail').value.trim(),phone=$('#rgPhone').value.trim(),username=$('#rgUser').value.trim().toLowerCase(),password=$('#rgPw').value,company=$('#rgCompany').value.trim();
+ if(!name)return lgErr('#rgErr','Escribe tu nombre.');if(!/^\S+@\S+\.\S+$/.test(email))return lgErr('#rgErr','Escribe un correo válido.');
+ if(!/^[a-z0-9_.-]{3,}$/.test(username))return lgErr('#rgErr','El usuario debe tener al menos 3 caracteres: letras, números, puntos o guiones.');if(password.length<4)return lgErr('#rgErr','La contraseña debe tener al menos 4 caracteres.');
+ const fail=await busy($('#rgGo'),async()=>{const r=await api('/api/v1/auth/register',{username,password,name,company,email,phone});
+  if(r.data.success&&r.data.token){localStorage.setItem(TOKEN_KEY,r.data.token);authUser=r.data.user;goPanel(r.data.user)}else lgErr('#rgErr',r.data.error||'No se pudo crear la cuenta.')});
+ if(fail)lgErr('#rgErr',fail)});
+$('#loginPg').addEventListener('click',e=>{const r=e.target.closest('[data-reg]');if(r){e.preventDefault();lgStep('reg');return}const t=e.target.closest('[data-step-to]');if(t){e.preventDefault();lgStep(t.dataset.stepTo)}});
+$$('.rg2 input,#rgUser,#rgPw').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#rgGo').click()}));
 /* pantallas reales del sistema (/api/v1/public/screens): si una coincide por nombre, se muestra su disponibilidad real */
 const LIVE={};const KEYW={'p-univ':/universitaria/i,'p-centro':/parque|centro/i,'p-lourdes':/lourdes/i,'p-puerta':/puerta/i,'p-mall':/mall|valle/i,'p-terminal':/terminal/i};
 function availTag(id){const l=LIVE[id];if(!l)return '<span class="ok">Disponible para tu campaña</span>';return l.availableSlots>0?`<span class="ok">Disponible · ${l.availableSlots} ${l.availableSlots>1?'espacios libres':'espacio libre'}</span>`:'<span class="ok" style="color:#c2410c">Sin espacios libres por ahora</span>'}
@@ -422,7 +468,7 @@ api('/api/v1/public/screens').then(r=>{(r.data&&r.data.screens||[]).forEach(sc=>
 /* sesión abierta: los botones de ingresar llevan directo al panel */
 api('/api/v1/auth/me').then(r=>{if(r.data&&r.data.isAuthenticated&&r.data.user){authUser=r.data.user;$$('a[href="#ingresar"]').forEach(a=>{a.textContent='Mi panel';a.href='/app'})}}).catch(()=>{});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.pg.on'))showPg(null)});
-document.querySelectorAll('a[href="#ingresar"]').forEach(a=>a.addEventListener('click',e=>{if(authUser)return;e.preventDefault();try{localStorage.setItem('zm_cart',JSON.stringify({cart,W}))}catch(x){}location.href='/app#login-user'}));
+document.querySelectorAll('a[href="#ingresar"]').forEach(a=>a.addEventListener('click',e=>{if(authUser)return;e.preventDefault();$('#loginPg').classList.add('nav');lgStep('id');lgOpen()}));
 
 try{const z=JSON.parse(localStorage.getItem('zm_cart')||'null');if(z&&Array.isArray(z.cart)){z.cart.filter(id=>findItem(id)).forEach(id=>cart.push(id));Object.assign(W,z.W||{});if(cart.length){sync();cart.forEach(id=>$$(`[data-add="${id}"]`).forEach(x=>{x.classList.add('on');x.innerHTML=ICO.ok}))}}}catch(e){}
 cartUI();
@@ -477,3 +523,7 @@ addEventListener('load',()=>{measureHero();heroFrame()});
 let cfgSeen=false;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){cfgSeen=true;showCards();o.disconnect()}}),{threshold:.3}).observe($('#fmt'));
 renderCat();renderSel();select(0);setPal(0);measureHero();heroFrame();fitPick();moveSeg();
 requestAnimationFrame(()=>document.body.classList.add('loaded'));
+if(location.hash==='#carrito')openCart();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('gocart')));
+// Ver / ocultar contraseña
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(!b)return;e.preventDefault();const i=b.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';b.classList.toggle('on',show);b.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');b.title=b.getAttribute('aria-label');i.focus()});

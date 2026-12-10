@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/landing/styles.css">
+<script>if(location.hash==='#carrito')document.documentElement.classList.add('gocart')</script>
+<style>html.gocart,html.gocart body{background:#ECEBE6}html.gocart body>*:not(#cartPg){visibility:hidden}html.gocart #cartPg{transition:none}</style>
 </head>
 <body>
 
@@ -47,7 +49,6 @@
     </div>
     <div class="tv-bezel" id="tvBezel" aria-hidden="true"><span></span></div>
 
-    <img src="/landing/assets/mascota_1998.png" alt="Mascota 1998 — Una increíble e innovadora forma de hacer publicidad" class="hero-mascota" id="heroMascota">
 
     <div class="word w1" id="w1" aria-hidden="true"><span class="clip"><span>Tu marca</span></span></div>
     <div class="word w2" id="w2" aria-hidden="true"><span class="clip"><span>En grande</span></span></div>
@@ -318,9 +319,8 @@
 
 <div class="cfab" id="cfab"><button type="button" id="cfabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span><b id="cfabN">0</b> en tu carrito</span><em id="cfabT">$0</em><i>Ver carrito →</i></button></div>
 <div class="pg" id="cartPg" aria-hidden="true">
-  <header class="pgbar"><a href="#" class="logo pgback" data-back><i></i>Zero Media</a><button type="button" class="pgcart" aria-label="Mi carrito"><span class="pc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><i id="pgN">0</i></span><span class="pc-t">Mi carrito<small id="pgT">US$0.00</small></span></button></header>
+  <header class="pgbar"><a href="#" class="logo pgback" data-back><i></i>Zero Media</a><a href="#" class="pgseg" data-back data-home aria-label="Seguir explorando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Seguir explorando</span></a><button type="button" class="pgcart" aria-label="Mi carrito"><span class="pc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.6 1.6 0 001.6 1.3h8.4a1.6 1.6 0 001.6-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><i id="pgN">0</i></span><span class="pc-t">Mi carrito<small id="pgT">US$0.00</small></span></button></header>
   <div class="pgwrap">
-    <button type="button" class="pgvolver" data-back data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
     <main class="pgmain">
       <section class="box" id="cEmpty">
         <div class="emp">
@@ -366,10 +366,10 @@
         <div id="cRows"></div>
         <div class="csub" id="cSub2"></div>
       </section>
-      <section class="box hsteps"><h3>Tu publicidad, rápido con nosotros</h3><ol><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><div><b>Elige tus pantallas</b><small>Por zona y audiencia</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span><div><b>Sube tu publicidad</b><small>O deja que la diseñemos</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><b>Paga en línea</b><small>Tarjeta o transferencia*</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0114 0M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v7"/></svg></span><div><b>Sale al aire</b><small>Revisamos y publicamos</small></div></li></ol></section>
       <p class="pgnote">Los precios son referenciales y de ejemplo*. La disponibilidad de cada pantalla se confirma al revisar tu publicidad. ¿Tienes un código promocional? Te lo pediremos al momento de pagar.</p>
     </main>
     <aside class="pgside">
+      <section class="box hsteps"><h3>Tu publicidad, rápido con nosotros</h3><ol><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><div><b>Elige tus pantallas</b><small>Por zona y audiencia</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span><div><b>Sube tu publicidad</b><small>O deja que la diseñemos</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><b>Paga en línea</b><small>Tarjeta o transferencia*</small></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0114 0M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v7"/></svg></span><div><b>Sale al aire</b><small>Revisamos y publicamos</small></div></li></ol></section>
       <section class="box sumbox" id="sumBox">
         <div class="prog"><div class="bar"><i id="pBar"></i></div><span>3 pantallas</span></div>
         <p class="pinfo" id="pInfo"></p>
@@ -399,6 +399,54 @@
   </section>
   <footer class="pgft"><a href="#">Ayuda</a><a href="#">Acerca de Zero Media</a><a href="#">Condiciones de uso</a><a href="#">Aviso de privacidad</a><span>© 2026 Zero Media · Loja, Ecuador</span></footer>
 </div>
+<div class="pg lg" id="loginPg" aria-hidden="true">
+  <div class="lgin">
+    <a href="#" class="logo lglogo" data-back><i></i>Zero Media</a>
+    <div class="box lgbox" data-step="id" data-role="user">
+      <div class="lgs lgs-id">
+        <h2 class="lgtitle-user">Iniciar sesión o crear una cuenta</h2>
+        <h2 class="lgtitle-admin">Iniciar sesión como administrador</h2>
+        <label for="lgId">Correo electrónico o usuario</label>
+        <input id="lgId" autocomplete="username" autocapitalize="off" spellcheck="false">
+        <span class="lgerr" id="lgErr">Escribe tu correo o usuario.</span>
+        <label for="lgPw">Contraseña</label>
+        <span class="pwf"><input id="lgPw" type="password" autocomplete="current-password"><button type="button" class="pweye" data-eye aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="e-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A9.6 9.6 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+        <span class="lgerr" id="lgPwErr"></span>
+        <span class="lgrolelbl" id="lgRoleLbl">Ingresar como</span>
+        <div class="lgroles" role="radiogroup" aria-labelledby="lgRoleLbl">
+          <button type="button" class="lgrole" role="radio" aria-checked="false" data-role-pick="admin">Administrador</button>
+          <button type="button" class="lgrole on" role="radio" aria-checked="true" data-role-pick="user">Usuario anunciante</button>
+        </div>
+        <button type="button" class="by wide" id="lgGo">Iniciar sesión</button>
+        <p class="lgsm">Al continuar, aceptas las <a href="#">Condiciones de uso</a> y el <a href="#">Aviso de privacidad</a> de 0Media.</p>
+        <a href="#" class="tlink sm">¿Necesitas ayuda?</a>
+        <hr>
+        <b class="lgq">¿Eres nuevo en 0Media?</b>
+        <button type="button" class="bo wide lgnewb" data-reg>Crear tu cuenta</button>
+        <button type="button" class="lgvolver" data-back>Volver</button>
+      </div>
+      <div class="lgs lgs-pw">
+        <h2>Iniciar sesión</h2>
+        <p class="lgwho"><span id="lgWho"></span> <a href="#" class="tlink sm" data-step-to="id">Cambiar</a></p>
+        <button type="button" class="by wide" id="lgSignIn">Iniciar sesión</button>
+        <p class="lgsm">¿Olvidaste tu contraseña? Pídele al administrador de 0Media que la restablezca.</p>
+      </div>
+      <div class="lgs lgs-reg">
+        <h2>Crear cuenta</h2>
+        <div class="rg2"><div><label for="rgName">Tu nombre</label><input id="rgName" autocomplete="name"></div><div><label for="rgCompany">Empresa <small>(opcional)</small></label><input id="rgCompany" autocomplete="organization"></div></div>
+        <div class="rg2"><div><label for="rgEmail">Correo electrónico</label><input id="rgEmail" type="email" autocomplete="email"></div><div><label for="rgPhone">Celular</label><input id="rgPhone" type="tel" autocomplete="tel"></div></div>
+        <label for="rgUser">Usuario</label><input id="rgUser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ej. mimarca">
+        <label for="rgPw">Contraseña <small>(mínimo 4 caracteres)</small></label><span class="pwf"><input id="rgPw" type="password" autocomplete="new-password"><button type="button" class="pweye" data-eye aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="e-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A9.6 9.6 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+        <span class="lgerr" id="rgErr"></span>
+        <button type="button" class="by wide" id="rgGo">Crear mi cuenta</button>
+        <p class="lgsm">¿Ya tienes cuenta? <a href="#" data-step-to="id">Inicia sesión</a></p>
+      </div>
+    </div>
+    <button type="button" class="pglink" id="lgBack">← Volver al carrito</button>
+    <footer class="lgft"><a href="/app">Acceso administrador</a><a href="#">Condiciones de uso</a><a href="#">Aviso de privacidad</a><a href="#">Ayuda</a><span>© 2026 0Media</span></footer>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="toastGo">Ver carrito</button></div>
 
 <script src="/landing/app.js"></script>
