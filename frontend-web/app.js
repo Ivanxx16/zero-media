@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'pink', border: '#EC4899', bg: 'rgba(236, 72, 153, 0.12)', text: '#F472B6', badgeBg: 'rgba(236, 72, 153, 0.22)', glow: 'rgba(236, 72, 153, 0.35)' },
   ];
  const DEFAULT_ADMIN_THEME = {
- id: 'blue', border: '#3B82F6', bg: 'rgba(59, 130, 246, 0.12)', text: '#60A5FA', badgeBg: 'rgba(59, 130, 246, 0.22)', glow: 'rgba(59, 130, 246, 0.35)'
+ id: 'blue', border: '#FF8A1F', bg: 'rgba(255, 138, 31, 0.12)', text: '#C2410C', badgeBg: 'rgba(255, 138, 31, 0.22)', glow: 'rgba(255, 138, 31, 0.35)'
   };
 
  function getClientTheme(item) {
@@ -517,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (badgeCampaignCount) badgeCampaignCount.textContent = totalAds;
   }
 
- function showToast(message, borderColor = '#2563EB') {
+ function showToast(message, borderColor = '#FF8A1F') {
  if (!toastContainer) return;
     // Notificaciones en texto plano (sin emojis)
  message = String(message).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s{2,}/g, ' ').trim();
@@ -685,7 +685,7 @@ document.addEventListener('DOMContentLoaded', () => {
  let mediaPreviewHtml = '';
  if (!firstItem) {
  mediaPreviewHtml = `
-          <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;text-align:center;padding:14px;background:#0f172a;">
+          <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;text-align:center;padding:14px;background:#0A0B0E;">
             <div>
               <strong style="color: #FFF;">Sin Anuncios</strong>
               <div style="font-size:0.75rem;margin-top:4px;">Haz clic en 'Editar Publicidad'para subir una foto</div>
@@ -860,7 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const dev = devices.find(d => d.id === id);
  const msg = prompt(`Escribe el mensaje de cintillo urgente para "${dev.name}":`, "¡OFERTA ESPECIAL 2X1 SOLO POR HOY!");
  if (msg) {
- showToast(`Cintillo enviado a ${dev.name}: "${msg}"`, '#2563EB');
+ showToast(`Cintillo enviado a ${dev.name}: "${msg}"`, '#FF8A1F');
         }
       });
     });
@@ -1344,7 +1344,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (currentSelectedTvId === device.id) {
  updateSimulator(device.items);
           }
- showToast(`⬆ Movido: "${temp.title}"ahora es #${idx}`, '#3B82F6');
+ showToast(`⬆ Movido: "${temp.title}"ahora es #${idx}`, '#FF8A1F');
  try {
  await apiFetch('/api/v1/devices/reorder-items', {
  method: 'POST',
@@ -1374,7 +1374,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (currentSelectedTvId === device.id) {
  updateSimulator(device.items);
           }
- showToast(`⬇ Movido: "${temp.title}"ahora es #${idx + 2}`, '#3B82F6');
+ showToast(`⬇ Movido: "${temp.title}"ahora es #${idx + 2}`, '#FF8A1F');
  try {
  await apiFetch('/api/v1/devices/reorder-items', {
  method: 'POST',
@@ -1586,7 +1586,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const targetTv = devices.find(d => d.id === currentSelectedTvId) || devices[0];
  const shouldReplaceAll = false;
 
- showToast(`Procesando ${fileList.length} archivo(s) para el carrusel...`, '#2563EB');
+ showToast(`Procesando ${fileList.length} archivo(s) para el carrusel...`, '#FF8A1F');
 
  let successCount = 0;
  for (let i = 0; i < fileList.length; i++) {
@@ -2874,7 +2874,7 @@ document.addEventListener('DOMContentLoaded', () => {
  card.innerHTML = `
             <div class="available-device-header">
               <div>
-                <h4 class="available-device-title">${s.name} ${isInLandingCart ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,0.2);color: #C2410C;border:1px solid rgba(59,130,246,0.4);margin-left:6px;"> En tu carrito</span>' : ''}</h4>
+                <h4 class="available-device-title">${s.name} ${isInLandingCart ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:rgba(255, 138, 31,0.2);color: #C2410C;border:1px solid rgba(255, 138, 31,0.4);margin-left:6px;"> En tu carrito</span>' : ''}</h4>
                 <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;"> ${s.location}</div>
               </div>
               <span class="status-badge status-online"> ${s.status === 'ONLINE' ? 'Transmitiendo en Vivo' : 'Activo'}</span>
@@ -2903,7 +2903,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span style="font-size:0.75rem;color:var(--text-muted);">Soporta: Fotos JPG/PNG, Videos MP4 y GIFs</span>
               ${isLinked
               ? `<span style="padding:6px 14px;background:rgba(16,185,129,0.15);color: #047857;border:1px solid rgba(16,185,129,0.3);border-radius:6px;font-size:0.82rem;font-weight:600;"> Ya vinculado a esta pantalla</span>`
-              : `<button class="btn btn-primary btn-link-device-action"data-id="${s.id}"data-name="${s.name}"style="padding:7px 16px;font-size:0.85rem;background:linear-gradient(135deg,#2563EB,#4F46E5);">Vincularme a esta Pantalla</button>`
+              : `<button class="btn btn-primary btn-link-device-action"data-id="${s.id}"data-name="${s.name}"style="padding:7px 16px;font-size:0.85rem;background:linear-gradient(135deg,#FF8A1F,#4F46E5);">Vincularme a esta Pantalla</button>`
             }
             </div>
           `;
@@ -3044,7 +3044,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
  banner.style.display = 'block';
  banner.innerHTML = `
-      <div style="background:linear-gradient(135deg, #FFF4ED, #FFFFFF); border:1px solid rgba(59,130,246,0.4); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+      <div style="background:linear-gradient(135deg, #FFF4ED, #FFFFFF); border:1px solid rgba(255, 138, 31,0.4); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
           <div>
             <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color: #C2410C; font-weight:700;"> Selección importada desde la web</div>
@@ -3227,7 +3227,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${statusDesc}
           ${item.validFrom || item.validTo ? `<div style="font-size:0.76rem;color:var(--text-muted);"> Vigencia: ${item.validFrom || 'Inmediata'} al ${item.validTo || 'Indefinida'}</div>` : ''}
         </div>
-        <div style="padding:10px 14px;background:rgba(15,23,42,0.6);border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
+        <div style="padding:10px 14px;background:#F4F3EF;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
           ${item.approvalStatus === 'APPROVED' ? `
             <button class="btn btn-secondary btn-user-toggle-pause"data-id="${item.id}"style="padding:5px 10px;font-size:0.75rem;">
               <span>${item.isEnabled !== false ? 'Pausar' : 'Activar'}</span>
@@ -3582,7 +3582,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const selectedNames = pairedDevs.filter(d => globalSelectedDeviceIds.has(d.id)).map(d => d.name);
  const namesText = selectedNames.length <= 2 ? ` (${selectedNames.join(', ')})` : ` (${selectedNames.length} TVs)`;
  globalUploadTvCoverage.textContent = `${globalSelectedDeviceIds.size} de ${pairedDevs.length} Pantallas Seleccionadas${namesText}`;
- globalUploadTvCoverage.style.color = '#93C5FD';
+ globalUploadTvCoverage.style.color = '#C2410C';
       } else {
  globalUploadTvCoverage.textContent = 'Ninguna pantalla seleccionada (elige al menos una)';
  globalUploadTvCoverage.style.color = '#FCA5A5';
@@ -3698,19 +3698,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
  globalDropZoneUpload.addEventListener('dragover', (e) => {
  e.preventDefault();
- globalDropZoneUpload.style.borderColor = '#3B82F6';
- globalDropZoneUpload.style.background = 'rgba(59, 130, 246, 0.1)';
+ globalDropZoneUpload.style.borderColor = '#FF8A1F';
+ globalDropZoneUpload.style.background = 'rgba(255, 138, 31, 0.1)';
     });
 
  globalDropZoneUpload.addEventListener('dragleave', () => {
- globalDropZoneUpload.style.borderColor = 'rgba(59, 130, 246, 0.4)';
- globalDropZoneUpload.style.background = 'rgba(15, 23, 42, 0.5)';
+ globalDropZoneUpload.style.borderColor = 'rgba(255, 138, 31, 0.4)';
+ globalDropZoneUpload.style.background = '#F4F3EF';
     });
 
  globalDropZoneUpload.addEventListener('drop', (e) => {
  e.preventDefault();
- globalDropZoneUpload.style.borderColor = 'rgba(59, 130, 246, 0.4)';
- globalDropZoneUpload.style.background = 'rgba(15, 23, 42, 0.5)';
+ globalDropZoneUpload.style.borderColor = 'rgba(255, 138, 31, 0.4)';
+ globalDropZoneUpload.style.background = '#F4F3EF';
  if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
  handleGlobalFileSelect(e.dataTransfer.files[0]);
       }
@@ -3812,7 +3812,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
  if (btnRefreshGlobalAds) {
  btnRefreshGlobalAds.addEventListener('click', async () => {
- showToast('Actualizando estado de la red...', '#3B82F6');
+ showToast('Actualizando estado de la red...', '#FF8A1F');
  await loadDevicesFromBackend();
  await loadAndRenderGlobalAds();
     });
@@ -3862,7 +3862,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
  if (globalAds.length === 0) {
  globalAdsContainer.innerHTML = `
-        <div style="grid-column: 1 / -1; background: var(--bg-card); border: 1px dashed rgba(59, 130, 246, 0.3); border-radius: 14px; padding: 48px 20px; text-align: center;">
+        <div style="grid-column: 1 / -1; background: var(--bg-card); border: 1px dashed rgba(255, 138, 31, 0.3); border-radius: 14px; padding: 48px 20px; text-align: center;">
           <h4 style="color: #0A0B0E; font-size: 1.2rem; margin-bottom: 6px;">No hay Publicidades Generales activas</h4>
           <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 520px; margin: 0 auto 16px;">
  Sube un video, foto o GIF en el formulario superior para emitirlo simultáneamente en todos los televisores vinculados con máxima prioridad.
@@ -3961,7 +3961,7 @@ document.addEventListener('DOMContentLoaded', () => {
  headers: { 'Content-Type': 'application/json' },
  body: JSON.stringify({ itemId: ad.id, isEnabled: nextState, targetTvId: 'ALL' })
             });
- showToast(`Publicidad ${nextState ? 'activada' : 'pausada'} en toda la red.`, '#3B82F6');
+ showToast(`Publicidad ${nextState ? 'activada' : 'pausada'} en toda la red.`, '#FF8A1F');
  await loadDevicesFromBackend();
  await loadAndRenderGlobalAds();
           } catch (e) {
@@ -4050,7 +4050,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
  const statusBadgeMap = {
  PENDING: { label: 'Pendiente', bg: 'rgba(245,158,11,0.18)', color: '#FCD34D', border: 'rgba(245,158,11,0.4)' },
- CONTACTED: { label: 'Contactada', bg: 'rgba(59,130,246,0.18)', color: '#93C5FD', border: 'rgba(59,130,246,0.4)' },
+ CONTACTED: { label: 'Contactada', bg: 'rgba(255, 138, 31,0.18)', color: '#C2410C', border: 'rgba(255, 138, 31,0.4)' },
  CLOSED: { label: 'Cerrada', bg: 'rgba(16,185,129,0.18)', color: '#6EE7B7', border: 'rgba(16,185,129,0.4)' }
       };
 

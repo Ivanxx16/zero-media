@@ -1367,7 +1367,7 @@ body {
 
 /* Estado Bloqueado / Oculto en el Carrusel */
 .playlist-item-card.is-blocked {
-  background: rgba(15, 23, 42, 0.45);
+  background: #F4F3EF;
   border-color: rgba(239, 68, 68, 0.35);
   opacity: 0.72;
 }
@@ -1849,7 +1849,7 @@ body {
   display: flex;
   gap: 12px;
   align-items: center;
-  background: rgba(15, 23, 42, 0.7);
+  background: #F4F3EF;
   padding: 10px 14px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
@@ -1874,7 +1874,7 @@ body {
 }
 
 .duration-edit-box {
-  background: rgba(15, 23, 42, 0.6);
+  background: #F4F3EF;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 20px 16px;
@@ -5105,7 +5105,7 @@ body:has(#view-global-ads.active) #view-global-ads .global-device-chip .chip-nam
 body:has(#view-global-ads.active) #view-global-ads .global-device-chip .chip-loc { color: var(--zm-mut); }
 
 /* Resumen (Identidad, Cobertura, Prioridad) */
-body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23, 42, 0.7)"] {
+body:has(#view-global-ads.active) #view-global-ads form div[style*="#F4F3EF"] {
   background: transparent !important;
   border: none !important;
   border-top: 1px solid var(--zm-line) !important;
@@ -5113,8 +5113,8 @@ body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23,
   border-radius: 0 !important;
   padding: 12px 0 !important;
 }
-body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23, 42, 0.7)"] > div { color: var(--zm-mut) !important; }
-body:has(#view-global-ads.active) #view-global-ads form div[style*="rgba(15, 23, 42, 0.7)"] strong { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 600; }
+body:has(#view-global-ads.active) #view-global-ads form div[style*="#F4F3EF"] > div { color: var(--zm-mut) !important; }
+body:has(#view-global-ads.active) #view-global-ads form div[style*="#F4F3EF"] strong { color: var(--zm-ink) !important; font-family: var(--zm-h); font-weight: 600; }
 body:has(#view-global-ads.active) #view-global-ads #btn-submit-global-ad { height: 44px !important; padding: 0 22px !important; font-size: 0.88rem !important; }
 
 /* Publicidades en emisión */
