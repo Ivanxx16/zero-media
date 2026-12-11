@@ -99,8 +99,8 @@ body {
 /* ================= SIDEBAR ================= */
 .sidebar {
   width: var(--sidebar-width);
-  background: #FFFFFF;
-  border-right: 1.5px solid #B8B5AD;
+  background: #0A0B0E;
+  border-right: 1px solid #0A0B0E;
   box-shadow: 4px 0 20px rgba(10, 11, 14, 0.05);
   display: flex;
   flex-direction: column;
@@ -116,21 +116,22 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 1.5px solid #B8B5AD;
-  background: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0A0B0E;
 }
 
 .brand-logo {
   height: 36px;
   width: auto;
   object-fit: contain;
+  content: url("assets/logo-light.png?v=1");
 }
 
 .brand-text h1 {
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0A0B0E;
+  color: #FFFFFF;
   letter-spacing: -0.02em;
 }
 
@@ -138,7 +139,7 @@ body {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.45);
   font-weight: 700;
 }
 
@@ -155,7 +156,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   border-radius: var(--radius-sm);
   font-weight: 500;
@@ -167,13 +168,13 @@ body {
 }
 
 .nav-item:hover {
-  color: #0A0B0E;
-  background: #F4F3EF;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .nav-item.active {
-  color: #0A0B0E;
-  background: rgba(255, 138, 31, 0.14);
+  color: #FFFFFF;
+  background: rgba(255, 138, 31, 0.12);
   border-left-color: #FF8A1F;
   font-weight: 700;
 }
@@ -205,8 +206,8 @@ body {
 
 .sidebar-footer {
   padding: 14px 16px;
-  border-top: 1px solid #E1E0DA;
-  background: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0A0B0E;
 }
 
 .user-profile {
