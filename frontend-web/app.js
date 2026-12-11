@@ -387,7 +387,6 @@ document.addEventListener('DOMContentLoaded', () => {
  const uploadNotice = document.getElementById('upload-client-notice');
  const inputClientName = document.getElementById('input-ad-client-name');
  const inputClientPhone = document.getElementById('input-ad-client-phone');
- const navWelcome = document.getElementById('nav-welcome');
  const adminNavGroup = document.getElementById('admin-nav-group');
  const userNavGroup = document.getElementById('user-nav-group');
  const sidebarAvatar = document.getElementById('sidebar-user-avatar');
@@ -397,9 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
  const logoutButtons = document.querySelectorAll('.btn-logout-action, #btn-sidebar-logout, #btn-admin-logout');
 
  if (currentUser) {
- document.body.classList.remove('welcome-mode');
-      // Una vez logueado, ocultar la página de bienvenida Zero Media del menú lateral
- if (navWelcome) navWelcome.style.display = 'none';
       // Con sesión iniciada no se muestra el enlace a la Landing Informativa
  const navLandingHub = document.getElementById('nav-landing-hub');
  if (navLandingHub) navLandingHub.style.display = 'none';
@@ -452,9 +448,6 @@ document.addEventListener('DOMContentLoaded', () => {
  renderUserPortal();
       }
     } else {
- document.body.classList.add('welcome-mode');
-      // Modo visitante antes del registro / login: mostrar página de bienvenida Zero Media
- if (navWelcome) navWelcome.style.display = 'flex';
  const navLandingHubVisitor = document.getElementById('nav-landing-hub');
  if (navLandingHubVisitor) navLandingHubVisitor.style.display = 'flex';
 
@@ -537,7 +530,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ================= 4. NAVEGACIÓN Y RUTAS =================
  const titlesMap = {
- welcome: "Bienvenidos a Zero Media — Tu mejor alternativa para hacer Publicidad",
  devices: "Pantallas en Vivo — Monitoreo en Tiempo Real",
  approvals: "Bandeja de Aprobación de Publicidades",
  quotes: "Solicitudes de Cotización — Leads Comerciales",
@@ -548,12 +540,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
  function switchView(targetView) {
- if (!targetView) {
- targetView = currentUser ? (currentUser.role === 'ADMIN' ? 'devices' : 'user-portal') : 'welcome';
+ if (!currentUser) {
+ window.location.replace('/');
+ return;
     }
-
-    // Si ya está autenticado, no permitir volver a la página de bienvenida de visitante
- if (currentUser && targetView === 'welcome') {
+ if (!targetView || targetView === 'welcome') {
  targetView = currentUser.role === 'ADMIN' ? 'devices' : 'user-portal';
     }
 
@@ -567,9 +558,10 @@ document.addEventListener('DOMContentLoaded', () => {
  targetView = 'devices';
     }
 
- // Si no está autenticado y trata de ir a vistas privadas sin login, enviar a welcome
- if (!currentUser && targetView !== 'welcome') {
- targetView = 'welcome';
+ // Si no está autenticado, redirigir a la landing
+ if (!currentUser) {
+ window.location.replace('/');
+ return;
     }
 
  navItems.forEach(nav => {
@@ -630,9 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
  function handleHash() {
  const hash = window.location.hash.replace('#', '');
- if (hash === 'welcome') {
- switchView(currentUser ? (currentUser.role === 'ADMIN' ? 'devices' : 'user-portal') : 'welcome');
-    } else if (hash === 'approvals') {
+ if (hash === 'approvals') {
  switchView('approvals');
     } else if (hash === 'quotes') {
  switchView('quotes');
@@ -647,7 +637,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (hash === 'devices') {
  switchView('devices');
     } else {
- switchView(currentUser ? (currentUser.role === 'ADMIN' ? 'devices' : 'user-portal') : 'welcome');
+ if (!currentUser) {
+ window.location.replace('/');
+ return;
+      }
+ switchView(currentUser.role === 'ADMIN' ? 'devices' : 'user-portal');
     }
   }
 
@@ -2680,23 +2674,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ================= BOTONES DE LA VISTA DE BIENVENIDA ZERO MEDIA =================
- const btnWelcomeAdmin = document.getElementById('btn-welcome-admin');
- const btnWelcomeUser = document.getElementById('btn-welcome-user');
-
- if (btnWelcomeAdmin) {
- btnWelcomeAdmin.addEventListener('click', () => {
- openLoginModal();
- if (tabLoginAdmin) tabLoginAdmin.click();
-    });
-  }
-
- if (btnWelcomeUser) {
- btnWelcomeUser.addEventListener('click', () => {
- openLoginModal();
- if (tabLoginUser) tabLoginUser.click();
-    });
-  }
 
   // ================= BANDEJA DE APROBACIONES PENDIENTES (ADMIN EXCLUSIVO) =================
  const pendingApprovalsContainer = document.getElementById('pending-approvals-container');
@@ -3498,7 +3475,7 @@ document.addEventListener('DOMContentLoaded', () => {
  currentUser = data.user;
  applyUserRoleUI();
  await loadDevicesFromBackend();
- if (window.location.hash && window.location.hash !== '#welcome') {
+ if (window.location.hash) {
  handleHash();
         } else {
  switchView(currentUser.role === 'ADMIN' ? 'devices' : 'user-portal');
@@ -3509,16 +3486,6 @@ document.addEventListener('DOMContentLoaded', () => {
  // Sin sesión: el panel no se muestra, se vuelve a la landing (ahí está el login)
  window.location.replace('/');
  return;
- const h = window.location.hash.replace('#', '');
- if (h === 'login-admin' || h === 'login-user' || h === 'register-user') {
- openLoginModal();
- if (h === 'login-admin' && tabLoginAdmin) {
- tabLoginAdmin.click();
-          } else if (tabLoginUser) {
- tabLoginUser.click();
- if (h === 'register-user') showUserRegisterForm();
-          }
-        }
       }
     } catch (e) {
  currentUser = null;
@@ -4337,9 +4304,8 @@ document.addEventListener('DOMContentLoaded', () => {
  setInterval(updateMasterClock, 1000);
   }
 
-  // 1. Inicializar UI en modo visitante por defecto y asegurar pantalla de bienvenida
+  // 1. Inicializar UI base y comprobar autenticación en el servidor
  applyUserRoleUI();
- switchView('welcome');
 
   // 2. Comprobar autenticación en el servidor (sin asumir sesión activa previa)
  checkAuthOnStartup();
