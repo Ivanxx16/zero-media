@@ -103,7 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
  const btnCloseModal = document.getElementById('btn-close-modal');
  const btnCancelModal = document.getElementById('btn-cancel-modal');
  const formPair = document.getElementById('form-pair-device');
- const btnSampleCode = document.getElementById('btn-sample-code');
  const pinInputs = [
  document.getElementById('pin-0'),
  document.getElementById('pin-1'),
@@ -381,7 +380,6 @@ document.addEventListener('DOMContentLoaded', () => {
  function applyUserRoleUI() {
  const roleIcon = document.getElementById('user-role-icon');
  const displayName = document.getElementById('user-display-name');
- const btnUsersModal = document.getElementById('btn-open-users-modal');
  const btnPairModal = document.getElementById('btn-open-pairing-modal');
  const btnRevokeSession = document.getElementById('btn-revoke-session');
  const uploadNotice = document.getElementById('upload-client-notice');
@@ -396,10 +394,6 @@ document.addEventListener('DOMContentLoaded', () => {
  const logoutButtons = document.querySelectorAll('.btn-logout-action, #btn-sidebar-logout, #btn-admin-logout');
 
  if (currentUser) {
-      // Con sesión iniciada no se muestra el enlace a la Landing Informativa
- const navLandingHub = document.getElementById('nav-landing-hub');
- if (navLandingHub) navLandingHub.style.display = 'none';
-
       // Al loguearse (como Admin o como Usuario), mostrar siempre el botón de cerrar sesión en el sidebar
  logoutButtons.forEach(b => {
  b.style.display = 'inline-flex';
@@ -413,7 +407,6 @@ document.addEventListener('DOMContentLoaded', () => {
  if (sidebarRole) sidebarRole.textContent = 'Control Maestro 0Media';
  if (adminNavGroup) adminNavGroup.style.display = 'block';
  if (userNavGroup) userNavGroup.style.display = 'none';
- if (btnUsersModal) btnUsersModal.style.display = 'none';
  if (btnPairModal) btnPairModal.style.display = 'inline-flex';
  if (btnRevokeSession) btnRevokeSession.style.display = 'inline-flex';
  if (uploadNotice) uploadNotice.style.display = 'none';
@@ -434,7 +427,6 @@ document.addEventListener('DOMContentLoaded', () => {
  if (sidebarRole) sidebarRole.textContent = 'Usuario Anunciante';
  if (adminNavGroup) adminNavGroup.style.display = 'none';
  if (userNavGroup) userNavGroup.style.display = 'block';
- if (btnUsersModal) btnUsersModal.style.display = 'none';
  if (btnPairModal) btnPairModal.style.display = 'none';
  if (btnRevokeSession) btnRevokeSession.style.display = 'none';
  if (uploadNotice) uploadNotice.style.display = 'block';
@@ -448,9 +440,6 @@ document.addEventListener('DOMContentLoaded', () => {
  renderUserPortal();
       }
     } else {
- const navLandingHubVisitor = document.getElementById('nav-landing-hub');
- if (navLandingHubVisitor) navLandingHubVisitor.style.display = 'flex';
-
  if (roleIcon) roleIcon.textContent = '';
  if (displayName) displayName.textContent = 'Visitante';
  if (sidebarAvatar) sidebarAvatar.textContent = 'ZM';
