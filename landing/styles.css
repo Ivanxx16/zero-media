@@ -163,7 +163,7 @@ button{background:none;border:none;cursor:pointer}
 .hcta .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .hcta .btn-g{color:#fff;border-color:rgba(255,255,255,.5)}
 /* nosotros */
-.about{min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);display:flex;flex-direction:column;justify-content:center;padding:clamp(68px,6.5vh,84px) 0 clamp(18px,2.2vh,28px)}
+.about{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding:clamp(68px,6.5vh,84px) 0 clamp(14px,2vh,24px)}
 .agrid{display:grid;grid-template-columns:.9fr 1.2fr;gap:clamp(28px,4vw,64px);align-items:stretch}
 .agrid h2{font:600 clamp(34px,3.7vw,58px)/.98 var(--h);letter-spacing:-.045em}
 .agrid h2 em{font-style:normal;color:#9a9a94}
@@ -185,7 +185,7 @@ button{background:none;border:none;cursor:pointer}
 .nly>img.nbg{object-fit:cover;filter:blur(24px) brightness(.55);transform:scale(1.18)}
 .nly>img.nfg{object-fit:cover;object-position:50% 45%}
 .nly.fit{background:#0A0B0E}.nly.fit>img.nbg{display:block}.nly.fit>img.nfg{object-fit:contain;object-position:50% 50%}
-.nly .cover{position:absolute;inset:0;margin:auto;width:min(100cqw,calc(100cqh * 1.7917));aspect-ratio:1.7917}
+.nly .cover{width:max(100cqw,calc(100cqh * 1.7917))}
 
 .nshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,10,.55) 0%,rgba(6,7,10,0) 30%,rgba(6,7,10,0) 45%,rgba(6,7,10,.85) 100%)}
 .ntop{position:absolute;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
@@ -214,7 +214,7 @@ button{background:none;border:none;cursor:pointer}
 .pulse{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pls 1.8s infinite}
 @keyframes pls{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 /* franja con las ubicaciones */
-.band{overflow:hidden;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);padding:22px 0;background:var(--paper)}
+.band{overflow:hidden;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);padding:14px 0;background:var(--paper)}
 .band .tr{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
 .band:hover .tr{animation-play-state:paused}
 .band span{font:600 clamp(26px,3vw,44px)/1 var(--h);letter-spacing:-.035em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:44px}
