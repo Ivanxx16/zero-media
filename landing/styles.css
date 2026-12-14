@@ -223,7 +223,8 @@ button{background:none;border:none;cursor:pointer}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* cómo funciona: guía interactiva */
 .howsec{padding:clamp(48px,5vw,72px) 0}
-.howsec .head{margin-bottom:clamp(24px,3vw,40px)}
+.howsec .head{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.howsec .head p{max-width:440px;justify-self:start}
 .guide{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:stretch}
 .gsteps{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
 .gstep{flex:1;position:relative;text-align:left;padding:18px 4px 18px 0;border-bottom:1px solid var(--line-l);display:grid;grid-template-columns:40px 1fr;gap:4px 8px;align-content:center;transition:padding .6s var(--e)}
@@ -239,7 +240,7 @@ button{background:none;border:none;cursor:pointer}
 .gstep.on i.run{animation:gbar var(--gd,7s) linear forwards}
 .gstep.on i.paused{animation-play-state:paused}
 @keyframes gbar{to{transform:scaleX(1)}}
-.gview{position:relative;background:#0b0c10;border:1px solid rgba(10,11,14,.07);box-shadow:0 10px 28px -26px rgba(10,11,14,.14);border-radius:22px;overflow:hidden;aspect-ratio:16/9.4;min-height:420px;color:#fff;isolation:isolate}
+.gview{position:relative;background:#0b0c10;border:1px solid rgba(10,11,14,.035);box-shadow:0 8px 22px -24px rgba(10,11,14,.07);border-radius:22px;overflow:hidden;aspect-ratio:16/9.4;min-height:420px;color:#fff;isolation:isolate}
 .vs{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--e);pointer-events:none}
 .vs.on{opacity:1;pointer-events:auto}
 .vtag{position:absolute;left:16px;top:16px;z-index:7;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
@@ -1161,7 +1162,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
 @media(max-width:1000px){
   .scr-s{aspect-ratio:4/5}
   .agrid{grid-template-columns:1fr}
-  .guide{grid-template-columns:1fr}
+  .guide,.howsec .head{grid-template-columns:1fr}
   .gview{aspect-ratio:auto;min-height:460px}
   .ntabs{grid-template-columns:repeat(3,1fr)}.ntab:nth-child(4){border-left:0}
   .nrow .go{display:none}
