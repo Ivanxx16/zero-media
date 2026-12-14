@@ -171,13 +171,22 @@ function nshow(k){nk=k;nlys.forEach((l,i)=>l.classList.toggle('on',i===k));
 function nsize(){const v=$('.nview');if(v)v.style.height=''}
 addEventListener('resize',nsize);
 nshow(0);
-ntabs.forEach(t=>{t.addEventListener('click',()=>nshow(+t.dataset.k));t.querySelector('i').addEventListener('animationend',()=>nshow((nk+1)%NET.length))});
+ntabs.forEach(t=>{t.addEventListener('click',()=>{const k=+t.dataset.k;nshow(k);centerBandItem(k);});t.querySelector('i').addEventListener('animationend',()=>nshow((nk+1)%NET.length))});
 $('#nbtn').addEventListener('click',()=>{$('#pantallas').scrollIntoView({behavior:'smooth'});setTimeout(()=>select(nk),500)});
 let bandLocations=NET.map((r,i)=>({n:r.n,k:i}));
+let bandHover=false,bandDrag=false,bandScrollAcc=0,bandLastT=0;
 function renderBandCarousel(){
  const b=$('#band');if(!b)return;
  const list=[...bandLocations,...bandLocations];
  b.innerHTML=list.map(r=>`<button type="button" class="band-item${r.k===nk?' on':''}" data-k="${r.k}" data-name="${r.n}">${r.n}</button>`).join('');
+}
+function centerBandItem(k){
+ const vp=$('#bandViewport'),b=$('#band');if(!vp||!b)return;
+ const target=b.querySelector(`.band-item[data-k="${k}"]`);
+ if(!target)return;
+ const targetLeft=target.offsetLeft-(vp.clientWidth-target.offsetWidth)/2;
+ vp.scrollTo({left:Math.max(0,targetLeft),behavior:'smooth'});
+ bandScrollAcc=Math.max(0,targetLeft);
 }
 renderBandCarousel();
 const bandEl=$('#band'),bandWrap=$('#bandWrap'),bandVp=$('#bandViewport');
@@ -190,10 +199,42 @@ if(bandEl){
  });
 }
 if(bandVp&&bandWrap){
- let dragDown=false,dragX=0,dragScroll=0;
- bandVp.addEventListener('mousedown',e=>{dragDown=true;dragX=e.pageX;dragScroll=bandVp.scrollLeft;bandWrap.classList.add('dragging');});
- addEventListener('mouseup',()=>{if(dragDown){dragDown=false;bandWrap.classList.remove('dragging');}});
- bandVp.addEventListener('mousemove',e=>{if(!dragDown)return;e.preventDefault();bandVp.scrollLeft=dragScroll-(e.pageX-dragX);});
+ let dragX=0,dragScroll=0;
+ bandWrap.addEventListener('mouseenter',()=>{bandHover=true;});
+ bandWrap.addEventListener('mouseleave',()=>{bandHover=false;bandLastT=performance.now();});
+ bandVp.addEventListener('mousedown',e=>{bandDrag=true;dragX=e.pageX;dragScroll=bandVp.scrollLeft;bandWrap.classList.add('dragging');});
+ addEventListener('mouseup',()=>{if(bandDrag){bandDrag=false;bandScrollAcc=bandVp.scrollLeft;bandWrap.classList.remove('dragging');bandLastT=performance.now();}});
+ bandVp.addEventListener('mousemove',e=>{if(!bandDrag)return;e.preventDefault();bandVp.scrollLeft=dragScroll-(e.pageX-dragX);bandScrollAcc=bandVp.scrollLeft;});
+
+ function bandStep(now){
+  if(!bandLastT)bandLastT=now;
+  const dt=Math.min(.05,Math.max(.001,(now-bandLastT)/1000));
+  bandLastT=now;
+  if(!bandHover&&!bandDrag&&bandEl){
+   const half=bandEl.scrollWidth/2;
+   if(half>0){
+    bandScrollAcc+=52*dt;
+    if(bandScrollAcc>=half)bandScrollAcc-=half;
+    bandVp.scrollLeft=bandScrollAcc;
+    // Sincronizar el elemento centrado en el carrusel con el panel superior
+    const centerX=bandVp.getBoundingClientRect().left+bandVp.clientWidth/2;
+    let bestBtn=null,bestDist=Infinity;
+    bandEl.querySelectorAll('.band-item').forEach(btn=>{
+     const k=Number(btn.dataset.k);
+     if(k<0||k>=NET.length)return;
+     const r=btn.getBoundingClientRect();
+     const d=Math.abs((r.left+r.width/2)-centerX);
+     if(d<bestDist){bestDist=d;bestBtn=btn;}
+    });
+    if(bestBtn){
+     const targetK=Number(bestBtn.dataset.k);
+     if(targetK!==nk)nshow(targetK);
+    }
+   }
+  }
+  requestAnimationFrame(bandStep);
+ }
+ requestAnimationFrame(bandStep);
 }
 fetch('/api/v1/public/screens').then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!Array.isArray(d.screens)||!d.screens.length)return;
