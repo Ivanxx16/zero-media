@@ -220,8 +220,7 @@ button{background:none;border:none;cursor:pointer}
 .band.dragging .band-viewport{cursor:grabbing}
 .band .tr{display:flex;align-items:center;gap:40px;width:max-content}
 .band-item{background:none;border:0;padding:4px 2px;cursor:pointer;font:600 clamp(22px,2.6vw,38px)/1 var(--h);letter-spacing:-.035em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;gap:40px;transition:color .25s ease,transform .25s ease}
-.band-item:nth-child(even){color:transparent;-webkit-text-stroke:1px #8c8b85}
-.band-item:hover,.band-item.on{color:var(--acc);-webkit-text-stroke:0;transform:translateY(-1px)}
+.band-item:hover,.band-item.on{color:var(--acc);transform:translateY(-1px)}
 .band-item::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);flex:none}
 /* cómo funciona: guía interactiva */
 .howsec{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(44px,4.5vh,64px) 0 clamp(16px,2vh,28px)}
