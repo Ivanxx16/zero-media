@@ -167,7 +167,7 @@ function nshow(k){nk=k;nlys.forEach((l,i)=>l.classList.toggle('on',i===k));
  ntabs.forEach((t,i)=>{t.classList.toggle('on',i===k);const b=t.querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation=''});
  const nm=$('#nname');nm.textContent=NET[k].n;nm.classList.remove('sw');void nm.offsetWidth;nm.classList.add('sw');
  const f=$('#nfacts');f.textContent=NET[k].f;f.classList.remove('sw');void f.offsetWidth;f.classList.add('sw');nsize()}
-function nsize(){const v=$('.nview');v.style.height=(v.clientWidth/NET[nk].r)+'px'}
+function nsize(){const v=$('.nview');if(v)v.style.height=''}
 addEventListener('resize',nsize);
 nshow(0);
 ntabs.forEach(t=>{t.addEventListener('click',()=>nshow(+t.dataset.k));t.querySelector('i').addEventListener('animationend',()=>nshow((nk+1)%NET.length))});
