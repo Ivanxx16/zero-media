@@ -222,8 +222,9 @@ button{background:none;border:none;cursor:pointer}
 .band span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* cómo funciona: guía interactiva */
-.howsec{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,8vh,96px) 0 clamp(32px,4vh,52px)}
-.howsec .head{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.howsec{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(44px,4.5vh,64px) 0 clamp(16px,2vh,28px)}
+.howsec .head{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:end;margin-bottom:clamp(14px,1.8vw,22px)}
+.howsec .head h2{font-size:clamp(34px,4.4vw,66px)}
 .howsec .head p{max-width:440px;justify-self:start}
 .guide{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:stretch}
 .gsteps{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
@@ -240,7 +241,7 @@ button{background:none;border:none;cursor:pointer}
 .gstep.on i.run{animation:gbar var(--gd,7s) linear forwards}
 .gstep.on i.paused{animation-play-state:paused}
 @keyframes gbar{to{transform:scaleX(1)}}
-.gview{position:relative;background:#EFEDE6;border:1px solid rgba(130,126,118,.18);box-shadow:none;border-radius:22px;overflow:hidden;aspect-ratio:16/9.4;min-height:420px;color:#fff;isolation:isolate}
+.gview{position:relative;background:#EFEDE6;border:1px solid rgba(130,126,118,.18);box-shadow:none;border-radius:22px;overflow:hidden;aspect-ratio:16/9.4;min-height:360px;max-height:min(60vh,520px);color:#fff;isolation:isolate}
 .vs{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--e);pointer-events:none}
 .vs.on{opacity:1;pointer-events:auto}
 .vtag{position:absolute;left:16px;top:16px;z-index:7;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
