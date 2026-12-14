@@ -165,6 +165,7 @@ $('#ntabs').innerHTML=NET.map((r,i)=>`<button class="ntab${i?'':' on'}" data-k="
 const ntabs=$$('.ntab');
 function nshow(k){nk=k;nlys.forEach((l,i)=>l.classList.toggle('on',i===k));
  ntabs.forEach((t,i)=>{t.classList.toggle('on',i===k);const b=t.querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation=''});
+ $$('.band-item').forEach(b=>b.classList.toggle('on',Number(b.dataset.k)===k));
  const nm=$('#nname');nm.textContent=NET[k].n;nm.classList.remove('sw');void nm.offsetWidth;nm.classList.add('sw');
  const f=$('#nfacts');f.textContent=NET[k].f;f.classList.remove('sw');void f.offsetWidth;f.classList.add('sw');nsize()}
 function nsize(){const v=$('.nview');if(v)v.style.height=''}
@@ -172,7 +173,52 @@ addEventListener('resize',nsize);
 nshow(0);
 ntabs.forEach(t=>{t.addEventListener('click',()=>nshow(+t.dataset.k));t.querySelector('i').addEventListener('animationend',()=>nshow((nk+1)%NET.length))});
 $('#nbtn').addEventListener('click',()=>{$('#pantallas').scrollIntoView({behavior:'smooth'});setTimeout(()=>select(nk),500)});
-$('#band').innerHTML=[...NET,...NET].map(r=>`<span>${r.n}</span>`).join('');
+let bandLocations=NET.map((r,i)=>({n:r.n,k:i}));
+function renderBandCarousel(){
+ const b=$('#band');if(!b)return;
+ const list=[...bandLocations,...bandLocations];
+ b.innerHTML=list.map(r=>`<button type="button" class="band-item${r.k===nk?' on':''}" data-k="${r.k}" data-name="${r.n}">${r.n}</button>`).join('');
+}
+renderBandCarousel();
+const bandEl=$('#band'),bandWrap=$('#bandWrap'),bandVp=$('#bandViewport');
+if(bandEl){
+ bandEl.addEventListener('click',e=>{
+  const btn=e.target.closest('.band-item');if(!btn)return;
+  const k=Number(btn.dataset.k);
+  if(k>=0&&k<NET.length){nshow(k);}
+  else{$('#pantallas')?.scrollIntoView({behavior:'smooth'});}
+ });
+}
+if($('#bandPrev')){
+ $('#bandPrev').addEventListener('click',()=>{
+  const nextK=(nk-1+NET.length)%NET.length;nshow(nextK);
+  if(bandVp)bandVp.scrollBy({left:-260,behavior:'smooth'});
+ });
+}
+if($('#bandNext')){
+ $('#bandNext').addEventListener('click',()=>{
+  const nextK=(nk+1)%NET.length;nshow(nextK);
+  if(bandVp)bandVp.scrollBy({left:260,behavior:'smooth'});
+ });
+}
+if(bandVp&&bandWrap){
+ let dragDown=false,dragX=0,dragScroll=0;
+ bandVp.addEventListener('mousedown',e=>{dragDown=true;dragX=e.pageX;dragScroll=bandVp.scrollLeft;bandWrap.classList.add('dragging');});
+ addEventListener('mouseup',()=>{if(dragDown){dragDown=false;bandWrap.classList.remove('dragging');}});
+ bandVp.addEventListener('mousemove',e=>{if(!dragDown)return;e.preventDefault();bandVp.scrollLeft=dragScroll-(e.pageX-dragX);});
+}
+fetch('/api/v1/public/screens').then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!Array.isArray(d.screens)||!d.screens.length)return;
+ const existing=new Set(bandLocations.map(x=>x.n.toLowerCase()));
+ d.screens.forEach(sc=>{
+  const label=(sc.location||sc.name||'').trim();
+  if(label&&!existing.has(label.toLowerCase())){
+   existing.add(label.toLowerCase());
+   bandLocations.push({n:label,k:-1});
+  }
+ });
+ renderBandCarousel();
+}).catch(()=>{});
 
 /* ---------- mapa real de Loja (datos © OpenStreetMap) ---------- */
 function placePins(){const v=$('.vmap'),svg=$('#mapsvg');if(!v)return;const W=v.clientWidth,H=v.clientHeight;if(!W||!H)return;

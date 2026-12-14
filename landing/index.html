@@ -102,7 +102,13 @@
     </div>
   </div>
 </section>
-<div class="band" aria-hidden="true"><div class="tr" id="band"></div></div>
+<div class="band" id="bandWrap" aria-label="Ubicaciones con pantallas activas">
+  <button type="button" class="band-nav band-prev" id="bandPrev" aria-label="Ubicación anterior">‹</button>
+  <div class="band-viewport" id="bandViewport">
+    <div class="tr" id="band"></div>
+  </div>
+  <button type="button" class="band-nav band-next" id="bandNext" aria-label="Siguiente ubicación">›</button>
+</div>
 
 <!-- ================= CÓMO FUNCIONA ================= -->
 <section class="howsec" id="como">
