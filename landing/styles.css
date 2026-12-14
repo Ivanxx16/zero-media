@@ -38,7 +38,7 @@ button{background:none;border:none;cursor:pointer}
 .nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid rgba(255,255,255,.1);transition:transform .7s var(--e),background .5s var(--e),border-color .5s var(--e)}
 .nav.hide{transform:translateY(-100%)}
 .nav.solid{background:rgba(10,11,14,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.nav .wrap{max-width:none;padding:0 clamp(14px,2vw,28px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.nav .wrap{max-width:none;padding:0 clamp(14px,2vw,28px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:800 18px var(--h);letter-spacing:-.02em;white-space:nowrap}
 .logo i{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,var(--acc),#F6BE3B,#2F6BFF,var(--acc));position:relative;flex:none}
 .logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
@@ -49,7 +49,7 @@ button{background:none;border:none;cursor:pointer}
 .links a{color:rgba(255,255,255,.56);transition:color .4s var(--e)}
 .links a:hover{color:#fff}
 .nav .end{display:flex;justify-content:flex-end;align-items:center;gap:12px}
-.nav .btn{height:50px;padding:0 28px;font-size:15.5px;font-weight:800}
+.nav .btn{height:44px;padding:0 24px;font-size:15px;font-weight:800}
 .burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);place-items:center}
 .burger span{width:14px;height:1.5px;background:#fff;box-shadow:0 4.5px 0 #fff,0 -4.5px 0 #fff}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--bg);padding:20px var(--pad);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s var(--e)}
@@ -121,7 +121,7 @@ button{background:none;border:none;cursor:pointer}
 .word span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--e)}
 .word .clip{display:block;overflow:hidden;padding:.04em 0}
 .loaded .word span{transform:none}
-.w1{top:calc(70px + .3vh)}
+.w1{top:calc(72px + .5vh)}
 .w2{bottom:1.5vh}
 .w2 span{transition-delay:.08s}
 /* indicador de scroll dentro del recuadro */
