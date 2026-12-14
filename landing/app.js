@@ -189,18 +189,6 @@ if(bandEl){
   else{$('#pantallas')?.scrollIntoView({behavior:'smooth'});}
  });
 }
-if($('#bandPrev')){
- $('#bandPrev').addEventListener('click',()=>{
-  const nextK=(nk-1+NET.length)%NET.length;nshow(nextK);
-  if(bandVp)bandVp.scrollBy({left:-260,behavior:'smooth'});
- });
-}
-if($('#bandNext')){
- $('#bandNext').addEventListener('click',()=>{
-  const nextK=(nk+1)%NET.length;nshow(nextK);
-  if(bandVp)bandVp.scrollBy({left:260,behavior:'smooth'});
- });
-}
 if(bandVp&&bandWrap){
  let dragDown=false,dragX=0,dragScroll=0;
  bandVp.addEventListener('mousedown',e=>{dragDown=true;dragX=e.pageX;dragScroll=bandVp.scrollLeft;bandWrap.classList.add('dragging');});
