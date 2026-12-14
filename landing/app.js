@@ -60,7 +60,8 @@ $$('.led').forEach(led=>{const L=[...led.children];let k=0;setInterval(()=>{L[k]
 /* ---------- hero: apertura del recuadro ---------- */
 const hero=$('#inicio'),frame=$('#frame'),tvBezel=$('#tvBezel'),heroMascota=$('#heroMascota'),w1=$('#w1'),w2=$('#w2'),wl=$('#wl'),w1l=$('#w1l'),w2l=$('#w2l'),cue=$('#cue'),hcta=$('#hcta'),veil=$('#veil');
 const zs=$$('.bgi .z');
-let P=0,HM={vw:1280,vh:720,heroTop:0,dist:1000,L0:100,T0:100,wid0:900,hh0:500,cx0:550,cy0:350,sMax:1.5};
+const easeHero=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let P=0,curP=0,targetP=0,heroRaf=0,heroLastT=0,HM={vw:1280,vh:720,heroTop:0,dist:1000,L0:100,T0:100,wid0:900,hh0:500,cx0:550,cy0:350,sMax:1.5};
 function measureHero(){
  const vw=document.documentElement.clientWidth,vh=innerHeight;
  const heroTop=hero.getBoundingClientRect().top+scrollY;
@@ -85,10 +86,10 @@ function measureHero(){
   heroMascota.style.top=Math.max(88,T0-mh*.28)+'px';
  }
 }
-function heroFrame(){
- const {vw,vh,heroTop,dist,L0,T0,wid0,hh0,cx0,cy0,sMax}=HM;
- const p=cl((scrollY-heroTop)/dist);P=p;
- const e=ease(cl(p/.5));
+function renderHeroAt(p){
+ const {vw,vh,L0,T0,wid0,hh0,cx0,cy0,sMax}=HM;
+ P=p;
+ const e=easeHero(cl(p/.62));
  const s=lerp(1,sMax,e),dx=lerp(0,vw/2-cx0,e),dy=lerp(0,vh/2-cy0,e),rad=lerp(14,0,e);
  const tf=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
  frame.style.transform=tf;
@@ -107,15 +108,31 @@ function heroFrame(){
   heroMascota.style.translate=`${(e*48).toFixed(1)}px 0`;
  }
  zs.forEach(z=>z.style.setProperty('--zs','1'));
- veil.style.opacity=(.75*cl((p-.5)/.15)).toFixed(3);
- const o=ease(cl((p-.5)/.2));
+ veil.style.opacity=(.75*cl((p-.62)/.15)).toFixed(3);
+ const o=easeHero(cl((p-.62)/.2));
  const ty1=(-o*vh*.02).toFixed(1),ty2=(o*vh*.02).toFixed(1);
  w1.style.transform=`translate3d(0,${ty1}px,0)`;w1l.style.transform=`translate3d(0,${ty1}px,0)`;
  w2.style.transform=`translate3d(0,${ty2}px,0)`;w2l.style.transform=`translate3d(0,${ty2}px,0)`;
  cue.style.transform=`translate3d(-50%,${(vh-Math.max(0,b)-62).toFixed(1)}px,0)`;
  cue.style.opacity=cl(1-p/.1);
- const hc=cl((p-.55)/.12);hcta.style.opacity=hc;hcta.style.transform=`translate3d(-50%,calc(-50% + ${((1-hc)*16).toFixed(1)}px),0)`;hcta.classList.toggle('live',hc>.6);
- $('#nav').classList.toggle('ink',p<.3);
+ const hc=cl((p-.65)/.12);hcta.style.opacity=hc;hcta.style.transform=`translate3d(-50%,calc(-50% + ${((1-hc)*16).toFixed(1)}px),0)`;hcta.classList.toggle('live',hc>.6);
+ $('#nav').classList.toggle('ink',p<.35);
+}
+function heroFrame(immediate=false){
+ targetP=cl((scrollY-HM.heroTop)/HM.dist);
+ if(immediate){curP=targetP;renderHeroAt(curP);return;}
+ if(!heroRaf){heroLastT=performance.now();heroRaf=requestAnimationFrame(heroStep);}
+}
+function heroStep(now){
+ const dt=Math.min(.05,Math.max(.001,(now-heroLastT)/1000));
+ heroLastT=now;
+ const diff=targetP-curP;
+ if(Math.abs(diff)<.0004){
+  curP=targetP;renderHeroAt(curP);heroRaf=0;return;
+ }
+ curP+=diff*(1-Math.exp(-10*dt));
+ renderHeroAt(curP);
+ heroRaf=requestAnimationFrame(heroStep);
 }
 
 if(heroMascota){
@@ -517,11 +534,11 @@ function count(el){const n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.s
 
 /* ---------- loop ---------- */
 let ticking=false;
-addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{heroFrame();navFrame();ticking=false})},{passive:true});
-addEventListener('resize',()=>{measureHero();heroFrame();moveSeg();fitPick()});
-addEventListener('load',()=>{measureHero();heroFrame()});
+addEventListener('scroll',()=>{heroFrame();if(ticking)return;ticking=true;requestAnimationFrame(()=>{navFrame();ticking=false})},{passive:true});
+addEventListener('resize',()=>{measureHero();heroFrame(true);moveSeg();fitPick()});
+addEventListener('load',()=>{measureHero();heroFrame(true)});
 let cfgSeen=false;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){cfgSeen=true;showCards();o.disconnect()}}),{threshold:.3}).observe($('#fmt'));
-renderCat();renderSel();select(0);setPal(0);measureHero();heroFrame();fitPick();moveSeg();
+renderCat();renderSel();select(0);setPal(0);measureHero();heroFrame(true);fitPick();moveSeg();
 requestAnimationFrame(()=>document.body.classList.add('loaded'));
 if(location.hash==='#carrito')openCart();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('gocart')));
