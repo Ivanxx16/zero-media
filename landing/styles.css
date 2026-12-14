@@ -408,7 +408,7 @@ button{background:none;border:none;cursor:pointer}
 .pw.p2 span{transition-delay:.08s}
 .pick .opts{opacity:1}
 /* sección del configurador */
-.cfg-sec{background:var(--bg);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,7vh,88px) 0 clamp(28px,3vh,44px);scroll-margin-top:0}
+.cfg-sec{background:var(--bg);min-height:112vh;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(68px,7vh,88px) 0 clamp(90px,12vh,140px);scroll-margin-top:0}
 .cfg-sec .head{margin-bottom:clamp(20px,2.4vw,32px)}
 .cfg-sec .head h2{font-size:clamp(44px,5.8vw,84px);line-height:1}
 .scr-s{position:relative;width:min(1240px,100%);aspect-ratio:16/10;margin:0 auto}
@@ -474,7 +474,7 @@ button{background:none;border:none;cursor:pointer}
 .fadd:hover{border-color:#fff;transform:scale(1.06)}
 .fadd.on{background:var(--acc);border-color:var(--acc);color:#0A0B0E}
 .fright{display:flex;flex-direction:column;gap:12px}
-.fstage{position:relative;aspect-ratio:16/9.2;max-height:min(56vh,490px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,#1b1e26,#0b0c10 70%);container-type:size}
+.fstage{position:relative;aspect-ratio:16/9.2;max-height:min(62vh,550px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,#1b1e26,#0b0c10 70%);container-type:size}
 .fctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .fori{display:flex;align-items:center;gap:10px;font:500 14px var(--h);color:var(--soft)}
 .fori svg{width:22px;height:22px;color:var(--acc)}
@@ -660,7 +660,7 @@ button{background:none;border:none;cursor:pointer}
 .cfg-sec.t-dark .mk-stop .glass{border-color:rgba(255,255,255,.12);background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
 .cfg-sec.t-dark .mk-hib .tag{color:var(--acc)}
 .cfg-sec.t-dark .mk-bill .bd{box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.8)}
-.cfg-sec{background-color:var(--sbg);color:var(--stx);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,7vh,88px) 0 clamp(28px,3vh,44px);scroll-margin-top:0}
+.cfg-sec{background-color:var(--sbg);color:var(--stx);min-height:112vh;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(68px,7vh,88px) 0 clamp(90px,12vh,140px);scroll-margin-top:0}
 .cfg-sec .head p,.cfg-sec .lbl,.cfg-sec .fdesc,.cfg-sec .frow small,.cfg-sec .adch>span{color:var(--smut)}
 .cfg-sec .head h2 em{color:var(--sdim)}
 .cfg-sec .seg,.cfg-sec .adch{background:var(--sseg)}
