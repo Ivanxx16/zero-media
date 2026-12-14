@@ -37,12 +37,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -171,6 +174,7 @@ fun ActiveMediaRenderer(
     val asset = item.asset ?: return
     val localFile = File(asset.localFilePath ?: "")
 
+    val rotationDeg = state.rotationDegrees
     val contentScale = if (item.fitMode == "CROP_CENTER") ContentScale.Crop else ContentScale.Fit
     val resizeMode = if (item.fitMode == "CROP_CENTER") {
         AspectRatioFrameLayout.RESIZE_MODE_ZOOM
@@ -178,7 +182,36 @@ fun ActiveMediaRenderer(
         AspectRatioFrameLayout.RESIZE_MODE_FIT
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    val rotatedModifier = if (rotationDeg % 180 != 0) {
+        Modifier
+            .fillMaxSize()
+            .layout { measurable, constraints ->
+                val swapped = constraints.copy(
+                    minWidth = constraints.minHeight,
+                    maxWidth = constraints.maxHeight,
+                    minHeight = constraints.minWidth,
+                    maxHeight = constraints.maxWidth
+                )
+                val placeable = measurable.measure(swapped)
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    placeable.placeRelative(
+                        x = (constraints.maxWidth - placeable.width) / 2,
+                        y = (constraints.maxHeight - placeable.height) / 2
+                    )
+                }
+            }
+            .graphicsLayer { rotationZ = rotationDeg.toFloat() }
+    } else if (rotationDeg == 180) {
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer { rotationZ = 180f }
+    } else {
+        Modifier.fillMaxSize()
+    }
+
+    Box(
+        modifier = rotatedModifier.background(Color(0xFF0A0B0E))
+    ) {
         when (asset.mediaType) {
             MediaType.VIDEO -> {
                 // Media3 ExoPlayer SurfaceView Container
@@ -204,13 +237,29 @@ fun ActiveMediaRenderer(
                 )
             }
             MediaType.IMAGE -> {
-                // Coil Image Rendering with Memory Optimizations
+                // Coil Image Rendering with Fit + Ambient Blurred Background
                 val context = LocalContext.current
                 val imageRequest = remember(localFile.absolutePath) {
                     ImageRequest.Builder(context)
                         .data(localFile)
                         .crossfade(300)
                         .build()
+                }
+
+                if (contentScale == ContentScale.Fit) {
+                    AsyncImage(
+                        model = imageRequest,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .blur(28.dp)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.Black.copy(alpha = 0.45f))
+                    )
                 }
 
                 AsyncImage(

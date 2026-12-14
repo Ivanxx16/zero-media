@@ -770,6 +770,16 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label class="form-label"for="input-device-orientation">Orientación Física de la Pantalla:</label>
+            <select id="input-device-orientation"class="form-input">
+              <option value="LANDSCAPE|0"selected>Horizontal (16:9 estándar)</option>
+              <option value="PORTRAIT|0">Vertical (9:16 nativo)</option>
+              <option value="PORTRAIT|90">Vertical (TV rotado 90°)</option>
+              <option value="PORTRAIT|270">Vertical (TV rotado 270°)</option>
+            </select>
+          </div>
+
           <!-- CREDENCIALES DE ACCESO DEL USUARIO PARA ESTE TV -->
           <div class="form-group-grid"
  style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;">
@@ -840,6 +850,14 @@
             <select id="select-target-tv-modal"class="form-input">
               <!-- Filled with linked TVs -->
             </select>
+          </div>
+
+          <div id="upload-orientation-alert"style="display:none;padding:10px 12px;border-radius:10px;font-size:0.84rem;line-height:1.4;margin-bottom:12px;border:1px solid #FDBA74;background:#FFF7ED;color:#9A3412;"></div>
+
+          <div class="form-group"id="upload-alt-orientation-group"style="display:none;padding:10px 12px;border-radius:10px;border:1px dashed #B8B5AD;background:#F9F8F5;">
+            <label class="form-label"for="input-ad-alt-file"id="label-ad-alt-file">Versión alternativa (opcional para pantallas mixtas):</label>
+            <input type="file"id="input-ad-alt-file"class="form-input"accept="image/*,video/mp4,video/webm"style="padding:6px;">
+            <small id="alt-file-status"style="display:block;margin-top:4px;color:#56544F;font-size:0.78rem;"></small>
           </div>
 
           <!-- DATOS COMERCIALES DEL ANUNCIANTE Y CONTRATO -->
@@ -1176,6 +1194,16 @@
               <label class="form-label"for="edit-device-max-slots"> Cupo Máximo de Anuncios:</label>
               <input type="number"id="edit-device-max-slots"class="form-input"min="1"max="50">
             </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"for="edit-device-orientation">Orientación Física de la Pantalla:</label>
+            <select id="edit-device-orientation"class="form-input">
+              <option value="LANDSCAPE|0">Horizontal (16:9 estándar)</option>
+              <option value="PORTRAIT|0">Vertical (9:16 nativo)</option>
+              <option value="PORTRAIT|90">Vertical (TV rotado 90°)</option>
+              <option value="PORTRAIT|270">Vertical (TV rotado 270°)</option>
+            </select>
           </div>
 
           <!-- CREDENCIALES DE ACCESO DEL CLIENTE PARA ESTE TV -->

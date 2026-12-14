@@ -148,15 +148,21 @@ class SyncRepositoryImpl(
                 )
                 preferencesDataStore.updateLastSyncTimestamp(System.currentTimeMillis())
 
-                // 4. Update operating hours schedule if provided in remote settings
-                manifest.settings?.operatingHours?.let { oh ->
-                    preferencesDataStore.updateOperatingHours(
-                        enabled = oh.enabled,
-                        turnOnTime = oh.turnOnTime,
-                        turnOffTime = oh.turnOffTime,
-                        activeDays = oh.activeDays
+                // 4. Update operating hours & display orientation from remote settings
+                manifest.settings?.let { s ->
+                    preferencesDataStore.updateDisplayOrientation(
+                        orientation = s.orientation ?: "LANDSCAPE",
+                        rotationDegrees = s.rotationDegrees
                     )
-                    SignageLogger.i(TAG, "Operating hours updated: enabled=${oh.enabled}, ${oh.turnOnTime} to ${oh.turnOffTime}, days=${oh.activeDays}")
+                    s.operatingHours?.let { oh ->
+                        preferencesDataStore.updateOperatingHours(
+                            enabled = oh.enabled,
+                            turnOnTime = oh.turnOnTime,
+                            turnOffTime = oh.turnOffTime,
+                            activeDays = oh.activeDays
+                        )
+                        SignageLogger.i(TAG, "Operating hours updated: enabled=${oh.enabled}, ${oh.turnOnTime} to ${oh.turnOffTime}, days=${oh.activeDays}")
+                    }
                 }
 
                 AppResult.Success(true)

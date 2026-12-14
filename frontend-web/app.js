@@ -37,6 +37,64 @@ document.addEventListener('DOMContentLoaded', () => {
  let currentPendingDataUrl = null;
  let currentDetectedType = "IMAGE";
  let currentDetectedTag = "FOTO PNG";
+ let currentDetectedDimensions = null; // { width, height, orientation, label }
+ let currentAltFile = null;
+ let currentAltDataUrl = null;
+ let currentAltType = null;
+ let currentAltTag = null;
+ let currentAltDimensions = null;
+
+ function formatOrientationLabel(dev) {
+   const ori = (dev && dev.orientation === 'PORTRAIT') ? 'PORTRAIT' : 'LANDSCAPE';
+   const rot = Number(dev && dev.rotationDegrees) || 0;
+   if (ori === 'PORTRAIT') {
+     return rot > 0 ? `Vertical 9:16 (${rot}°)` : 'Vertical 9:16';
+   }
+   return 'Horizontal 16:9';
+ }
+
+ function parseOrientationSelectValue(val) {
+   const [ori, rotStr] = String(val || 'LANDSCAPE|0').split('|');
+   return {
+     orientation: ori === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+     rotationDegrees: [0, 90, 180, 270].includes(Number(rotStr)) ? Number(rotStr) : 0
+   };
+ }
+
+ function formatOrientationSelectValue(dev) {
+   const ori = (dev && dev.orientation === 'PORTRAIT') ? 'PORTRAIT' : 'LANDSCAPE';
+   const rot = [0, 90, 180, 270].includes(Number(dev && dev.rotationDegrees)) ? Number(dev.rotationDegrees) : 0;
+   return ori === 'PORTRAIT' ? `PORTRAIT|${rot}` : 'LANDSCAPE|0';
+ }
+
+ function detectMediaDimensions(dataUrl, mediaType) {
+   return new Promise((resolve) => {
+     if (mediaType === 'VIDEO') {
+       const v = document.createElement('video');
+       v.preload = 'metadata';
+       v.onloadedmetadata = () => {
+         const w = v.videoWidth || 0;
+         const h = v.videoHeight || 0;
+         const orientation = h > w ? 'PORTRAIT' : (w > h ? 'LANDSCAPE' : 'SQUARE');
+         const label = orientation === 'PORTRAIT' ? 'Vertical' : (orientation === 'LANDSCAPE' ? 'Horizontal' : 'Cuadrada');
+         resolve({ width: w, height: h, orientation, label });
+       };
+       v.onerror = () => resolve({ width: 0, height: 0, orientation: 'UNKNOWN', label: 'Sin dimensiones' });
+       v.src = dataUrl;
+     } else {
+       const img = new Image();
+       img.onload = () => {
+         const w = img.naturalWidth || 0;
+         const h = img.naturalHeight || 0;
+         const orientation = h > w ? 'PORTRAIT' : (w > h ? 'LANDSCAPE' : 'SQUARE');
+         const label = orientation === 'PORTRAIT' ? 'Vertical' : (orientation === 'LANDSCAPE' ? 'Horizontal' : 'Cuadrada');
+         resolve({ width: w, height: h, orientation, label });
+       };
+       img.onerror = () => resolve({ width: 0, height: 0, orientation: 'UNKNOWN', label: 'Sin dimensiones' });
+       img.src = dataUrl;
+     }
+   });
+ }
 
   // ================= 2. DECLARACIÓN DE TODOS LOS ELEMENTOS DEL DOM =================
   // Navegación
@@ -714,6 +772,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center;">
               <span class="device-tariff-badge">${device.tariff || '$50.00 / mes'}</span>
               <span class="device-slots-badge">Cupos: ${(device.items || []).length} / ${device.maxSlots || 10}</span>
+              <span class="device-slots-badge"style="background:${device.orientation === 'PORTRAIT' ? 'rgba(255,138,31,0.16)' : 'rgba(15,23,42,0.08)'};color:${device.orientation === 'PORTRAIT' ? '#C2410C' : '#0A0B0E'};border-color:${device.orientation === 'PORTRAIT' ? 'rgba(255,138,31,0.4)' : 'rgba(15,23,42,0.18)'};">${formatOrientationLabel(device)}</span>
               ${device.operatingHours && device.operatingHours.enabled ? `<span class="schedule-pill"title="Horario programado: ${device.operatingHours.turnOnTime} a ${device.operatingHours.turnOffTime}">${device.operatingHours.turnOnTime} - ${device.operatingHours.turnOffTime}</span>` : ''}
               ${isAdmin ? `<span class="device-user-badge"style="font-size:0.75rem; background:rgba(99,102,241,0.18); color:#A5B4FC; padding:2px 8px; border-radius:12px; border:1px solid rgba(99,102,241,0.3);">Acceso: <strong>${device.tvUser || 'Solo Admin'}</strong></span>` : ''}
             </div>
@@ -1577,6 +1636,37 @@ document.addEventListener('DOMContentLoaded', () => {
  if (!files || files.length === 0) return;
  const fileList = Array.from(files);
 
+  // Si es 1 solo archivo, abrir el modal de configuración con detección de dimensiones y orientación
+ if (fileList.length === 1) {
+   const file = fileList[0];
+   const meta = detectMediaAttributes(file);
+   try {
+     const dataUrl = await readFileAsDataUrl(file);
+     const dims = await detectMediaDimensions(dataUrl, meta.type);
+     currentPendingFile = file;
+     currentPendingDataUrl = dataUrl;
+     currentDetectedType = meta.type;
+     currentDetectedTag = meta.tag;
+     currentDetectedDimensions = dims;
+     currentAltFile = null;
+     currentAltDataUrl = null;
+     currentAltType = null;
+     currentAltTag = null;
+     currentAltDimensions = null;
+     if (inputAdDuration) inputAdDuration.value = String(meta.defaultDuration || 15);
+     const durPills = document.getElementById('upload-duration-presets');
+     if (durPills) {
+       durPills.querySelectorAll('.btn-time-pill').forEach(p => {
+         p.classList.toggle('active', Number(p.getAttribute('data-dur')) === Number(meta.defaultDuration || 15));
+       });
+     }
+     openUploadModal(meta.title);
+     return;
+   } catch (err) {
+     console.error('[UPLOAD PREP ERROR]', err);
+   }
+ }
+
  const targetTv = devices.find(d => d.id === currentSelectedTvId) || devices[0];
  const shouldReplaceAll = false;
 
@@ -1634,28 +1724,102 @@ document.addEventListener('DOMContentLoaded', () => {
  handleMultipleFilesSelection([file]);
   }
 
+ function updateUploadOrientationFeedback() {
+   const alertBox = document.getElementById('upload-orientation-alert');
+   const altGroup = document.getElementById('upload-alt-orientation-group');
+   const altLabel = document.getElementById('label-ad-alt-file');
+   if (!alertBox) return;
+
+   const dim = currentDetectedDimensions || { width: 0, height: 0, orientation: 'UNKNOWN', label: 'Sin dimensiones' };
+   const dimText = dim.width > 0 ? `${dim.width}×${dim.height}px (${dim.label})` : dim.label;
+   const targetVal = selectTargetTvModal ? selectTargetTvModal.value : currentSelectedTvId;
+   const hasPortrait = devices.some(d => d.orientation === 'PORTRAIT');
+   const hasLandscape = devices.some(d => d.orientation !== 'PORTRAIT');
+   const isMixedAll = targetVal === '__ALL__' && hasPortrait && hasLandscape;
+
+   if (targetVal === '__ALL__') {
+     if (isMixedAll) {
+       alertBox.style.display = 'block';
+       alertBox.style.background = '#FFF7ED';
+       alertBox.style.borderColor = '#FDBA74';
+       alertBox.style.color = '#9A3412';
+       alertBox.innerHTML = `<strong>Archivo detectado:</strong> ${dimText}. Tienes pantallas <strong>Horizontales</strong> y <strong>Verticales</strong> en tu selección. Sube abajo una versión alternativa para la otra orientación (o las pantallas distintas usarán Fit + fondo difuminado).`;
+       if (altGroup) altGroup.style.display = 'block';
+       if (altLabel) {
+         const need = dim.orientation === 'PORTRAIT' ? 'Horizontal (16:9)' : 'Vertical (9:16)';
+         altLabel.textContent = `Versión ${need} para las pantallas de esa orientación (opcional):`;
+       }
+     } else {
+       alertBox.style.display = 'block';
+       alertBox.style.background = '#F0FDF4';
+       alertBox.style.borderColor = '#86EFAC';
+       alertBox.style.color = '#166534';
+       alertBox.innerHTML = `<strong>Archivo detectado:</strong> ${dimText}. Compatible con todas las pantallas seleccionadas.`;
+       if (altGroup) altGroup.style.display = 'none';
+     }
+     return;
+   }
+
+   const dev = devices.find(d => d.id === targetVal) || devices[0];
+   const devOri = (dev && dev.orientation === 'PORTRAIT') ? 'PORTRAIT' : 'LANDSCAPE';
+   const mismatch = (dim.orientation === 'LANDSCAPE' && devOri === 'PORTRAIT') || (dim.orientation === 'PORTRAIT' && devOri === 'LANDSCAPE');
+
+   if (mismatch) {
+     alertBox.style.display = 'block';
+     alertBox.style.background = '#FFF7ED';
+     alertBox.style.borderColor = '#FDBA74';
+     alertBox.style.color = '#9A3412';
+     const targetLabel = devOri === 'PORTRAIT' ? 'Vertical (9:16)' : 'Horizontal (16:9)';
+     alertBox.innerHTML = `<strong>Atención de proporción:</strong> tu archivo es <strong>${dimText}</strong>, pero "${dev.name}" es <strong>${targetLabel}</strong>. La TV aplicará <em>Fit + fondo difuminado</em> para no cortar tu diseño, o puedes subir una versión ${targetLabel} abajo.`;
+     if (altGroup) altGroup.style.display = 'block';
+     if (altLabel) altLabel.textContent = `Subir versión ${targetLabel} para "${dev.name}" (opcional):`;
+   } else {
+     alertBox.style.display = 'block';
+     alertBox.style.background = '#F0FDF4';
+     alertBox.style.borderColor = '#86EFAC';
+     alertBox.style.color = '#166534';
+     alertBox.innerHTML = `<strong>Orientación ideal:</strong> ${dimText} coincide con "${dev ? dev.name : 'la pantalla'}" (${formatOrientationLabel(dev)}).`;
+     if (altGroup) altGroup.style.display = 'none';
+   }
+ }
+
  function openUploadModal(defaultTitle) {
  if (!uploadModal) return;
 
  if (inputAdTitle) inputAdTitle.value = defaultTitle;
  if (inputAdType) {
  const ext = currentPendingFile?.name ? currentPendingFile.name.split('.').pop().toUpperCase() : 'IMG';
- inputAdType.value = `${currentDetectedTag} (.${ext.toLowerCase()})`;
+ const dimStr = currentDetectedDimensions && currentDetectedDimensions.width > 0
+   ? ` · ${currentDetectedDimensions.width}×${currentDetectedDimensions.height} (${currentDetectedDimensions.label})`
+   : '';
+ inputAdType.value = `${currentDetectedTag} (.${ext.toLowerCase()})${dimStr}`;
     }
 
     // Llenar selector con los televisores actuales
  if (selectTargetTvModal) {
  selectTargetTvModal.innerHTML = '';
+ if (devices.length > 1) {
+   const optAll = document.createElement('option');
+   optAll.value = '__ALL__';
+   optAll.textContent = `Todas mis pantallas (${devices.length}) — Campaña mixta`;
+   selectTargetTvModal.appendChild(optAll);
+ }
  devices.forEach(dev => {
  const opt = document.createElement('option');
  opt.value = dev.id;
- opt.textContent = `${dev.name} (${dev.location})`;
+ opt.textContent = `${dev.name} (${dev.location}) · ${formatOrientationLabel(dev)}`;
  if (dev.id === currentSelectedTvId) {
  opt.selected = true;
         }
  selectTargetTvModal.appendChild(opt);
       });
     }
+
+ const altInput = document.getElementById('input-ad-alt-file');
+ const altStatus = document.getElementById('alt-file-status');
+ if (altInput) altInput.value = '';
+ if (altStatus) altStatus.textContent = '';
+ updateUploadOrientationFeedback();
 
     // Renderizar previsualización en el modal
  if (uploadPreviewContainer) {
@@ -1686,9 +1850,44 @@ document.addEventListener('DOMContentLoaded', () => {
  function closeUploadModal() {
  if (uploadModal) uploadModal.classList.remove('open');
  if (mediaFileInput) mediaFileInput.value = '';
+ const altInput = document.getElementById('input-ad-alt-file');
+ if (altInput) altInput.value = '';
  currentPendingFile = null;
  currentPendingDataUrl = null;
+ currentDetectedDimensions = null;
+ currentAltFile = null;
+ currentAltDataUrl = null;
+ currentAltType = null;
+ currentAltTag = null;
+ currentAltDimensions = null;
   }
+
+ if (selectTargetTvModal) {
+   selectTargetTvModal.addEventListener('change', updateUploadOrientationFeedback);
+ }
+ const inputAdAltFile = document.getElementById('input-ad-alt-file');
+ if (inputAdAltFile) {
+   inputAdAltFile.addEventListener('change', async (e) => {
+     const file = e.target.files && e.target.files[0];
+     const altStatus = document.getElementById('alt-file-status');
+     if (!file) {
+       currentAltFile = null; currentAltDataUrl = null; currentAltType = null; currentAltTag = null; currentAltDimensions = null;
+       if (altStatus) altStatus.textContent = '';
+       return;
+     }
+     const meta = detectMediaAttributes(file);
+     const dataUrl = await readFileAsDataUrl(file);
+     const dims = await detectMediaDimensions(dataUrl, meta.type);
+     currentAltFile = file;
+     currentAltDataUrl = dataUrl;
+     currentAltType = meta.type;
+     currentAltTag = meta.tag;
+     currentAltDimensions = dims;
+     if (altStatus) {
+       altStatus.textContent = `Listo: ${file.name} (${dims.width > 0 ? dims.width + '×' + dims.height + ' · ' : ''}${dims.label})`;
+     }
+   });
+ }
 
   // ================= 9. MODAL DE PREVISUALIZACIÓN MULTIMEDIA =================
  function openPreviewModal(item, device) {
@@ -1904,14 +2103,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
  const title = (inputAdTitle ? inputAdTitle.value.trim() : '') || "Nueva Publicidad";
  const duration = (inputAdDuration ? parseInt(inputAdDuration.value) : 15) || 15;
- const targetTvId = selectTargetTvModal ? selectTargetTvModal.value : currentSelectedTvId;
  const clientName = (document.getElementById('input-ad-client-name')?.value || '').trim() || (currentUser?.company || currentUser?.name || 'Cliente');
  const clientPhone = (document.getElementById('input-ad-client-phone')?.value || '').trim();
  const validFrom = document.getElementById('input-ad-valid-from')?.value || null;
  const validTo = document.getElementById('input-ad-valid-to')?.value || null;
-
- const targetTv = devices.find(d => d.id === targetTvId) || devices[0];
- if (!targetTv) return;
+ const targetTvVal = selectTargetTvModal ? selectTargetTvModal.value : currentSelectedTvId;
+ const targetDevicesList = targetTvVal === '__ALL__'
+   ? devices
+   : [devices.find(d => d.id === targetTvVal) || devices[0]].filter(Boolean);
+ if (targetDevicesList.length === 0) return;
+ const targetTv = targetDevicesList[0];
 
  if (btnSaveAdToTv) {
  btnSaveAdToTv.disabled = true;
@@ -1919,49 +2120,63 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
  try {
-        // Enviar la imagen directamente al backend servidor-local.js
- const response = await apiFetch('/api/v1/devices/upload-ad', {
- method: 'POST',
- headers: { 'Content-Type': 'application/json' },
- body: JSON.stringify({
- title: title,
- durationSeconds: duration,
- targetTvId: targetTvId,
- mediaType: currentDetectedType,
- mediaTag: currentDetectedTag,
- fileName: currentPendingFile ? currentPendingFile.name : 'foto.png',
- dataUrl: currentPendingDataUrl,
- clientName: clientName,
- clientPhone: clientPhone,
- validFrom: validFrom,
- validTo: validTo,
- replacePrevious: false
-          })
-        });
+   let uploadedCount = 0;
+   for (const dev of targetDevicesList) {
+     const devOri = dev.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE';
+     const useAlt = Boolean(
+       currentAltDataUrl &&
+       currentAltDimensions &&
+       (currentAltDimensions.orientation === devOri ||
+        (targetDevicesList.length === 1 && currentDetectedDimensions && currentDetectedDimensions.orientation !== devOri))
+     );
+     const payloadFile = useAlt ? currentAltFile : currentPendingFile;
+     const payloadDataUrl = useAlt ? currentAltDataUrl : currentPendingDataUrl;
+     const payloadType = useAlt ? currentAltType : currentDetectedType;
+     const payloadTag = useAlt ? currentAltTag : currentDetectedTag;
 
- const resData = await response.json();
- if (resData.success && resData.item) {
- const shouldReplace = false;
- if (shouldReplace) {
- targetTv.items = [resData.item];
-          } else {
- targetTv.items.unshift(resData.item);
-          }
- currentSelectedTvId = targetTv.id;
- saveDevices();
- setupSimulatorForTv(targetTv);
- closeUploadModal();
- if (currentUser && (currentUser.role === 'DEVICE_USER' || currentUser.role === 'CLIENT')) {
- showToast(`¡"${title}"enviado con éxito! En espera de aprobación por el Administrador antes de salir al aire.`, '#F59E0B');
- renderUserPortal();
-          } else {
- showToast(`¡"${title}"publicado y transmitiendo en la pantalla!`, '#10B981');
- loadAndRenderApprovals();
- loadAndRenderGlobalAds();
-          }
-        } else {
- throw new Error(resData.error || "Error al procesar la subida");
-        }
+     const response = await apiFetch('/api/v1/devices/upload-ad', {
+       method: 'POST',
+       headers: { 'Content-Type': 'application/json' },
+       body: JSON.stringify({
+         title: title,
+         durationSeconds: duration,
+         targetTvId: dev.id,
+         mediaType: payloadType,
+         mediaTag: payloadTag,
+         fileName: payloadFile ? payloadFile.name : 'foto.png',
+         dataUrl: payloadDataUrl,
+         clientName: clientName,
+         clientPhone: clientPhone,
+         validFrom: validFrom,
+         validTo: validTo,
+         replacePrevious: false
+       })
+     });
+     const resData = await response.json();
+     if (resData.success && resData.item) {
+       dev.items.unshift(resData.item);
+       uploadedCount++;
+     } else if (targetDevicesList.length === 1) {
+       throw new Error(resData.error || "Error al procesar la subida");
+     }
+   }
+
+   if (uploadedCount > 0) {
+     currentSelectedTvId = targetTv.id;
+     saveDevices();
+     setupSimulatorForTv(targetTv);
+     closeUploadModal();
+     if (currentUser && (currentUser.role === 'DEVICE_USER' || currentUser.role === 'CLIENT')) {
+       showToast(`¡"${title}" enviado a ${uploadedCount} pantalla(s)! En espera de aprobación por el Administrador.`, '#F59E0B');
+       renderUserPortal();
+     } else {
+       showToast(`¡"${title}" publicado en ${uploadedCount} pantalla(s)!`, '#10B981');
+       loadAndRenderApprovals();
+       loadAndRenderGlobalAds();
+     }
+   } else {
+     throw new Error("No se pudo subir la publicidad a ninguna pantalla.");
+   }
       } catch (err) {
  console.warn("[UPLOAD ERROR] Guardando en modo local:", err.message);
  const sizeKb = currentPendingFile ? Math.round(currentPendingFile.size / 1024) : 800;
@@ -2110,6 +2325,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const inputLocation = document.getElementById('input-device-location');
  const inputTariff = document.getElementById('input-device-tariff');
  const inputMaxSlots = document.getElementById('input-device-max-slots');
+ const inputOrientation = document.getElementById('input-device-orientation');
  const inputUser = document.getElementById('input-device-user');
  const inputPass = document.getElementById('input-device-pass');
 
@@ -2117,6 +2333,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const location = (inputLocation ? inputLocation.value.trim() : '') || "Sala Principal";
  const tariff = (inputTariff ? inputTariff.value.trim() : '') || "$50.00 / mes";
  const maxSlots = (inputMaxSlots ? parseInt(inputMaxSlots.value) : 10) || 10;
+ const oriData = parseOrientationSelectValue(inputOrientation ? inputOrientation.value : 'LANDSCAPE|0');
  const tvUser = inputUser ? inputUser.value.trim() : '';
  const tvPassword = inputPass ? inputPass.value : '';
 
@@ -2125,7 +2342,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const response = await apiFetch('/api/v1/admin/authorize-pairing', {
  method: 'POST',
  headers: { 'Content-Type': 'application/json' },
- body: JSON.stringify({ code: pin, name, location, tariff, maxSlots, tvUser, tvPassword })
+ body: JSON.stringify({ code: pin, name, location, tariff, maxSlots, orientation: oriData.orientation, rotationDegrees: oriData.rotationDegrees, tvUser, tvPassword })
         });
  const resData = await response.json();
  if (!resData.success) {
@@ -3288,7 +3505,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (userPortalTvName) userPortalTvName.textContent = myDevice.name;
  { const ch = document.getElementById('user-portal-tv-chips'); if (ch) ch.style.display = ''; }
  { const st = document.getElementById('user-portal-tv-status'); if (st) st.style.display = ''; const oc = document.getElementById('btn-user-open-catalog'); if (oc) oc.textContent = 'Vincularme a otra pantalla'; }
- if (userPortalTvLocation) userPortalTvLocation.textContent = `${myDevice.location || ''}`;
+ if (userPortalTvLocation) userPortalTvLocation.textContent = `${myDevice.location || ''} · ${formatOrientationLabel(myDevice)}`;
  if (userPortalTvTariff) userPortalTvTariff.textContent = `Tarifa: ${myDevice.tariff || '$50.00 / mes'}`;
  const activeAdsCount = (myDevice.items || []).filter(x => x.isEnabled !== false && x.approvalStatus === 'APPROVED').length;
  if (userPortalTvSlots) userPortalTvSlots.textContent = `Cupos: ${activeAdsCount} / ${myDevice.maxSlots || 10} ocupados`;
@@ -3493,6 +3710,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const editDeviceLocation = document.getElementById('edit-device-location');
  const editDeviceTariff = document.getElementById('edit-device-tariff');
  const editDeviceMaxSlots = document.getElementById('edit-device-max-slots');
+ const editDeviceOrientation = document.getElementById('edit-device-orientation');
  const editDeviceUser = document.getElementById('edit-device-user');
  const editDevicePass = document.getElementById('edit-device-pass');
  const editOperatingHoursEnabled = document.getElementById('edit-operating-hours-enabled');
@@ -3523,6 +3741,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (editDeviceLocation) editDeviceLocation.value = dev.location || '';
  if (editDeviceTariff) editDeviceTariff.value = dev.tariff || '$50.00 / mes';
  if (editDeviceMaxSlots) editDeviceMaxSlots.value = dev.maxSlots || 10;
+ if (editDeviceOrientation) editDeviceOrientation.value = formatOrientationSelectValue(dev);
  if (editDeviceUser) editDeviceUser.value = dev.tvUser || '';
  if (editDevicePass) editDevicePass.value = '';
 
@@ -3567,6 +3786,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const location = (editDeviceLocation ? editDeviceLocation.value.trim() : '') || 'Ubicación';
  const tariff = (editDeviceTariff ? editDeviceTariff.value.trim() : '') || '$50.00 / mes';
  const maxSlots = (editDeviceMaxSlots ? parseInt(editDeviceMaxSlots.value) : 10) || 10;
+ const oriData = parseOrientationSelectValue(editDeviceOrientation ? editDeviceOrientation.value : 'LANDSCAPE|0');
  const tvUser = editDeviceUser ? editDeviceUser.value.trim() : '';
  const tvPassword = editDevicePass ? editDevicePass.value : '';
 
@@ -3588,7 +3808,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const res = await apiFetch('/api/v1/admin/update-device-settings', {
  method: 'POST',
  headers: { 'Content-Type': 'application/json' },
- body: JSON.stringify({ deviceId, name, location, tariff, maxSlots, tvUser, tvPassword, operatingHours })
+ body: JSON.stringify({ deviceId, name, location, tariff, maxSlots, orientation: oriData.orientation, rotationDegrees: oriData.rotationDegrees, tvUser, tvPassword, operatingHours })
         });
  const data = await res.json();
  if (data.success) {

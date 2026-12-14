@@ -24,6 +24,7 @@ data class AppSettings(
     val customRestUrl: String,
     val customSocketUrl: String,
     val screenOrientation: String,
+    val screenRotationDegrees: Int = 0,
     val isAudioMuted: Boolean,
     val volumeLevel: Int,
     val diagnosticsPin: String,
@@ -41,6 +42,7 @@ class AppPreferencesDataStore(private val context: Context) {
         private val KEY_CUSTOM_REST_URL = stringPreferencesKey("custom_rest_url")
         private val KEY_CUSTOM_SOCKET_URL = stringPreferencesKey("custom_socket_url")
         private val KEY_SCREEN_ORIENTATION = stringPreferencesKey("screen_orientation")
+        private val KEY_SCREEN_ROTATION_DEGREES = intPreferencesKey("screen_rotation_degrees")
         private val KEY_AUDIO_MUTED = booleanPreferencesKey("audio_muted")
         private val KEY_VOLUME_LEVEL = intPreferencesKey("volume_level")
         private val KEY_DIAGNOSTICS_PIN = stringPreferencesKey("diagnostics_pin")
@@ -77,6 +79,7 @@ class AppPreferencesDataStore(private val context: Context) {
                 customRestUrl = prefs[KEY_CUSTOM_REST_URL] ?: "",
                 customSocketUrl = prefs[KEY_CUSTOM_SOCKET_URL] ?: "",
                 screenOrientation = prefs[KEY_SCREEN_ORIENTATION] ?: "LANDSCAPE",
+                screenRotationDegrees = prefs[KEY_SCREEN_ROTATION_DEGREES] ?: 0,
                 isAudioMuted = prefs[KEY_AUDIO_MUTED] ?: false,
                 volumeLevel = prefs[KEY_VOLUME_LEVEL] ?: 100,
                 diagnosticsPin = prefs[KEY_DIAGNOSTICS_PIN] ?: "0000",
@@ -146,6 +149,13 @@ class AppPreferencesDataStore(private val context: Context) {
     suspend fun setAudioMuted(muted: Boolean) {
         context.dataStore.edit { prefs ->
             prefs[KEY_AUDIO_MUTED] = muted
+        }
+    }
+
+    suspend fun updateDisplayOrientation(orientation: String, rotationDegrees: Int) {
+        context.dataStore.edit { prefs ->
+            prefs[KEY_SCREEN_ORIENTATION] = if (orientation == "PORTRAIT") "PORTRAIT" else "LANDSCAPE"
+            prefs[KEY_SCREEN_ROTATION_DEGREES] = if (rotationDegrees in listOf(0, 90, 180, 270)) rotationDegrees else 0
         }
     }
 

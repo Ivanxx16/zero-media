@@ -48,6 +48,7 @@ data class ManifestResponse(
 
 data class DeviceRemoteSettingsDto(
     @SerializedName("orientation") val orientation: String? = "LANDSCAPE",
+    @SerializedName("rotationDegrees") val rotationDegrees: Int = 0,
     @SerializedName("audioMuted") val audioMuted: Boolean = false,
     @SerializedName("heartbeatIntervalSeconds") val heartbeatIntervalSeconds: Int = 60,
     @SerializedName("operatingHours") val operatingHours: OperatingHoursDto? = null

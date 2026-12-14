@@ -342,6 +342,8 @@ try {
       last_initiated INTEGER,
       last_paired_at INTEGER,
       operating_hours TEXT,
+      orientation TEXT DEFAULT 'LANDSCAPE',
+      rotation_degrees INTEGER DEFAULT 0,
       updated_at INTEGER
     );
     CREATE TABLE IF NOT EXISTS global_items (
@@ -410,6 +412,8 @@ try {
   try { sqliteDb.exec("ALTER TABLE devices ADD COLUMN tv_user TEXT;"); } catch (e) {}
   try { sqliteDb.exec("ALTER TABLE devices ADD COLUMN tv_password_hash TEXT;"); } catch (e) {}
   try { sqliteDb.exec("ALTER TABLE devices ADD COLUMN operating_hours TEXT;"); } catch (e) {}
+  try { sqliteDb.exec("ALTER TABLE devices ADD COLUMN orientation TEXT DEFAULT 'LANDSCAPE';"); } catch (e) {}
+  try { sqliteDb.exec("ALTER TABLE devices ADD COLUMN rotation_degrees INTEGER DEFAULT 0;"); } catch (e) {}
   try { sqliteDb.exec("ALTER TABLE global_items ADD COLUMN owner_id TEXT;"); } catch (e) {}
   try { sqliteDb.exec("ALTER TABLE global_items ADD COLUMN client_name TEXT;"); } catch (e) {}
   try { sqliteDb.exec("ALTER TABLE global_items ADD COLUMN valid_from TEXT;"); } catch (e) {}
@@ -487,7 +491,9 @@ function loadState() {
           turnOnTime: '08:00',
           turnOffTime: '22:00',
           activeDays: [1, 2, 3, 4, 5, 6, 7]
-        }
+        },
+        orientation: row.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+        rotationDegrees: [0, 90, 180, 270].includes(Number(row.rotation_degrees)) ? Number(row.rotation_degrees) : 0
       }));
 
       state.customItems = itemRows.map(row => ({
@@ -590,9 +596,9 @@ function saveState() {
           id, fingerprint, name, location, model, resolution, ip, status,
           pairing_code, is_paired, has_been_paired, temp_token, permanent_token,
           tenant_id, ram_usage, free_disk, temp, campaign_name, device_info,
-          items, last_initiated, last_paired_at, tariff, max_slots, tv_user, tv_password_hash, operating_hours, updated_at
+          items, last_initiated, last_paired_at, tariff, max_slots, tv_user, tv_password_hash, operating_hours, orientation, rotation_degrees, updated_at
         ) VALUES (
-          ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+          ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
         )
       `);
 
@@ -607,6 +613,8 @@ function saveState() {
           d.lastInitiated || 0, d.lastPairedAt || 0, d.tariff || '', parseInt(d.maxSlots, 10) || 10,
           d.tvUser || '', d.tvPasswordHash || '',
           JSON.stringify(d.operatingHours || { enabled: false, turnOnTime: '08:00', turnOffTime: '22:00', activeDays: [1, 2, 3, 4, 5, 6, 7] }),
+          d.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+          [0, 90, 180, 270].includes(Number(d.rotationDegrees)) ? Number(d.rotationDegrees) : 0,
           Date.now()
         );
       }
@@ -1025,6 +1033,8 @@ const server = http.createServer((req, res) => {
           activeAdsCount: approvedCount,
           availableSlots: Math.max(0, maxSlots - approvedCount),
           resolution: d.resolution || '1920x1080',
+          orientation: d.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+          rotationDegrees: [0, 90, 180, 270].includes(Number(d.rotationDegrees)) ? Number(d.rotationDegrees) : 0,
           model: d.model || 'Android TV',
           status: d.status || 'ONLINE',
           hasPassword: Boolean(d.tvPasswordHash),
@@ -1672,6 +1682,21 @@ const server = http.createServer((req, res) => {
       if (data.tvPassword && String(data.tvPassword).trim()) {
         dev.tvPasswordHash = hashPassword(String(data.tvPassword).trim());
       }
+      let orientationChanged = false;
+      if (data.orientation !== undefined) {
+        const nextOri = data.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE';
+        if (dev.orientation !== nextOri) orientationChanged = true;
+        dev.orientation = nextOri;
+      }
+      if (data.rotationDegrees !== undefined) {
+        const nextRot = [0, 90, 180, 270].includes(Number(data.rotationDegrees)) ? Number(data.rotationDegrees) : 0;
+        if (Number(dev.rotationDegrees || 0) !== nextRot) orientationChanged = true;
+        dev.rotationDegrees = nextRot;
+      }
+      if (orientationChanged) {
+        state.manifestVersion = (state.manifestVersion || 1) + 1;
+        broadcastPlaylistUpdated(state.manifestVersion, 'Orientación de pantalla actualizada', dev.id);
+      }
       if (data.operatingHours !== undefined) {
         const oh = data.operatingHours || {};
         dev.operatingHours = {
@@ -2074,6 +2099,8 @@ const server = http.createServer((req, res) => {
       if (data.location) targetDevice.location = data.location.trim();
       if (data.tariff !== undefined) targetDevice.tariff = String(data.tariff).trim();
       if (data.maxSlots !== undefined) targetDevice.maxSlots = Math.max(1, parseInt(data.maxSlots, 10) || 10);
+      if (data.orientation !== undefined) targetDevice.orientation = data.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE';
+      if (data.rotationDegrees !== undefined) targetDevice.rotationDegrees = [0, 90, 180, 270].includes(Number(data.rotationDegrees)) ? Number(data.rotationDegrees) : 0;
       if (data.tvUser) targetDevice.tvUser = String(data.tvUser).trim();
       if (data.tvPassword && String(data.tvPassword).trim()) {
         targetDevice.tvPasswordHash = hashPassword(String(data.tvPassword).trim());
@@ -2184,7 +2211,9 @@ const server = http.createServer((req, res) => {
         items: enrichItems(myDevice.items || []).filter(it => isOwnerOfItem(it, authUser)),
         totalActiveAds: (myDevice.items || []).filter(x => x.isEnabled !== false && x.approvalStatus === 'APPROVED').length,
         tariff: myDevice.tariff || '',
-        maxSlots: parseInt(myDevice.maxSlots, 10) || 10
+        maxSlots: parseInt(myDevice.maxSlots, 10) || 10,
+        orientation: myDevice.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+        rotationDegrees: [0, 90, 180, 270].includes(Number(myDevice.rotationDegrees)) ? Number(myDevice.rotationDegrees) : 0
       }] : [];
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -2215,7 +2244,9 @@ const server = http.createServer((req, res) => {
             totalActiveAds: totalApproved,
             maxSlots: maxSlots,
             availableSlots: Math.max(0, maxSlots - totalApproved),
-            tariff: d.tariff || ''
+            tariff: d.tariff || '',
+            orientation: d.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+            rotationDegrees: [0, 90, 180, 270].includes(Number(d.rotationDegrees)) ? Number(d.rotationDegrees) : 0
           };
         });
 
@@ -2237,7 +2268,9 @@ const server = http.createServer((req, res) => {
       tvPasswordHash: undefined,
       items: enrichItems(d.items || []),
       tariff: d.tariff || '',
-      maxSlots: parseInt(d.maxSlots, 10) || 10
+      maxSlots: parseInt(d.maxSlots, 10) || 10,
+      orientation: d.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE',
+      rotationDegrees: [0, 90, 180, 270].includes(Number(d.rotationDegrees)) ? Number(d.rotationDegrees) : 0
     }));
 
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -3013,7 +3046,9 @@ const server = http.createServer((req, res) => {
       }));
     }
 
-    const currentVersionTag = `${state.manifestVersion}_${device.id}_${activeItems.length}`;
+    const devOrientation = device.orientation === 'PORTRAIT' ? 'PORTRAIT' : 'LANDSCAPE';
+    const devRotation = [0, 90, 180, 270].includes(Number(device.rotationDegrees)) ? Number(device.rotationDegrees) : 0;
+    const currentVersionTag = `${state.manifestVersion}_${device.id}_${activeItems.length}_${devOrientation}_${devRotation}`;
     const ifNoneMatch = req.headers['if-none-match'];
 
     if (ifNoneMatch && ifNoneMatch === currentVersionTag) {
@@ -3026,7 +3061,8 @@ const server = http.createServer((req, res) => {
       manifestVersion: currentVersionTag,
       serverTimestamp: Date.now(),
       settings: {
-        orientation: "LANDSCAPE",
+        orientation: devOrientation,
+        rotationDegrees: devRotation,
         audioMuted: false,
         heartbeatIntervalSeconds: 15,
         operatingHours: device.operatingHours || {

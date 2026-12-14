@@ -41,7 +41,9 @@ sealed class PlayerUiState {
         val campaignName: String,
         val overlayAlert: String? = null,
         val isMuted: Boolean = false,
-        val isDiagnosticsVisible: Boolean = false
+        val isDiagnosticsVisible: Boolean = false,
+        val orientation: String = "LANDSCAPE",
+        val rotationDegrees: Int = 0
     ) : PlayerUiState()
 }
 
@@ -78,6 +80,8 @@ class PlayerViewModel(
     private var activeOverlayAlert: String? = null
     private var isDiagnosticsVisible: Boolean = false
     private var isMuted: Boolean = false
+    private var screenOrientation: String = "LANDSCAPE"
+    private var screenRotationDegrees: Int = 0
 
     private val _isScreenStandby = MutableStateFlow(false)
     val isScreenStandby: StateFlow<Boolean> = _isScreenStandby.asStateFlow()
@@ -100,6 +104,17 @@ class PlayerViewModel(
             preferencesDataStore.settingsFlow.collect { settings ->
                 isMuted = settings.isAudioMuted
                 playerEngine.setMuted(isMuted)
+                screenOrientation = settings.screenOrientation
+                screenRotationDegrees = settings.screenRotationDegrees
+                val cur = _uiState.value
+                if (cur is PlayerUiState.Playing &&
+                    (cur.orientation != screenOrientation || cur.rotationDegrees != screenRotationDegrees)
+                ) {
+                    _uiState.value = cur.copy(
+                        orientation = screenOrientation,
+                        rotationDegrees = screenRotationDegrees
+                    )
+                }
                 currentSchedule = settings
                 evaluatePowerSchedule()
             }
@@ -184,7 +199,9 @@ class PlayerViewModel(
             campaignName = currentPlaylist?.name ?: "Campaña Activa",
             overlayAlert = activeOverlayAlert,
             isMuted = isMuted,
-            isDiagnosticsVisible = isDiagnosticsVisible
+            isDiagnosticsVisible = isDiagnosticsVisible,
+            orientation = screenOrientation,
+            rotationDegrees = screenRotationDegrees
         )
 
         socketManager.emitStateChanged(
