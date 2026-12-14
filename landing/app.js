@@ -339,7 +339,7 @@ const pbgs=$$('.pbg');let sel=0,shown=0;
 $('#olist').innerHTML=OPTS.map((o,i)=>`<li><button class="op${i?'':' on'}" role="option" data-k="${i}" aria-selected="${!i}"><span class="nm">${o.n}</span><i class="ck"></i></button></li>`).join('');
 const ops=$$('.op');
 function showBg(k){if(k===shown)return;shown=k;pbgs.forEach((b,i)=>b.classList.toggle('on',i===k));setPal(k)}
-function setPal(k){$('#pstage').style.setProperty('--c1',OPTS[k].c)}
+function setPal(k){$('#pstage').style.setProperty('--c1','#F6E9D6')}
 function select(k){sel=k;ops.forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-selected',i===k)});showBg(k);updOpt()}
 function updOpt(){const on=inCart(OPTS[sel].id);$('#oadd').classList.toggle('on',on);$('#oadd').innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Marca agregada</span>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Agregar mi marca</span>';
  ops.forEach((b,i)=>b.classList.toggle('added',inCart(OPTS[i].id)))}

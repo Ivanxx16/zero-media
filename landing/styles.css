@@ -140,11 +140,9 @@ button{background:none;border:none;cursor:pointer}
 .opts.in .op:hover{opacity:1}
 .olist:hover .op.on:not(:hover){opacity:.55}
 /* opción activa: mismo relleno que las palabras grandes */
-.op.on .nm,.olist .op:hover .nm{color:var(--c1)}
 .op.on .nm{font-weight:600;color:#0A0B0E;background:var(--c1);padding:0 .16em;border-radius:.06em}
-.olist:hover .op.on:not(:hover) .nm{font-weight:300;background:none;padding:0}
-.olist .op:hover .nm{font-weight:600;color:#0A0B0E;background:var(--c1);padding:0 .16em;border-radius:.06em}
-.olist:hover .op.on:not(:hover) .nm{color:#fff}
+.olist:hover .op.on:not(:hover) .nm{font-weight:300;background:none;padding:0;color:#fff}
+.olist .op:hover .nm{font-weight:600;color:#0A0B0E;background:#FFC977;padding:0 .16em;border-radius:.06em}
 .op .ck{width:.22em;height:.22em;border-radius:50%;background:var(--acc);align-self:center;transform:scale(0);transition:transform .5s var(--e)}
 .op.added .ck{transform:scale(1)}
 .ometa{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap;opacity:0;transform:translateY(12px);transition:opacity .7s .2s var(--e),transform .7s .2s var(--e)}
@@ -394,7 +392,7 @@ button{background:none;border:none;cursor:pointer}
 @keyframes blink{50%{opacity:.25}}
 /* elige tus pantallas */
 .pick{background:var(--bg);min-height:114vh}
-.pstage{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden;--c1:#FFC977;transition:--c1 .9s var(--e)}
+.pstage{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden;--c1:#F6E9D6;transition:--c1 .9s var(--e)}
 .pbgs{position:absolute;inset:0;container-type:size}
 .pbg{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--e);overflow:hidden}
 .pbg.on{opacity:1}
