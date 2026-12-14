@@ -394,7 +394,7 @@ button{background:none;border:none;cursor:pointer}
 @keyframes blink{50%{opacity:.25}}
 /* elige tus pantallas */
 .pick{background:var(--bg);min-height:114vh}
-.pstage{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden;--c1:#F6E9D6;transition:--c1 .9s var(--e)}
+.pstage{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden;--c1:#FFC977;transition:--c1 .9s var(--e)}
 .pbgs{position:absolute;inset:0;container-type:size}
 .pbg{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--e);overflow:hidden}
 .pbg.on{opacity:1}

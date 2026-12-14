@@ -46,12 +46,12 @@ const ease=t=>1-Math.pow(1-t,3);
 
 /* ---------- pantallas de la red (datos del sistema) ---------- */
 const OPTS=[
- {id:'p-univ',n:'Av. Universitaria',c:'#F6E9D6'},
- {id:'p-centro',n:'Parque Central',c:'#CFEFFF'},
+ {id:'p-univ',n:'Av. Universitaria',c:'#FFC977'},
+ {id:'p-centro',n:'Parque Central',c:'#FFC977'},
  {id:'p-lourdes',n:'Calle Lourdes',c:'#FFC977'},
- {id:'p-puerta',n:'Puerta de la Ciudad',c:'#EFE0C4'},
- {id:'p-mall',n:'Mall del Valle',c:'#EFDDB8'},
- {id:'p-terminal',n:'Terminal Terrestre',c:'#BFEFFF'}
+ {id:'p-puerta',n:'Puerta de la Ciudad',c:'#FFC977'},
+ {id:'p-mall',n:'Mall del Valle',c:'#FFC977'},
+ {id:'p-terminal',n:'Terminal Terrestre',c:'#FFC977'}
 ];
 $$('[data-img]').forEach(im=>im.src=I[im.dataset.img]);
 /* los anuncios rotan en cada pantalla LED de las fotos */
