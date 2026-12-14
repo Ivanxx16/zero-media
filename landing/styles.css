@@ -1052,7 +1052,7 @@ body.hasfab .toast{bottom:92px}
 .sgrid b{font:600 clamp(18px,1.7vw,24px) var(--h);letter-spacing:-.02em}
 .sgrid div:hover{background:var(--ink);color:#fff}
 .sgrid div:hover small{color:var(--mut)}
-.quote{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,8vh,96px) 0 clamp(32px,4vh,52px)}
+.quote{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(56px,5.5vh,76px) 0 clamp(48px,6vh,72px)}
 .qgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,64px);align-items:start}
 .qside h2{font:600 clamp(40px,5vw,76px)/.96 var(--h);letter-spacing:-.045em}
 .qside h2 em{font-style:normal;color:#9a9a94}
@@ -1082,7 +1082,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
 .msg{font-size:14px;color:var(--mut-l);margin-left:6px}
 .msg.ok{color:#1f8a4c}.msg.bad{color:#c8382d}
 /* pie de página */
-.ft{background:var(--bg);color:#fff;padding-top:clamp(28px,3vw,44px);overflow:hidden}
+.ft{background:var(--bg);color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(110px,14vh,160px);overflow:hidden}
 .ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(24px,3vw,48px)}
 .ft .logo{font-size:20px}.ft .logo i::after{background:var(--bg)}
 .ft-brand p{margin-top:14px;max-width:300px;color:var(--mut);font-size:14px;line-height:1.55}
