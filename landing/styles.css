@@ -163,7 +163,7 @@ button{background:none;border:none;cursor:pointer}
 .hcta .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .hcta .btn-g{color:#fff;border-color:rgba(255,255,255,.5)}
 /* nosotros */
-.about{padding:clamp(56px,6vw,88px) 0 clamp(36px,4vw,56px)}
+.about{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,8vh,96px) 0 clamp(32px,4vh,52px)}
 .agrid{display:grid;grid-template-columns:.9fr 1.2fr;gap:clamp(28px,4vw,64px);align-items:stretch}
 .agrid h2{font:600 clamp(34px,3.7vw,58px)/.98 var(--h);letter-spacing:-.045em}
 .agrid h2 em{font-style:normal;color:#9a9a94}
@@ -222,7 +222,7 @@ button{background:none;border:none;cursor:pointer}
 .band span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* cómo funciona: guía interactiva */
-.howsec{padding:clamp(48px,5vw,72px) 0}
+.howsec{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,8vh,96px) 0 clamp(32px,4vh,52px)}
 .howsec .head{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
 .howsec .head p{max-width:440px;justify-self:start}
 .guide{display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;gap:clamp(20px,2.6vw,36px);align-items:stretch}
@@ -406,7 +406,7 @@ button{background:none;border:none;cursor:pointer}
 .pw.p2 span{transition-delay:.08s}
 .pick .opts{opacity:1}
 /* sección del configurador */
-.cfg-sec{background:var(--bg);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,4vw,56px) 0;scroll-margin-top:64px}
+.cfg-sec{background:var(--bg);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,7vh,88px) 0 clamp(28px,3vh,44px);scroll-margin-top:0}
 .cfg-sec .head{margin-bottom:clamp(20px,2.4vw,32px)}
 .cfg-sec .head h2{font-size:clamp(44px,5.8vw,84px);line-height:1}
 .scr-s{position:relative;width:min(1240px,100%);aspect-ratio:16/10;margin:0 auto}
@@ -658,7 +658,7 @@ button{background:none;border:none;cursor:pointer}
 .cfg-sec.t-dark .mk-stop .glass{border-color:rgba(255,255,255,.12);background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
 .cfg-sec.t-dark .mk-hib .tag{color:var(--acc)}
 .cfg-sec.t-dark .mk-bill .bd{box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.8)}
-.cfg-sec{background-color:var(--sbg);color:var(--stx);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,4vw,56px) 0;scroll-margin-top:64px}
+.cfg-sec{background-color:var(--sbg);color:var(--stx);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,7vh,88px) 0 clamp(28px,3vh,44px);scroll-margin-top:0}
 .cfg-sec .head p,.cfg-sec .lbl,.cfg-sec .fdesc,.cfg-sec .frow small,.cfg-sec .adch>span{color:var(--smut)}
 .cfg-sec .head h2 em{color:var(--sdim)}
 .cfg-sec .seg,.cfg-sec .adch{background:var(--sseg)}
@@ -1043,14 +1043,14 @@ body.hasfab .toast{bottom:92px}
 .light .lbl{color:var(--mut-l)}
 .light .head p{color:var(--mut-l)}
 .light .head h2 em{color:#9a9a94}
-.sect{padding:clamp(64px,7vw,104px) 0 clamp(40px,5vw,64px)}
+.sect{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,8vh,96px) 0 clamp(32px,4vh,52px)}
 .sgrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-l);border-left:1px solid var(--line-l)}
 .sgrid div{height:132px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line-l);border-bottom:1px solid var(--line-l);transition:background .6s var(--e),color .6s var(--e)}
 .sgrid small{font:600 11px var(--h);letter-spacing:.14em;color:var(--mut-l);transition:color .6s var(--e)}
 .sgrid b{font:600 clamp(18px,1.7vw,24px) var(--h);letter-spacing:-.02em}
 .sgrid div:hover{background:var(--ink);color:#fff}
 .sgrid div:hover small{color:var(--mut)}
-.quote{padding:clamp(48px,5vw,80px) 0}
+.quote{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,8vh,96px) 0 clamp(32px,4vh,52px)}
 .qgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,64px);align-items:start}
 .qside h2{font:600 clamp(40px,5vw,76px)/.96 var(--h);letter-spacing:-.045em}
 .qside h2 em{font-style:normal;color:#9a9a94}
